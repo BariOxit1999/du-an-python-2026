@@ -1,0 +1,874 @@
+{
+  "schema_version": "1.0",
+  "week": "03",
+  "title": "Week 03 — Conditionals · Boolean · Input Validation",
+  "assessment_type": "formative_self_check",
+  "mode": "student",
+  "scope": {
+    "required_todo_count": 9,
+    "exercises": [
+      {
+        "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ]
+      },
+      {
+        "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ]
+      },
+      {
+        "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ]
+      }
+    ],
+    "excluded_challenges": [
+      "weeks/week-03-conditionals/exercises/ex01_if_else.py TODO 4 (thử thách)",
+      "weeks/week-03-conditionals/exercises/ex02_logical.py TODO 4 (thử thách)"
+    ],
+    "mini_project": {
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "tested_separately": true
+    },
+    "note": "Bộ test hành vi dựa trên yêu cầu hiện có; không tạo rubric hoặc điểm học phần mới."
+  },
+  "review_items": [],
+  "tests": [
+    {
+      "id": "W03.EX01.child-excellent-leap-400",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "12\n9\n2000\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Thiếu nhi"
+        },
+        {
+          "kind": "contains",
+          "value": "Xuất sắc"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)nhuận",
+            "\\bTrue\\b"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)không.{0,25}nhuận"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.teen-good-nonleap-century",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "13\n8\n1900\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Thiếu niên"
+        },
+        {
+          "kind": "contains",
+          "value": "Giỏi"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)không.{0,25}nhuận",
+            "\\bFalse\\b"
+          ]
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.teen-fair-leap",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "17\n6.5\n2024\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Thiếu niên"
+        },
+        {
+          "kind": "contains",
+          "value": "Khá"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)nhuận",
+            "\\bTrue\\b"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)không.{0,25}nhuận"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.adult-average-nonleap",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "18\n5\n2023\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Người lớn"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)trung\\s+bình",
+            "(?i)\\bTB\\b"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)không.{0,25}nhuận",
+            "\\bFalse\\b"
+          ]
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.adult-weak-leap",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "64\n4.99\n2020\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Người lớn"
+        },
+        {
+          "kind": "contains",
+          "value": "Yếu"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)nhuận",
+            "\\bTrue\\b"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)không.{0,25}nhuận"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.elderly-excellent-century-nonleap",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "65\n10\n2100\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Người cao tuổi"
+        },
+        {
+          "kind": "contains",
+          "value": "Xuất sắc"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)không.{0,25}nhuận",
+            "\\bFalse\\b"
+          ]
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.adult-zero-score-leap-2400",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "30\n0\n2400\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Người lớn"
+        },
+        {
+          "kind": "contains",
+          "value": "Yếu"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)nhuận",
+            "\\bTrue\\b"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)không.{0,25}nhuận"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX01.adult-invalid-score",
+      "file": "weeks/week-03-conditionals/exercises/ex01_if_else.py",
+      "stdin": "30\n10.1\n2023\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Người lớn"
+        },
+        {
+          "kind": "contains",
+          "value": "Không hợp lệ"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)không.{0,25}nhuận",
+            "\\bFalse\\b"
+          ]
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.underage-scalene-strong",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "17\ny\ny\n3\n4\n5\nPython123\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?i)không.{0,25}(đủ điều kiện|được phép|lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)thường",
+            "(?i)scalene"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?im)^.*(mật khẩu|password).*(mạnh|strong|true).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.no-license-isosceles-strong",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "20\nn\ny\n3\n3\n4\nPython123\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?i)không.{0,25}(đủ điều kiện|được phép|lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)cân",
+            "(?i)isosceles"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?im)^.*(mật khẩu|password).*(mạnh|strong|true).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.not-alert-invalid-triangle-strong",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "20\ny\nn\n1\n2\n9\nPython123\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?i)không.{0,25}(đủ điều kiện|được phép|lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)không hợp lệ",
+            "(?i)invalid"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?im)^.*(mật khẩu|password).*(mạnh|strong|true).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.allowed-equilateral-weak-no-uppercase",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "18\ny\ny\n3\n3\n3\npython123\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)(được phép lái xe|được lái xe|có thể lái xe|đủ điều kiện lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)đều",
+            "(?i)equilateral"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?im)^.*(mật khẩu|password).*(yếu|không.*mạnh|weak|false).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.allowed-isosceles-weak-no-lowercase",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "18\ny\ny\n3\n3\n4\nPYTHON123\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)(được phép lái xe|được lái xe|có thể lái xe|đủ điều kiện lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)cân",
+            "(?i)isosceles"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?im)^.*(mật khẩu|password).*(yếu|không.*mạnh|weak|false).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.allowed-scalene-weak-no-digit",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "18\ny\ny\n3\n4\n5\nPythonabc\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)(được phép lái xe|được lái xe|có thể lái xe|đủ điều kiện lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)thường",
+            "(?i)scalene"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?im)^.*(mật khẩu|password).*(yếu|không.*mạnh|weak|false).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX02.allowed-valid-triangle-weak-too-short",
+      "file": "weeks/week-03-conditionals/exercises/ex02_logical.py",
+      "stdin": "18\ny\ny\n3\n4\n5\nPy1\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)(được phép lái xe|được lái xe|có thể lái xe|đủ điều kiện lái xe)"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)thường",
+            "(?i)scalene"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?im)^.*(mật khẩu|password).*(yếu|không.*mạnh|weak|false).*$"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.invalid-withdraw-underweight-standard",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1.8\n50\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Thiếu cân"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.insufficient-normal-vip-weekend",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n150000\n1.7\n65\nvip\ncuoi_tuan\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Không đủ số dư"
+        },
+        {
+          "kind": "contains",
+          "value": "Bình thường"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)156(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.nonmultiple-overweight-child",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n25000\n1.7\n80\nthuong\nthuong\n10\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)bội số",
+            "50[,. ]?000"
+          ]
+        },
+        {
+          "kind": "contains",
+          "value": "Thừa cân"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)40(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.successful-withdraw-obese-student-vip",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n50000\n1.7\n100\nvip\ncuoi_tuan\n20\n",
+      "checks": [
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?i)được phép rút",
+            "(?i)rút thành công"
+          ]
+        },
+        {
+          "kind": "contains",
+          "value": "Béo phì"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)124(?:[,. ]?800)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.zero-withdraw-normal-elderly-discount",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n0\n1.7\n60\nthuong\nthuong\n65\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Bình thường"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)40(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.bmi-exact-18-5-normal",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1\n18.5\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Bình thường"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.bmi-exact-24-9-normal",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1\n24.9\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Bình thường"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.bmi-exact-25-overweight",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1\n25\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Thừa cân"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.bmi-exact-29-9-overweight",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1\n29.9\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Thừa cân"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.EX03.bmi-exact-30-obese",
+      "file": "weeks/week-03-conditionals/exercises/ex03_nested.py",
+      "stdin": "100000\n-1\n1\n30\nthuong\nthuong\n30\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Số tiền không hợp lệ"
+        },
+        {
+          "kind": "contains",
+          "value": "Béo phì"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)80(?:[,. ]?000)(?:\\.0+)?(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.empty-name",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "\n20\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Tên không được rỗng"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.non-numeric-age",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\nabc\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Tuổi cần là số nguyên không âm"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.age-over-120",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n121\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Input không hợp lệ"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.negative-age",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n-1\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Tuổi cần là số nguyên không âm"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.child-ticket",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n10\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Bao: vé trẻ em"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.vip-ticket",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n20\nvip\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Bao: vé VIP"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.standard-ticket",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n20\nstandard\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Bao: vé standard"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    },
+    {
+      "id": "W03.PROJECT.invalid-ticket-type",
+      "file": "weeks/week-03-conditionals/mini-project/starter.py",
+      "stdin": "Bao\n20\ngold\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Input không hợp lệ"
+        }
+      ],
+      "covers": [
+        "Decision Ticket mini-project"
+      ]
+    }
+  ],
+  "auto_score": null,
+  "official_score": null
+}

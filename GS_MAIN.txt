@@ -1,0 +1,345 @@
+// Dán Folder ID thư mục "python-journey-main" (hoặc thư mục "weeks") trên Google Drive vào đây
+const ROOT_FOLDER_ID = 'DAN_FOLDER_ID_CUA_BAN_VAO_DAY';
+
+// Tùy chọn: dán link repo GitHub của bạn nếu đã push (để trống '' nếu chưa dùng)
+const GITHUB_REPO_URL = '';
+
+// Tên file Google Sheets báo cáo tự động
+const REPORT_SHEET_TITLE = 'Python_Journey_Control_Center_Report';
+
+const WEEK_CATALOG = {
+  '01': { phase: 'Giai đoạn 1 · Nền tảng', title: 'Hello Python & Môi trường', flow: 'Exercises → ASCII Card → AutoGrade 5/5 PASS', status: 'Hoàn thành', note: 'AutoGrade 5/5 · Reference checks & Pytest PASS.' },
+  '02': { phase: 'Giai đoạn 1 · Nền tảng', title: 'Variables · Types · I/O', flow: 'Exercises → Practice → Pytest PASS', status: 'Hoàn thành', note: 'Core 10/10 · Practice 3/3 · Bộ test data-driven.' },
+  '03': { phase: 'Giai đoạn 1 · Nền tảng', title: 'Conditionals · Boolean · Guard', flow: 'Exercises → Practice → Pytest 37/37 PASS', status: 'Hoàn thành', note: 'Core 33/33 · Practice 3/3 · Decision Ticket.' },
+  '04': { phase: 'Giai đoạn 1 · Nền tảng', title: 'Strings · Text · Regex Mini-lab', flow: 'Exercises → Practice → Pytest 16/16 PASS', status: 'Hoàn thành', note: 'Core 12/12 · Practice 3/3 · Text Analyzer.' },
+  '05': { phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Lists & Tuples', flow: 'CRUD → Slice/Alias → Unpacking PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.' },
+  '06': { phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Loops (for · while)', flow: 'Range/Zip → Countdown → Comprehension PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.' },
+  '07': { phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Functions & Decomposition', flow: 'Return → Params → Scope → Toolkit PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Personal Utility Toolkit.' },
+  '08': { phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Dictionaries & Sets', flow: 'Freq → Nested → Set Ops → Decision PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Decision Dashboard.' },
+  '09': { phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Midterm Project (2 Tracks)', flow: 'Student Manager + VuaCoc Bot V1 → PASS', status: 'Hoàn thành', note: 'Reference & Catalog (20 nguồn / 10 tiêu chí) PASS.' },
+  '10': { phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Files I/O (TXT · CSV · JSON)', flow: 'Pathlib → DictWriter → Replay Schema PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.' },
+  '11': { phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Exceptions & Debugging', flow: 'Try/Except → Else/Finally → Arena Pytest PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Local Arena & Replay Pytest PASS.' },
+  '12': { phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Testing with Pytest', flow: 'Starter 4/4 Mutants → Multi-file 6/6 Faults PASS', status: 'Hoàn thành', note: 'Student self-check PASS · Reference tests PASS.' },
+  '13': { phase: 'Giai đoạn 4 · Kiến trúc & OOP', title: 'Modules · CLI · Offline HTTP', flow: 'Core → Adapter → CLI → Ticket Desk PASS', status: 'Hoàn thành', note: 'Guided labs 4/4 PASS · Ticket Desk offline PASS.' },
+  '14': { phase: 'Giai đoạn 4 · Kiến trúc & OOP', title: 'OOP Essentials & Composition', flow: 'Classes → Composition → Inheritance → Bot Pytest PASS', status: 'Hoàn thành', note: 'Student checks PASS · Reference & test_bot.py PASS.' },
+  '15': { phase: 'Giai đoạn 4 · Kiến trúc & OOP', title: 'Capstone Project', flow: 'Tổng hợp → Kiểm thử → Bàn giao', status: 'Kế tiếp', note: 'Giai đoạn dự án cuối khóa.' }
+};
+
+function doGet(e) {
+  const params = (e && e.parameter) || {};
+  if (String(params.format || '').toLowerCase() === 'json') {
+    return ContentService.createTextOutput(JSON.stringify(getControlCenterData(), null, 2))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Python Journey — Single Control Center')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function _getWeeksRoot_() {
+  if (!ROOT_FOLDER_ID || ROOT_FOLDER_ID === 'DAN_FOLDER_ID_CUA_BAN_VAO_DAY') {
+    throw new Error('Bạn chưa dán ROOT_FOLDER_ID vào dòng đầu file Code.gs.');
+  }
+  const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  const subs = root.getFoldersByName('weeks');
+  return subs.hasNext() ? subs.next() : root;
+}
+
+function _findWeekFolder_(weekNum) {
+  const pad = String(weekNum || '').padStart(2, '0');
+  const weeksRoot = _getWeeksRoot_();
+  const iter = weeksRoot.getFolders();
+  while (iter.hasNext()) {
+    const f = iter.next();
+    if (new RegExp('^week-' + pad + '\\b', 'i').test(f.getName()) || f.getName().toLowerCase().startsWith('week-' + pad)) {
+      return f;
+    }
+  }
+  throw new Error('Không tìm thấy thư mục week-' + pad + ' trên Google Drive.');
+}
+
+function getControlCenterData() {
+  if (!ROOT_FOLDER_ID || ROOT_FOLDER_ID === 'DAN_FOLDER_ID_CUA_BAN_VAO_DAY') {
+    throw new Error('Bạn chưa dán ROOT_FOLDER_ID vào dòng đầu file Code.gs.');
+  }
+
+  const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  let weeksRoot = root;
+  let rootReadmeUrl = '';
+  let rootProgressUrl = '';
+  let totalRootSubfolders = 0;
+
+  const rootFolders = root.getFolders();
+  while (rootFolders.hasNext()) {
+    const sub = rootFolders.next();
+    totalRootSubfolders++;
+    if (sub.getName().toLowerCase() === 'weeks') {
+      weeksRoot = sub;
+    }
+  }
+
+  const rootFiles = root.getFiles();
+  while (rootFiles.hasNext()) {
+    const f = rootFiles.next();
+    const n = f.getName().toLowerCase();
+    if (n === 'readme.md') rootReadmeUrl = f.getUrl();
+    if (n === 'progress.md') rootProgressUrl = f.getUrl();
+  }
+
+  const weeks = [];
+  const wIter = weeksRoot.getFolders();
+  while (wIter.hasNext()) {
+    const folder = wIter.next();
+    const folderName = folder.getName();
+    const match = folderName.match(/^week-(\d{2})/i);
+    if (!match) continue;
+
+    const num = match[1];
+    const meta = WEEK_CATALOG[num] || {
+      phase: 'Khác',
+      title: folderName,
+      flow: 'Exercises → Checks',
+      status: 'Đang theo dõi',
+      note: 'Thư mục đồng bộ tự động từ Google Drive.'
+    };
+
+    const links = {
+      folder: folder.getUrl(),
+      readme: '',
+      exercises: '',
+      practice: '',
+      checks: '',
+      miniProject: ''
+    };
+
+    const files = folder.getFiles();
+    while (files.hasNext()) {
+      const f = files.next();
+      if (f.getName().toLowerCase() === 'readme.md') {
+        links.readme = f.getUrl();
+        break;
+      }
+    }
+
+    const subNames = [];
+    const subs = folder.getFolders();
+    while (subs.hasNext()) {
+      const s = subs.next();
+      const sn = s.getName().toLowerCase();
+      subNames.push(s.getName());
+      if (sn === 'exercises' || sn === 'starter') links.exercises = s.getUrl();
+      if (sn === 'practice') links.practice = s.getUrl();
+      if (sn === 'mini-project') links.miniProject = s.getUrl();
+      if (sn === 'checks' || sn === 'assessment' || sn === 'learner_tests') {
+        if (!links.checks || sn === 'checks') links.checks = s.getUrl();
+      }
+    }
+
+    weeks.push({
+      num: num,
+      folderName: folderName,
+      phase: meta.phase,
+      title: meta.title,
+      flow: meta.flow,
+      status: meta.status,
+      note: meta.note,
+      subfoldersCount: subNames.length,
+      subfolders: subNames.sort(),
+      updatedAt: Utilities.formatDate(folder.getLastUpdated(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
+      links: links
+    });
+  }
+
+  weeks.sort((a, b) => a.num.localeCompare(b.num));
+  const doneCount = weeks.filter((w) => w.status === 'Hoàn thành').length;
+
+  return {
+    rootName: root.getName(),
+    rootUrl: root.getUrl(),
+    weeksRootUrl: weeksRoot.getUrl(),
+    rootReadmeUrl: rootReadmeUrl,
+    rootProgressUrl: rootProgressUrl,
+    githubUrl: GITHUB_REPO_URL,
+    totalRootSubfolders: totalRootSubfolders,
+    doneCount: doneCount,
+    totalWeeks: weeks.length,
+    checkedAt: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
+    weeks: weeks
+  };
+}
+
+// =============================================================================
+// ĐỢT 3: API ĐỌC & LƯU FILE CODE THỦ CÔNG TRỰC TIẾP LÊN GOOGLE DRIVE
+// =============================================================================
+function listWeekCodeFiles(weekNum) {
+  const weekFolder = _findWeekFolder_(weekNum);
+  const allowedExt = /\.(py|html|htm|css|js|md|json|txt)$/i;
+  const results = [];
+
+  function scan(folder, relPrefix, depth) {
+    if (depth > 2) return;
+    const files = folder.getFiles();
+    while (files.hasNext()) {
+      const f = files.next();
+      const name = f.getName();
+      if (!allowedExt.test(name)) continue;
+      results.push({
+        id: f.getId(),
+        name: name,
+        folder: relPrefix || '(gốc tuần)',
+        url: f.getUrl(),
+        updatedAt: Utilities.formatDate(f.getLastUpdated(), 'Asia/Ho_Chi_Minh', 'dd/MM HH:mm')
+      });
+    }
+    const subs = folder.getFolders();
+    while (subs.hasNext()) {
+      const s = subs.next();
+      const sn = s.getName();
+      if (/^(__pycache__|\.pytest_cache|solutions|examples|html)$/i.test(sn)) continue;
+      scan(s, relPrefix ? relPrefix + '/' + sn : sn, depth + 1);
+    }
+  }
+
+  scan(weekFolder, '', 0);
+  results.sort((a, b) => (a.folder + '/' + a.name).localeCompare(b.folder + '/' + b.name));
+  return results;
+}
+
+function readDriveFileContent(fileId) {
+  if (!fileId) throw new Error('Thiếu fileId.');
+  const file = DriveApp.getFileById(fileId);
+  return {
+    id: file.getId(),
+    name: file.getName(),
+    url: file.getUrl(),
+    content: file.getBlob().getDataAsString('UTF-8')
+  };
+}
+
+function saveCodeToDrive(weekNum, subFolderName, fileName, content) {
+  const cleanName = String(fileName || '').trim().replace(/[\\/:*?"<>|]/g, '');
+  if (!cleanName) throw new Error('Tên file không được để trống.');
+
+  const weekFolder = _findWeekFolder_(weekNum);
+  let targetFolder = weekFolder;
+  const subClean = String(subFolderName || '').trim();
+
+  if (subClean && subClean !== '(gốc tuần)') {
+    const parts = subClean.split('/').filter(Boolean);
+    for (let i = 0; i < parts.length; i++) {
+      const it = targetFolder.getFoldersByName(parts[i]);
+      targetFolder = it.hasNext() ? it.next() : targetFolder.createFolder(parts[i]);
+    }
+  }
+
+  const existing = targetFolder.getFilesByName(cleanName);
+  let file;
+  let action = 'created';
+  if (existing.hasNext()) {
+    file = existing.next();
+    file.setContent(String(content || ''));
+    action = 'updated';
+  } else {
+    file = targetFolder.createFile(cleanName, String(content || ''), MimeType.PLAIN_TEXT);
+  }
+
+  return {
+    ok: true,
+    action: action,
+    id: file.getId(),
+    name: file.getName(),
+    folder: subClean || '(gốc tuần)',
+    url: file.getUrl()
+  };
+}
+
+// =============================================================================
+// ĐỢT 4: XUẤT BÁO CÁO GOOGLE SHEETS TỰ ĐỘNG
+// =============================================================================
+function exportGoogleSheetsReport() {
+  const data = getControlCenterData();
+
+  let ss = null;
+  const existing = DriveApp.getFilesByName(REPORT_SHEET_TITLE);
+  while (existing.hasNext()) {
+    const f = existing.next();
+    if (f.getMimeType() === MimeType.GOOGLE_SHEETS && !f.isTrashed()) {
+      ss = SpreadsheetApp.open(f);
+      break;
+    }
+  }
+  if (!ss) {
+    ss = SpreadsheetApp.create(REPORT_SHEET_TITLE);
+  }
+
+  let sheet = ss.getSheetByName('Tong_Hop_15_Tuan');
+  if (!sheet) {
+    sheet = ss.getActiveSheet();
+    sheet.setName('Tong_Hop_15_Tuan');
+  }
+  sheet.clear();
+
+  // Tiêu đề báo cáo
+  sheet.getRange('A1:H1').merge().setValue('BÁO CÁO TỔNG HỢP TIẾN ĐỘ PYTHON JOURNEY — SINGLE CONTROL CENTER');
+  sheet.getRange('A1').setFontSize(13).setFontWeight('bold').setBackground('#12314d').setFontColor('#ffffff').setHorizontalAlignment('center');
+
+  sheet.getRange('A2:H2').merge().setValue(
+    'Kho nguồn: ' + data.rootName + ' | Cập nhật lúc: ' + data.checkedAt + ' | Hoàn thành: ' + data.doneCount + '/' + data.totalWeeks + ' tuần'
+  );
+  sheet.getRange('A2').setFontSize(10).setFontStyle('italic').setBackground('#eff6ff').setHorizontalAlignment('center');
+
+  const headers = ['Tuần', 'Giai đoạn', 'Chủ đề', 'Trạng thái', 'Quy trình / Flow', 'Ghi chú kiểm chứng', 'Cập nhật Drive', 'Link Drive'];
+  sheet.getRange(4, 1, 1, headers.length).setValues([headers])
+    .setFontWeight('bold')
+    .setBackground('#1e293b')
+    .setFontColor('#ffffff')
+    .setHorizontalAlignment('center');
+
+  const rows = data.weeks.map(function (w) {
+    return [
+      'Week ' + w.num,
+      w.phase,
+      w.title,
+      w.status,
+      w.flow,
+      w.note,
+      w.updatedAt,
+      w.links.folder
+    ];
+  });
+
+  if (rows.length > 0) {
+    sheet.getRange(5, 1, rows.length, headers.length).setValues(rows);
+    sheet.getRange(5, 1, rows.length, 1).setHorizontalAlignment('center').setFontWeight('bold');
+    sheet.getRange(5, 4, rows.length, 1).setHorizontalAlignment('center');
+    sheet.getRange(5, 7, rows.length, 1).setHorizontalAlignment('center');
+
+    // Tô màu trạng thái
+    for (let i = 0; i < rows.length; i++) {
+      const cell = sheet.getRange(5 + i, 4);
+      if (rows[i][3] === 'Hoàn thành') {
+        cell.setBackground('#dcfce7').setFontColor('#15803d').setFontWeight('bold');
+      } else {
+        cell.setBackground('#f1f5f9').setFontColor('#475569');
+      }
+    }
+
+    // Dòng tổng kết có công thức COUNTIF
+    const sumRow = 5 + rows.length + 1;
+    sheet.getRange(sumRow, 1).setValue('TỔNG KẾT').setFontWeight('bold');
+    sheet.getRange(sumRow, 3).setFormula('="Tổng số tuần: " & COUNTA(A5:A' + (4 + rows.length) + ')').setFontWeight('bold');
+    sheet.getRange(sumRow, 4).setFormula('=COUNTIF(D5:D' + (4 + rows.length) + ',"Hoàn thành") & "/" & COUNTA(A5:A' + (4 + rows.length) + ') & " xong"').setFontWeight('bold').setBackground('#fef3c7');
+  }
+
+  sheet.setFrozenRows(4);
+  sheet.autoResizeColumns(1, headers.length);
+
+  return {
+    ok: true,
+    name: REPORT_SHEET_TITLE,
+    url: ss.getUrl(),
+    updatedAt: data.checkedAt,
+    count: rows.length
+  };
+}

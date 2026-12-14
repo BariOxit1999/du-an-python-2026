@@ -1,0 +1,607 @@
+{
+  "schema_version": "1.0",
+  "week": "04",
+  "title": "Week 04 — Strings · Text Processing · Regex Mini-lab",
+  "assessment_type": "formative_self_check",
+  "mode": "student",
+  "scope": {
+    "required_todo_count": 13,
+    "exercises": [
+      {
+        "file": "weeks/week-04-strings/exercises/ex01_indexing.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ],
+        "challenge_excluded": "TODO 4"
+      },
+      {
+        "file": "weeks/week-04-strings/exercises/ex02_methods.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3",
+          "TODO 4"
+        ],
+        "challenge_excluded": "TODO 5"
+      },
+      {
+        "file": "weeks/week-04-strings/exercises/ex03_fstrings.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ],
+        "challenge_excluded": "TODO 4"
+      },
+      {
+        "file": "weeks/week-04-strings/exercises/ex04_regex_mini_lab.py",
+        "required_todos": [
+          "TODO 1",
+          "TODO 2",
+          "TODO 3"
+        ]
+      }
+    ],
+    "excluded_challenges": [
+      "weeks/week-04-strings/exercises/ex01_indexing.py TODO 4 (thử thách)",
+      "weeks/week-04-strings/exercises/ex02_methods.py TODO 5 (thử thách)",
+      "weeks/week-04-strings/exercises/ex03_fstrings.py TODO 4 (thử thách)"
+    ],
+    "mini_project": {
+      "file": "weeks/week-04-strings/mini-project/starter.py",
+      "tested_separately": true
+    },
+    "note": "Bộ test hành vi dựa trên yêu cầu hiện có; không tạo rubric hoặc điểm học phần mới."
+  },
+  "review_items": [
+    {
+      "id": "W04.EX01.TODO3.YEAR-FORMAT",
+      "severity": "manual_review",
+      "description": "Đề bài ghi năm sinh là 2 số tiếp theo, ví dụ lại ghi 099 (3 chữ số); lời giải tham khảo identity[3:5] trả về 2 chữ số. Bộ test chấp nhận cả hai dạng và không tự kết luận dạng nào là đáp án chính thức."
+    }
+  ],
+  "tests": [
+    {
+      "id": "W04.EX01.identity-example",
+      "file": "weeks/week-04-strings/exercises/ex01_indexing.py",
+      "stdin": "001099012345\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Pytho"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^(?:.*(?:ký tự đầu|ky tu dau|first).*)?P\\s*$",
+            "(?i)(ký tự đầu|ky tu dau|first).{0,12}P"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^(?:.*(?:ký tự cuối|ky tu cuoi|last).*)?y\\s*$",
+            "(?i)(ký tự cuối|ky tu cuoi|last).{0,12}y"
+          ]
+        },
+        {
+          "kind": "contains",
+          "value": "Journey"
+        },
+        {
+          "kind": "contains",
+          "value": "yenruoJ nohtyP"
+        },
+        {
+          "kind": "contains",
+          "value": "Pto ore"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tỉnh|tinh|province).{0,20}\\b00\\b"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(giới tính|gioi tinh|gender).{0,20}\\b1\\b"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(năm sinh|nam sinh|year).{0,20}\\b(?:09|099)\\b"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W04.EX01.identity-second",
+      "file": "weeks/week-04-strings/exercises/ex01_indexing.py",
+      "stdin": "079201123456\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Pytho"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^(?:.*(?:ký tự đầu|ky tu dau|first).*)?P\\s*$",
+            "(?i)(ký tự đầu|ky tu dau|first).{0,12}P"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^(?:.*(?:ký tự cuối|ky tu cuoi|last).*)?y\\s*$",
+            "(?i)(ký tự cuối|ky tu cuoi|last).{0,12}y"
+          ]
+        },
+        {
+          "kind": "contains",
+          "value": "Journey"
+        },
+        {
+          "kind": "contains",
+          "value": "yenruoJ nohtyP"
+        },
+        {
+          "kind": "contains",
+          "value": "Pto ore"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tỉnh|tinh|province).{0,20}\\b07\\b"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(giới tính|gioi tinh|gender).{0,20}\\b9\\b"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(năm sinh|nam sinh|year).{0,20}\\b(?:20|201)\\b"
+        }
+      ],
+      "covers": [
+        "ex01 TODO 1",
+        "ex01 TODO 2",
+        "ex01 TODO 3"
+      ]
+    },
+    {
+      "id": "W04.EX02.vietnamese-name-py",
+      "file": "weeks/week-04-strings/exercises/ex02_methods.py",
+      "stdin": "Nguyễn Văn An\nmain.py\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "user@example.com"
+        },
+        {
+          "kind": "contains",
+          "value": "Hello World Python Programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "^\\s*4\\s*$|(?:số lần|count).{0,12}\\b4\\b"
+        },
+        {
+          "kind": "contains",
+          "value": "hello world PYTHON programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(họ|ho|surname).{0,20}Nguyễn"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tên|ten|given name).{0,20}An"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)hợp lệ",
+            "(?i)valid"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)(không.{0,10}hợp lệ|invalid|\\bFalse\\b)"
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3",
+        "ex02 TODO 4"
+      ]
+    },
+    {
+      "id": "W04.EX02.three-part-name-txt",
+      "file": "weeks/week-04-strings/exercises/ex02_methods.py",
+      "stdin": "Trần Ngọc Bảo\nnotes.txt\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "user@example.com"
+        },
+        {
+          "kind": "contains",
+          "value": "Hello World Python Programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "^\\s*4\\s*$|(?:số lần|count).{0,12}\\b4\\b"
+        },
+        {
+          "kind": "contains",
+          "value": "hello world PYTHON programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(họ|ho|surname).{0,20}Trần"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tên|ten|given name).{0,20}Bảo"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)hợp lệ",
+            "(?i)valid"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)(không.{0,10}hợp lệ|invalid|\\bFalse\\b)"
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3",
+        "ex02 TODO 4"
+      ]
+    },
+    {
+      "id": "W04.EX02.single-name-csv",
+      "file": "weeks/week-04-strings/exercises/ex02_methods.py",
+      "stdin": "Bao\ndata.csv\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "user@example.com"
+        },
+        {
+          "kind": "contains",
+          "value": "Hello World Python Programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "^\\s*4\\s*$|(?:số lần|count).{0,12}\\b4\\b"
+        },
+        {
+          "kind": "contains",
+          "value": "hello world PYTHON programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(họ|ho|surname).{0,20}Bao"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tên|ten|given name).{0,20}Bao"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bTrue\\b",
+            "(?i)hợp lệ",
+            "(?i)valid"
+          ]
+        },
+        {
+          "kind": "not_regex",
+          "pattern": "(?i)(không.{0,10}hợp lệ|invalid|\\bFalse\\b)"
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3",
+        "ex02 TODO 4"
+      ]
+    },
+    {
+      "id": "W04.EX02.invalid-extension",
+      "file": "weeks/week-04-strings/exercises/ex02_methods.py",
+      "stdin": "Bao\nimage.png\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "user@example.com"
+        },
+        {
+          "kind": "contains",
+          "value": "Hello World Python Programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "^\\s*4\\s*$|(?:số lần|count).{0,12}\\b4\\b"
+        },
+        {
+          "kind": "contains",
+          "value": "hello world PYTHON programming"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(họ|ho|surname).{0,20}Bao"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?i)(tên|ten|given name).{0,20}Bao"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "\\bFalse\\b",
+            "(?i)không.{0,10}hợp lệ",
+            "(?i)invalid"
+          ]
+        }
+      ],
+      "covers": [
+        "ex02 TODO 1",
+        "ex02 TODO 2",
+        "ex02 TODO 3",
+        "ex02 TODO 4"
+      ]
+    },
+    {
+      "id": "W04.EX03.format-table-invoice",
+      "file": "weeks/week-04-strings/exercises/ex03_fstrings.py",
+      "stdin": "",
+      "checks": [
+        {
+          "kind": "regex",
+          "pattern": "(?i)Học sinh\\s+An.{0,30}20.{0,20}8[,.]57"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*1\\s*=\\s*5\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*2\\s*=\\s*10\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*3\\s*=\\s*15\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*4\\s*=\\s*20\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*5\\s*=\\s*25\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*6\\s*=\\s*30\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*7\\s*=\\s*35\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*8\\s*=\\s*40\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*9\\s*=\\s*45\\s*$"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?m)^\\s*5\\s*[xX×]\\s*10\\s*=\\s*50\\s*$"
+        },
+        {
+          "kind": "contains",
+          "value": "Cà phê"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)35(?:[,. ]?000)(?!\\d)"
+        },
+        {
+          "kind": "contains",
+          "value": "Bánh mì"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)25(?:[,. ]?000)(?!\\d)"
+        },
+        {
+          "kind": "contains",
+          "value": "Nước suối"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)10(?:[,. ]?000)(?!\\d)"
+        },
+        {
+          "kind": "contains",
+          "value": "TỔNG CỘNG"
+        },
+        {
+          "kind": "regex",
+          "pattern": "(?<!\\d)70(?:[,. ]?000)(?!\\d)"
+        }
+      ],
+      "covers": [
+        "ex03 TODO 1",
+        "ex03 TODO 2",
+        "ex03 TODO 3"
+      ]
+    },
+    {
+      "id": "W04.EX04.regex-extraction-search-fullmatch",
+      "file": "weeks/week-04-strings/exercises/ex04_regex_mini_lab.py",
+      "stdin": "",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "PJ-101"
+        },
+        {
+          "kind": "contains",
+          "value": "PJ-205"
+        },
+        {
+          "kind": "not_contains",
+          "value": "XX-999"
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^\\s*101\\s*$",
+            "(?i)(first_number|số đầu tiên|so dau tien).{0,12}101"
+          ]
+        },
+        {
+          "kind": "regex_any",
+          "patterns": [
+            "(?im)^\\s*True\\s*$",
+            "(?i)is_week_code.{0,12}True"
+          ]
+        }
+      ],
+      "covers": [
+        "ex04 TODO 1",
+        "ex04 TODO 2",
+        "ex04 TODO 3"
+      ]
+    },
+    {
+      "id": "W04.PROJECT.normalization-and-counts",
+      "file": "weeks/week-04-strings/mini-project/starter.py",
+      "stdin": "  PYTHON   la  Python \n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "normalized=python la python"
+        },
+        {
+          "kind": "contains",
+          "value": "characters=16"
+        },
+        {
+          "kind": "contains",
+          "value": "words=3"
+        },
+        {
+          "kind": "contains",
+          "value": "python_count=2"
+        },
+        {
+          "kind": "contains",
+          "value": "course_codes=[]"
+        }
+      ],
+      "covers": [
+        "Text Analyzer mini-project"
+      ]
+    },
+    {
+      "id": "W04.PROJECT.substring-count-and-course-codes",
+      "file": "weeks/week-04-strings/mini-project/starter.py",
+      "stdin": "python pythonic PJ-101 PJ-205\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "normalized=python pythonic pj-101 pj-205"
+        },
+        {
+          "kind": "contains",
+          "value": "characters=29"
+        },
+        {
+          "kind": "contains",
+          "value": "words=4"
+        },
+        {
+          "kind": "contains",
+          "value": "python_count=2"
+        },
+        {
+          "kind": "contains",
+          "value": "PJ-101"
+        },
+        {
+          "kind": "contains",
+          "value": "PJ-205"
+        }
+      ],
+      "covers": [
+        "Text Analyzer mini-project"
+      ]
+    },
+    {
+      "id": "W04.PROJECT.empty-text-rejected",
+      "file": "weeks/week-04-strings/mini-project/starter.py",
+      "stdin": "\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "Text không được rỗng"
+        },
+        {
+          "kind": "not_contains",
+          "value": "normalized="
+        }
+      ],
+      "covers": [
+        "Text Analyzer mini-project"
+      ]
+    },
+    {
+      "id": "W04.PROJECT.no-course-code",
+      "file": "weeks/week-04-strings/mini-project/starter.py",
+      "stdin": "Xin   chào Python\n",
+      "checks": [
+        {
+          "kind": "contains",
+          "value": "normalized=xin chào python"
+        },
+        {
+          "kind": "contains",
+          "value": "characters=15"
+        },
+        {
+          "kind": "contains",
+          "value": "words=3"
+        },
+        {
+          "kind": "contains",
+          "value": "python_count=1"
+        },
+        {
+          "kind": "contains",
+          "value": "course_codes=[]"
+        }
+      ],
+      "covers": [
+        "Text Analyzer mini-project"
+      ]
+    }
+  ],
+  "auto_score": null,
+  "official_score": null
+}

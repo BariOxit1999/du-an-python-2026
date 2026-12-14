@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+
+# Learner output
+.learner-output/
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini

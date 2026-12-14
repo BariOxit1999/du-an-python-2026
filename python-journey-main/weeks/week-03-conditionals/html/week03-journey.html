@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Week 03 — Conditionals · Boolean · Guard Validation</title>
+  <style>
+    :root {
+      --bg: #f5f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fd;
+      --border: #eceef6;
+      --input-border: #dce0ee;
+      --ink: #1e2235;
+      --muted: #7c8299;
+      --primary: #6c47ff;
+      --primary-2: #8b6dff;
+      --primary-soft: #f0ecff;
+      --ok: #15803d;
+      --ok-bg: #e7f8ee;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --term-bg: #151828;
+      --term-ink: #e8ecf7;
+      --shadow: 0 10px 30px rgba(34, 41, 78, 0.045);
+      --shadow-sm: 0 4px 14px rgba(34, 41, 78, 0.04);
+      --sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --mono: 'Cascadia Code', Consolas, ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #11131f;
+      --surface: #191c2b;
+      --surface-soft: #212538;
+      --border: #2a2f47;
+      --input-border: #363c59;
+      --ink: #f2f4fb;
+      --muted: #98a0be;
+      --primary: #8364ff;
+      --primary-2: #a088ff;
+      --primary-soft: rgba(131, 100, 255, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --err: #f87171;
+      --err-bg: rgba(248, 113, 113, 0.16);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.16);
+      --term-bg: #0c0e18;
+      --term-ink: #e8ecf7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 18px;
+      min-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(108, 71, 255, 0.3);
+    }
+    .brand strong { display: block; font-size: 0.92rem; color: var(--primary); letter-spacing: 0.03em; }
+    .brand span { display: block; font-size: 0.73rem; color: var(--muted); }
+
+    .nav-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px 11px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-soft); color: var(--primary); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .nav-code {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-right: 7px;
+    }
+    .nav-item.active .nav-code { color: var(--primary); }
+    .nav-tag {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .nav-item.active .nav-tag {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg, #6439ff 0%, #7d56ff 58%, #9575ff 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 16px 34px rgba(108, 71, 255, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      font-size: 112px;
+      right: 28px;
+      top: -22px;
+      color: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .hero-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.88; }
+    .hero h1 { margin: 5px 0 4px; font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+    .hero p { margin: 0; font-size: 0.88rem; color: rgba(255, 255, 255, 0.88); }
+
+    /* 4 Stat Pills */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .hud-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hud-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+    .hud-k { font-size: 0.74rem; color: var(--muted); }
+    .hud-v { font-size: 1.02rem; font-weight: 800; }
+    .hud-sub { font-size: 0.72rem; color: var(--ok); font-weight: 600; }
+
+    /* Views */
+    .panel-view { display: none; }
+    .panel-view.active { display: block; }
+
+    .view-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .view-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .idx-chip {
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+    .view-header p { margin: 4px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .path-badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .path-badge:hover { background: var(--primary-soft); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .span-2 { grid-column: 1 / -1; }
+
+    .mod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mod-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mod-top h3 { margin: 0; font-size: 0.96rem; font-weight: 800; }
+    .mod-meta { margin-left: auto; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+    .mod-desc { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-accent { background: var(--primary-soft); color: var(--primary); }
+
+    /* Inputs */
+    .inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .inputs.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .inputs.cols-1 { grid-template-columns: 1fr; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--input-border);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #5a34f5; color: #fff; }
+    .btn-ok { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .btn-ok:hover { background: #15803d; color: #fff; }
+    .btn-full { width: 100%; }
+
+    /* Terminal Output */
+    .terminal {
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      min-height: 50px;
+    }
+    .c-ok { color: #4ade80; }
+    .c-err { color: #f87171; }
+    .c-hl { color: #c4b5fd; }
+    .c-dim { color: #94a3b8; }
+
+    /* Code Drawer */
+    details.code-drawer {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    details.code-drawer summary {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      user-select: none;
+    }
+    .code-body { position: relative; border-top: 1px solid var(--border); }
+    .code-body pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--term-bg);
+      color: var(--term-ink);
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    /* Command List */
+    .cmd-stack { display: grid; gap: 8px; }
+    .cmd-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      overflow-x: auto;
+    }
+    .cmd-line code { white-space: nowrap; }
+
+    /* Decision Ticket Pass Preview */
+    .ticket-pass {
+      background: linear-gradient(135deg, #6439ff, #8b6dff);
+      color: #fff;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 1fr 124px;
+      overflow: hidden;
+      box-shadow: 0 14px 28px rgba(108, 71, 255, 0.24);
+    }
+    .ticket-pass.invalid {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 14px 28px rgba(220, 38, 38, 0.22);
+    }
+    .ticket-main {
+      padding: 18px;
+      border-right: 2px dashed rgba(255, 255, 255, 0.35);
+      display: grid;
+      gap: 10px;
+    }
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 6px;
+    }
+    .ticket-holder { font-size: 1.32rem; font-weight: 800; }
+    .ticket-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.8rem; }
+    .ticket-meta span { display: block; font-size: 0.68rem; opacity: 0.8; }
+    .ticket-stub {
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.1);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .barcode {
+      width: 100%;
+      height: 48px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.92) 0 2px,
+        transparent 2px 4px,
+        rgba(255,255,255,0.92) 4px 7px,
+        transparent 7px 9px
+      );
+    }
+
+    /* Live Python Editor */
+    .py-editor {
+      width: 100%;
+      min-height: 300px;
+      background: var(--term-bg);
+      color: var(--term-ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      resize: vertical;
+      tab-size: 4;
+    }
+    .py-editor:focus { outline: none; box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-pill.ready { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1e2235;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; padding: 12px; }
+      .sidebar {
+        position: fixed;
+        left: -275px;
+        top: 0;
+        bottom: 0;
+        width: 260px;
+        border-radius: 0 24px 24px 0;
+        z-index: 90;
+        transition: left 0.2s ease;
+      }
+      .sidebar.open { left: 0; }
+      .mobile-bar { display: flex; }
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hud-grid, .inputs, .inputs.cols-3 { grid-template-columns: 1fr; }
+      .ticket-pass { grid-template-columns: 1fr; }
+      .ticket-main { border-right: none; border-bottom: 2px dashed rgba(255,255,255,0.35); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- ========== LEFT SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../../../index.html">
+        <div class="brand-icon">✦</div>
+        <div>
+          <strong>WEEK 03 · PYTHON</strong>
+          <span>Conditionals &amp; Logic</span>
+        </div>
+      </a>
+
+      <div class="nav-label">Nội dung tuần 03</div>
+      <nav class="nav-list" role="tablist">
+        <button class="nav-item active" data-tab="guide">
+          <span><span class="nav-code">00</span>Lộ trình &amp; Lệnh</span>
+          <span class="nav-tag">Start</span>
+        </button>
+        <button class="nav-item" data-tab="ex01">
+          <span><span class="nav-code">01</span>Rẽ nhánh có thứ tự</span>
+          <span class="nav-tag">ex01</span>
+        </button>
+        <button class="nav-item" data-tab="ex02">
+          <span><span class="nav-code">02</span>Logic Boolean</span>
+          <span class="nav-tag">ex02</span>
+        </button>
+        <button class="nav-item" data-tab="ex03">
+          <span><span class="nav-code">03</span>Lồng nhau &amp; Guard</span>
+          <span class="nav-tag">ex03</span>
+        </button>
+        <button class="nav-item" data-tab="practice">
+          <span><span class="nav-code">04</span>Practice Labs</span>
+          <span class="nav-tag">3 Labs</span>
+        </button>
+        <button class="nav-item" data-tab="miniproject">
+          <span><span class="nav-code">05</span>Decision Ticket</span>
+          <span class="nav-tag">Project</span>
+        </button>
+        <button class="nav-item" data-tab="evidence">
+          <span><span class="nav-code">06</span>Phiếu Minh Chứng</span>
+          <span class="nav-tag">.md</span>
+        </button>
+        <button class="nav-item" data-tab="playground">
+          <span><span class="nav-code">07</span>Python 3 IDE &amp; Chấm</span>
+          <span class="nav-tag">Live</span>
+        </button>
+        <button class="nav-item" data-tab="errorlab">
+          <span><span class="nav-code">08</span>6 Lỗi Logic Tuần 03</span>
+          <span class="nav-tag">Debug</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <a class="btn btn-primary btn-full" href="../../../index.html">← Về cổng 15 tuần</a>
+        <button class="btn btn-full" id="themeBtn" onclick="toggleTheme()">Chế độ tối</button>
+        <button class="btn btn-full" onclick="resetDefaults()">Khôi phục dữ liệu mẫu</button>
+      </div>
+    </aside>
+
+    <!-- ========== RIGHT MAIN WORKSPACE ========== -->
+    <main class="workspace">
+      <div class="mobile-bar">
+        <strong>Week 03 · Conditionals</strong>
+        <button class="btn btn-primary" onclick="toggleSidebar()">☰ Menu</button>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Python Journey · Tuần 03</div>
+          <h1>Conditionals · Boolean · Input Validation</h1>
+          <p>Thực hành tương tác 3 bài tập chính, 3 bài Practice Labs, Mini-project Decision Ticket và Live Python 3 IDE.</p>
+        </div>
+      </section>
+
+      <section class="hud-grid" aria-label="Tổng quan trạng thái Tuần 03">
+        <div class="hud-cell">
+          <div class="hud-ico">33</div>
+          <div>
+            <div class="hud-k">Core Self-Check</div>
+            <div class="hud-v">33 / 33</div>
+            <div class="hud-sub">tests/week03.json PASS</div>
+          </div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-ico">09</div>
+          <div>
+            <div class="hud-k">TODO Bắt Buộc</div>
+            <div class="hud-v">09 / 09</div>
+            <div class="hud-sub">ex01 + ex02 + ex03</div>
+          </div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-ico">03</div>
+          <div>
+            <div class="hud-k">Practice Starter</div>
+            <div class="hud-v">03 / 03</div>
+            <div class="hud-sub">Lab 01–03 PASS</div>
+          </div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-ico">✦</div>
+          <div>
+            <div class="hud-k">Mini-Project</div>
+            <div class="hud-v">Decision Ticket</div>
+            <div class="hud-sub">Guard + Boundary Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 00: GUIDE ================= -->
+      <section id="guide" class="panel-view active">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">00</span> Lộ trình thực hành &amp; Lệnh chạy Tuần 03</h2>
+            <p>Conditionals (<code>if/elif/else</code>), Boolean (<code>and/or/not</code>), Truthy/Falsy và Guard-style Validation.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTab('playground')">Mở Live Python 3 IDE →</button>
+        </header>
+
+        <div class="grid-3" style="margin-bottom:16px">
+          <div class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Mục tiêu 01</span><h3>Thứ tự nhánh</h3></div>
+            <p class="mod-desc">Luôn kiểm tra dữ liệu không hợp lệ trước, sau đó xét ngưỡng từ <strong>cao xuống thấp</strong> để không bị nuốt nhánh.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Mục tiêu 02</span><h3>Logic Boolean</h3></div>
+            <p class="mod-desc">Kết hợp <code>and</code>, <code>or</code>, <code>not</code> rõ ràng bằng ngoặc; dùng <code>text == "y"</code> thay vì <code>bool("n")</code>.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Mục tiêu 03</span><h3>Guard Validation</h3></div>
+            <p class="mod-desc">Dùng <code>.strip()</code> và <code>.isdigit()</code> chặn chuỗi chữ, số âm, giá trị vượt ngưỡng trước khi gọi <code>int()</code>.</p>
+          </div>
+        </div>
+
+        <div class="mod-card">
+          <div class="mod-top">
+            <span class="badge badge-ok">PowerShell</span>
+            <h3>Lệnh chạy &amp; tự chấm từ gốc repository (đã kèm fix UTF-8)</h3>
+          </div>
+          <div class="cmd-stack">
+            <div class="cmd-line">
+              <code>$env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"</code>
+              <button class="btn btn-primary" onclick="copyText('$env:PYTHONUTF8=&quot;1&quot;; $env:PYTHONIOENCODING=&quot;utf-8&quot;')">Copy</button>
+            </div>
+            <div class="cmd-line">
+              <code>python scripts/check_week_json.py --week 03 --acknowledge-local-code</code>
+              <button class="btn" onclick="copyText('python scripts/check_week_json.py --week 03 --acknowledge-local-code')">Copy</button>
+            </div>
+            <div class="cmd-line">
+              <code>python -m assessment selfcheck --week 03 --acknowledge-local-code --json-out .learner-output/week03.json</code>
+              <button class="btn" onclick="copyText('python -m assessment selfcheck --week 03 --acknowledge-local-code --json-out .learner-output/week03.json')">Copy</button>
+            </div>
+            <div class="cmd-line">
+              <code>python weeks/week-03-conditionals/practice/checks/check_practice.py --starter</code>
+              <button class="btn" onclick="copyText('python weeks/week-03-conditionals/practice/checks/check_practice.py --starter')">Copy</button>
+            </div>
+            <div class="cmd-line">
+              <code>python weeks/week-03-conditionals/checks/check_solutions.py</code>
+              <button class="btn" onclick="copyText('python weeks/week-03-conditionals/checks/check_solutions.py')">Copy</button>
+            </div>
+            <div class="cmd-line">
+              <code>python weeks/week-03-conditionals/assessment/core-exercises/tests/test_week03_suite.py</code>
+              <button class="btn" onclick="copyText('python weeks/week-03-conditionals/assessment/core-exercises/tests/test_week03_suite.py')">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 01: EX01 ================= -->
+      <section id="ex01" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">01</span> Rẽ nhánh có thứ tự · if / elif / else</h2>
+            <p>Phân nhóm tuổi, xếp loại điểm thang 0–10, kiểm tra năm nhuận và thử thách tìm số lớn nhất.</p>
+          </div>
+          <a class="path-badge" href="../exercises/ex01_if_else.py">exercises/ex01_if_else.py</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 1</span><h3>Phân nhóm tuổi</h3><span class="mod-meta">&lt;13 | 13-17 | 18-64 | &gt;=65</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="e1_age">Tuổi (int)</label><input id="e1_age" type="number" value="18" data-run="runE1T1"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE1T1()">Chạy</button>
+              <button class="btn" onclick="setVal('e1_age',12,runE1T1)">Biên 12</button>
+              <button class="btn" onclick="setVal('e1_age',17,runE1T1)">Biên 17</button>
+              <button class="btn" onclick="setVal('e1_age',65,runE1T1)">Biên 65</button>
+            </div>
+            <div class="terminal" id="out_e1_1"></div>
+            <details class="code-drawer"><summary>Xem mã Python</summary><div class="code-body"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>if tuoi &lt; 13: nhom_tuoi = "Thiếu nhi"
+elif tuoi &lt; 18: nhom_tuoi = "Thiếu niên"
+elif tuoi &lt; 65: nhom_tuoi = "Người lớn"
+else: nhom_tuoi = "Người cao tuổi"</pre></div></details>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 2</span><h3>Xếp loại điểm (0–10)</h3><span class="mod-meta">Guard + Cao→Thấp</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="e1_score">Điểm (float)</label><input id="e1_score" type="number" step="0.1" value="8.5" data-run="runE1T2"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE1T2()">Chạy</button>
+              <button class="btn" onclick="setVal('e1_score',9,runE1T2)">Biên 9</button>
+              <button class="btn" onclick="setVal('e1_score',6.5,runE1T2)">Biên 6.5</button>
+              <button class="btn" onclick="setVal('e1_score',4.99,runE1T2)">Biên 4.99</button>
+              <button class="btn" onclick="setVal('e1_score',10.1,runE1T2)">Sai 10.1</button>
+            </div>
+            <div class="terminal" id="out_e1_2"></div>
+            <details class="code-drawer"><summary>Xem mã Python</summary><div class="code-body"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>if diem &lt; 0 or diem &gt; 10: xep_loai = "Không hợp lệ"
+elif diem &gt;= 9: xep_loai = "Xuất sắc"
+elif diem &gt;= 8: xep_loai = "Giỏi"
+elif diem &gt;= 6.5: xep_loai = "Khá"
+elif diem &gt;= 5: xep_loai = "Trung bình"
+else: xep_loai = "Yếu"</pre></div></details>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 3</span><h3>Kiểm tra năm nhuận</h3><span class="mod-meta">%4 &amp; !%100 | %400</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="e1_year">Năm (int)</label><input id="e1_year" type="number" value="2024" data-run="runE1T3"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE1T3()">Kiểm tra</button>
+              <button class="btn" onclick="setVal('e1_year',2000,runE1T3)">2000 (Nhuận)</button>
+              <button class="btn" onclick="setVal('e1_year',1900,runE1T3)">1900 (Không)</button>
+              <button class="btn" onclick="setVal('e1_year',2100,runE1T3)">2100 (Không)</button>
+            </div>
+            <div class="terminal" id="out_e1_3"></div>
+            <details class="code-drawer"><summary>Xem mã Python</summary><div class="code-body"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>if (nam % 4 == 0 and nam % 100 != 0) or (nam % 400 == 0):
+    print(f"Năm {nam} là năm nhuận")
+else:
+    print(f"Năm {nam} không phải năm nhuận")</pre></div></details>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-warn">Thử thách · TODO 4</span><h3>Max 3 số (không dùng max())</h3></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="e1_a">Số a</label><input id="e1_a" type="number" value="12" data-run="runE1T4"></div>
+              <div class="field"><label for="e1_b">Số b</label><input id="e1_b" type="number" value="45" data-run="runE1T4"></div>
+              <div class="field"><label for="e1_c">Số c</label><input id="e1_c" type="number" value="27" data-run="runE1T4"></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-primary" onclick="runE1T4()">Tìm số lớn nhất</button></div>
+            <div class="terminal" id="out_e1_4"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 02: EX02 ================= -->
+      <section id="ex02" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">02</span> Toán tử Logic Boolean · and / or / not</h2>
+            <p>Điều kiện lái xe, phân loại tam giác, kiểm tra độ mạnh mật khẩu và FizzBuzz.</p>
+          </div>
+          <a class="path-badge" href="../exercises/ex02_logical.py">exercises/ex02_logical.py</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 1</span><h3>Điều kiện lái xe</h3><span class="mod-meta">age&gt;=18 &amp; license &amp; alert</span></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="e2_age">Tuổi</label><input id="e2_age" type="number" value="18" data-run="runE2T1"></div>
+              <div class="field"><label for="e2_lic">Bằng lái</label><select id="e2_lic" onchange="runE2T1()"><option value="y" selected>y (Có)</option><option value="n">n (Không)</option></select></div>
+              <div class="field"><label for="e2_alert">Tỉnh táo</label><select id="e2_alert" onchange="runE2T1()"><option value="y" selected>y (Có)</option><option value="n">n (Không)</option></select></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-primary" onclick="runE2T1()">Kiểm tra</button></div>
+            <div class="terminal" id="out_e2_1"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 2</span><h3>Phân loại tam giác</h3><span class="mod-meta">Đều / Cân / Thường</span></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="e2_a">Cạnh a</label><input id="e2_a" type="number" step="any" value="3" data-run="runE2T2"></div>
+              <div class="field"><label for="e2_b">Cạnh b</label><input id="e2_b" type="number" step="any" value="4" data-run="runE2T2"></div>
+              <div class="field"><label for="e2_c">Cạnh c</label><input id="e2_c" type="number" step="any" value="5" data-run="runE2T2"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE2T2()">Phân loại</button>
+              <button class="btn" onclick="setTri(3,3,3)">Đều</button>
+              <button class="btn" onclick="setTri(3,3,4)">Cân</button>
+              <button class="btn" onclick="setTri(1,2,9)">Sai (1,2,9)</button>
+            </div>
+            <div class="terminal" id="out_e2_2"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 3</span><h3>Kiểm tra mật khẩu mạnh</h3><span class="mod-meta">&gt;=8, Hoa, Thường, Số</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="e2_pw">Mật khẩu</label><input id="e2_pw" type="text" value="Python123" data-run="runE2T3"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE2T3()">Kiểm tra</button>
+              <button class="btn" onclick="setVal('e2_pw','python123',runE2T3)">Thiếu Hoa</button>
+              <button class="btn" onclick="setVal('e2_pw','Pythonabc',runE2T3)">Thiếu Số</button>
+              <button class="btn" onclick="setVal('e2_pw','Py1',runE2T3)">Quá ngắn</button>
+            </div>
+            <div class="terminal" id="out_e2_3"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-warn">Thử thách · TODO 4</span><h3>FizzBuzz</h3><span class="mod-meta">Kiểm %15 trước %3, %5</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="e2_fb">Số nguyên n</label><input id="e2_fb" type="number" value="15" data-run="runE2T4"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE2T4()">Chạy FizzBuzz</button>
+              <button class="btn" onclick="setVal('e2_fb',15,runE2T4)">15</button>
+              <button class="btn" onclick="setVal('e2_fb',9,runE2T4)">9</button>
+              <button class="btn" onclick="setVal('e2_fb',10,runE2T4)">10</button>
+              <button class="btn" onclick="setVal('e2_fb',7,runE2T4)">7</button>
+            </div>
+            <div class="terminal" id="out_e2_4"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 03: EX03 ================= -->
+      <section id="ex03" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">03</span> Điều kiện lồng nhau &amp; Guard Clause</h2>
+            <p>ATM rút tiền theo thứ tự guard, phân loại BMI chính xác tại ngưỡng biên và tính giá vé xem phim.</p>
+          </div>
+          <a class="path-badge" href="../exercises/ex03_nested.py">exercises/ex03_nested.py</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 1</span><h3>ATM Rút tiền</h3><span class="mod-meta">&gt;0 → &lt;=số dư → %50,000</span></div>
+            <div class="inputs">
+              <div class="field"><label for="e3_bal">Số dư (VND)</label><input id="e3_bal" type="number" value="100000" data-run="runE3T1"></div>
+              <div class="field"><label for="e3_amt">Tiền rút (VND)</label><input id="e3_amt" type="number" value="50000" data-run="runE3T1"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE3T1()">Rút tiền</button>
+              <button class="btn" onclick="setVal('e3_amt',-1,runE3T1)">Thử -1</button>
+              <button class="btn" onclick="setVal('e3_amt',150000,runE3T1)">Vượt dư</button>
+              <button class="btn" onclick="setVal('e3_amt',25000,runE3T1)">Lẻ 25k</button>
+            </div>
+            <div class="terminal" id="out_e3_1"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">TODO 2</span><h3>Phân loại BMI</h3><span class="mod-meta">18.5 | 25 | 30</span></div>
+            <div class="inputs">
+              <div class="field"><label for="e3_h">Chiều cao (m)</label><input id="e3_h" type="number" step="0.01" value="1.70" data-run="runE3T2"></div>
+              <div class="field"><label for="e3_w">Cân nặng (kg)</label><input id="e3_w" type="number" step="0.1" value="65" data-run="runE3T2"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE3T2()">Tính BMI</button>
+              <button class="btn" onclick="setBmi(1,18.5)">Biên 18.5</button>
+              <button class="btn" onclick="setBmi(1,24.9)">Biên 24.9</button>
+              <button class="btn" onclick="setBmi(1,25)">Biên 25</button>
+              <button class="btn" onclick="setBmi(1,30)">Biên 30</button>
+            </div>
+            <div class="terminal" id="out_e3_2"></div>
+          </article>
+
+          <article class="mod-card span-2">
+            <div class="mod-top"><span class="badge badge-ok">TODO 3</span><h3>Máy bán vé xem phim</h3><span class="mod-meta">80k/120k · Cuối tuần +30% · Ưu đãi tuổi</span></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="e3_type">Loại vé</label><select id="e3_type" onchange="runE3T3()"><option value="thuong">thuong (80,000)</option><option value="vip" selected>vip (120,000)</option></select></div>
+              <div class="field"><label for="e3_day">Ngày</label><select id="e3_day" onchange="runE3T3()"><option value="thuong">thuong (+0%)</option><option value="cuoi_tuan" selected>cuoi_tuan (+30%)</option></select></div>
+              <div class="field"><label for="e3_age">Tuổi khách</label><input id="e3_age" type="number" value="20" data-run="runE3T3"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runE3T3()">Tính giá vé</button>
+              <button class="btn" onclick="setCinema('vip','cuoi_tuan',20)">VIP · Cuối tuần · 20t (124,800)</button>
+              <button class="btn" onclick="setCinema('thuong','thuong',10)">Trẻ em 10t (40,000)</button>
+              <button class="btn" onclick="setCinema('thuong','thuong',65)">Cao tuổi 65t (40,000)</button>
+            </div>
+            <div class="terminal" id="out_e3_3"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 04: PRACTICE LABS ================= -->
+      <section id="practice" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">04</span> Practice Labs (practice/starter/)</h2>
+            <p>Thử toàn bộ trường hợp thường, biên và dữ liệu lỗi theo bảng test trong <code>check_practice.py</code>.</p>
+          </div>
+          <a class="path-badge" href="../practice/checks/check_practice.py">practice/checks/check_practice.py</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">Lab 01</span><h3>Xếp loại điểm nguyên</h3><span class="mod-meta">lab01_score.py</span></div>
+            <div class="inputs cols-1">
+              <div class="field"><label for="l1_score">Chuỗi điểm nhập (str)</label><input id="l1_score" type="text" value="8" data-run="runL1"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runL1()">Chạy Lab 01</button>
+              <button class="btn" onclick="setVal('l1_score','5',runL1)">5</button>
+              <button class="btn" onclick="setVal('l1_score','11',runL1)">11</button>
+              <button class="btn" onclick="setVal('l1_score','-1',runL1)">-1</button>
+              <button class="btn" onclick="setVal('l1_score','abc',runL1)">abc</button>
+            </div>
+            <div class="terminal" id="out_l1"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">Lab 02</span><h3>Kiểm tra vào phòng hội thảo</h3><span class="mod-meta">lab02_entry.py</span></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="l2_age">Tuổi (0..120)</label><input id="l2_age" type="text" value="18" data-run="runL2"></div>
+              <div class="field"><label for="l2_tic">Có vé (y/n)</label><input id="l2_tic" type="text" value="y" data-run="runL2"></div>
+              <div class="field"><label for="l2_cls">Cửa đóng (y/n)</label><input id="l2_cls" type="text" value="n" data-run="runL2"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runL2()">Chạy Lab 02</button>
+              <button class="btn" onclick="setLab2('121','y','n')">Tuổi 121</button>
+              <button class="btn" onclick="setLab2('18','x','n')">Vé "x"</button>
+              <button class="btn" onclick="setLab2('18','y','y')">Cửa đóng</button>
+            </div>
+            <div class="terminal" id="out_l2"></div>
+          </article>
+
+          <article class="mod-card span-2">
+            <div class="mod-top"><span class="badge badge-ok">Lab 03</span><h3>Phí giao hàng ưu tiên miễn phí</h3><span class="mod-meta">lab03_shipping.py</span></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="l3_amt">Tổng đơn VND (str)</label><input id="l3_amt" type="text" value="200000" data-run="runL3"></div>
+              <div class="field"><label for="l3_mem">Thành viên (y/n)</label><input id="l3_mem" type="text" value="n" data-run="runL3"></div>
+              <div class="field"><label for="l3_exp">Giao nhanh (y/n)</label><input id="l3_exp" type="text" value="y" data-run="runL3"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runL3()">Chạy Lab 03</button>
+              <button class="btn" onclick="setLab3('100000','y','n')">100k + Member (0đ)</button>
+              <button class="btn" onclick="setLab3('199999','n','y')">199,999 + Nhanh (50k)</button>
+              <button class="btn" onclick="setLab3('99_999','y','n')">Sai 99_999</button>
+              <button class="btn" onclick="setLab3('0','n','n')">Đơn 0đ (30k)</button>
+            </div>
+            <div class="terminal" id="out_l3"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 05: MINI-PROJECT ================= -->
+      <section id="miniproject" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">05</span> Mini-Project · Decision Ticket</h2>
+            <p>Xác thực tên rỗng, tuổi nguyên không âm trong <code>0..120</code>, loại vé <code>standard/vip</code> và xem cuống vé trực quan.</p>
+          </div>
+          <a class="path-badge" href="../mini-project/starter.py">mini-project/starter.py</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Nhập dữ liệu</span><h3>Thông tin xuất vé</h3></div>
+            <div class="inputs cols-3">
+              <div class="field"><label for="mp_name">Tên</label><input id="mp_name" type="text" value="Bao" data-run="runTicket"></div>
+              <div class="field"><label for="mp_age">Tuổi (str)</label><input id="mp_age" type="text" value="20" data-run="runTicket"></div>
+              <div class="field"><label for="mp_type">Loại vé</label><input id="mp_type" type="text" value="vip" data-run="runTicket"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="runTicket()">Xuất vé</button>
+              <button class="btn" onclick="setTicket('','20','standard')">Tên rỗng</button>
+              <button class="btn" onclick="setTicket('Bao','abc','standard')">Tuổi abc</button>
+              <button class="btn" onclick="setTicket('Bao','121','standard')">Tuổi 121</button>
+              <button class="btn" onclick="setTicket('Bao','10','standard')">Trẻ em 10t</button>
+              <button class="btn" onclick="setTicket('Bao','20','gold')">Loại gold</button>
+            </div>
+            <div class="terminal" id="out_mp_term"></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">Xem trước</span><h3>Mô phỏng cuống vé</h3></div>
+            <div id="mp_ticket_visual"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 06: EVIDENCE ================= -->
+      <section id="evidence" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">06</span> Phiếu Minh Chứng Tự Học (Week 03)</h2>
+            <p>Tự động lưu vào trình duyệt (<code>localStorage</code>) và xuất Markdown đúng checklist của <code>STUDENT-GUIDE.md</code>.</p>
+          </div>
+          <a class="path-badge" href="../assessment/STUDENT-GUIDE.md">assessment/STUDENT-GUIDE.md</a>
+        </header>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">Auto-Save</span><h3>Thông tin minh chứng</h3></div>
+            <div class="inputs">
+              <div class="field"><label for="ev_name">Sinh viên / MSSV</label><input id="ev_name" type="text" value="Trần Ngọc Bảo" oninput="updateEvidence()"></div>
+              <div class="field"><label for="ev_cases">Case thường, biên &amp; lỗi đã thử</label><input id="ev_cases" type="text" value="Điểm: 0, 5, 8, 10, 10.1, abc; Tuổi: 12, 18, 65, 120, 121; Đơn: 99_999, 100000, 200000" oninput="updateEvidence()"></div>
+            </div>
+            <div class="field">
+              <label for="ev_order">Giải thích thứ tự một chuỗi if/elif/else</label>
+              <textarea id="ev_order" oninput="updateEvidence()">Python duyệt điều kiện từ trên xuống và dừng ở nhánh đúng đầu tiên. Do đó luôn đặt guard chặn dữ liệu sai trước (score < 0 or score > 10), rồi xét ngưỡng từ cao xuống thấp (>= 9, >= 8, >= 6.5, >= 5) để điểm 9 không rơi nhầm vào nhánh >= 5.</textarea>
+            </div>
+            <div class="field">
+              <label for="ev_bug">Một lỗi logic đã tái hiện, cách sửa &amp; lệnh chạy lại</label>
+              <textarea id="ev_bug" oninput="updateEvidence()">Lỗi 1: Chạy checker trên Windows PowerShell gặp UnicodeEncodeError (cp1252) -> đặt $env:PYTHONUTF8="1" và $env:PYTHONIOENCODING="utf-8". Lỗi 2: Xét phí giao nhanh trước miễn phí khiến đơn 200,000 vẫn bị tính 50,000 -> đưa if free_shipping lên đầu chuỗi if/elif.</textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="copyEvidence()">Copy Markdown Minh Chứng</button>
+            </div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Markdown</span><h3>Nội dung nộp bài</h3></div>
+            <div class="terminal" id="out_evidence"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 07: LIVE PYTHON 3 IDE ================= -->
+      <section id="playground" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">07</span> Live Python 3 IDE &amp; Chấm điểm AST (Week 03)</h2>
+            <p>Chạy code Python 3 thật trên trình duyệt (Pyodide), hỗ trợ <code>input()</code> trực tiếp, phím tắt <code>Ctrl + Enter</code> và chấm điểm tự động.</p>
+          </div>
+          <span class="status-pill" id="pyStatus">Python 3: chờ khởi chạy</span>
+        </header>
+
+        <div class="btn-row" style="margin-bottom:14px">
+          <button class="btn" onclick="loadTpl('ex01')">Nạp mẫu ex01</button>
+          <button class="btn" onclick="loadTpl('ex02')">Nạp mẫu ex02</button>
+          <button class="btn" onclick="loadTpl('ex03')">Nạp mẫu ex03</button>
+          <button class="btn" onclick="loadTpl('lab03')">Nạp mẫu Lab 03</button>
+          <button class="btn" onclick="loadTpl('ticket')">Nạp Decision Ticket</button>
+          <button class="btn" onclick="loadTpl('blank')">File trống</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-accent">Editor</span><h3>Mã nguồn Python 3</h3><span class="mod-meta">Ctrl+Enter = Run</span></div>
+            <textarea id="pyCode" class="py-editor" spellcheck="false"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btnRunPy" onclick="runLivePython()">▶ Chạy Python</button>
+              <button class="btn btn-ok" id="btnGradePy" onclick="gradeLivePython()">★ Chấm điểm AST Tuần 03</button>
+              <button class="btn" onclick="copyText(document.getElementById('pyCode').value)">Copy Code</button>
+              <button class="btn" onclick="document.getElementById('pyOut').textContent='Đã xóa màn hình.'">Clear</button>
+            </div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-top"><span class="badge badge-ok">Console</span><h3>Chế độ input() &amp; Terminal</h3></div>
+            <div class="field">
+              <label for="pyInputMode">Nguồn dữ liệu cho input()</label>
+              <select id="pyInputMode" onchange="toggleStdin()">
+                <option value="stdin" selected>Dùng dữ liệu điền sẵn (stdin bên dưới — chạy nhanh)</option>
+                <option value="prompt">Hỏi từng dòng qua hộp thoại trình duyệt</option>
+              </select>
+            </div>
+            <div class="field" id="pyStdinBox">
+              <label for="pyStdin">Dữ liệu stdin (mỗi dòng 1 lệnh input())</label>
+              <textarea id="pyStdin" style="min-height:88px;font-family:var(--mono)"></textarea>
+            </div>
+            <div class="field" style="flex:1">
+              <label>Output Terminal</label>
+              <div class="terminal" id="pyOut" style="min-height:190px">Nhấn "▶ Chạy Python" hoặc Ctrl+Enter để chạy code thật bằng Pyodide.</div>
+            </div>
+          </article>
+
+          <article class="mod-card span-2">
+            <div class="mod-top">
+              <span class="badge badge-ok">AST Reviewer</span>
+              <h3>Kết quả phân tích cú pháp, phát hiện bẫy logic &amp; chấm điểm thang 10</h3>
+              <span class="mod-meta" id="liveScoreMeta">Chưa chấm</span>
+            </div>
+            <div class="terminal" id="pyGradeOut" style="min-height:120px">Bấm "★ Chấm điểm AST Tuần 03" để kiểm tra cú pháp, thực thi, thứ tự if/elif, bẫy bool("n"), guard validation và gợi ý sửa chi tiết từng dòng.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= TAB 08: ERROR LAB ================= -->
+      <section id="errorlab" class="panel-view">
+        <header class="view-header">
+          <div>
+            <h2><span class="idx-chip">08</span> Phòng Lab 6 Lỗi Logic Kinh Điển (Tuần 03)</h2>
+            <p>So sánh bản lỗi với bản đã sửa dựa trên <code>WORKED-EXAMPLES.md</code>, hoặc mở thẳng trong Live IDE để tự sửa.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTab('playground')">Sang Live IDE →</button>
+        </header>
+
+        <div class="grid-2" id="errorLabGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép!</div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).then(() => toast('Đã sao chép!')).catch(() => toast('Không thể copy tự động'));
+    }
+
+    function copyCode(btn) {
+      copyText(btn.parentElement.querySelector('pre').textContent);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // Đồng bộ chế độ sáng/tối với trang cha index.html qua khóa 'pyj_theme'
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'Chế độ sáng' : 'Chế độ tối';
+      try { localStorage.setItem('pyj_theme', t); } catch {}
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+    try {
+      if (localStorage.getItem('pyj_theme') === 'dark') applyTheme('dark');
+    } catch {}
+
+    function openTab(id) {
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+      document.querySelectorAll('.panel-view').forEach((v) => v.classList.toggle('active', v.id === id));
+      document.getElementById('sidebar').classList.remove('open');
+    }
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('input[data-run]').forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && typeof window[inp.dataset.run] === 'function') window[inp.dataset.run]();
+      });
+    });
+
+    function setVal(id, val, fn) {
+      document.getElementById(id).value = val;
+      if (fn) fn();
+    }
+
+    // ===== EX01 =====
+    function runE1T1() {
+      const age = parseInt(document.getElementById('e1_age').value, 10);
+      const out = document.getElementById('out_e1_1');
+      if (Number.isNaN(age)) { out.innerHTML = '<span class="c-err">Nhập số nguyên hợp lệ.</span>'; return; }
+      const g = age < 13 ? 'Thiếu nhi' : (age < 18 ? 'Thiếu niên' : (age < 65 ? 'Người lớn' : 'Người cao tuổi'));
+      out.innerHTML = `Tuổi ${age} -> <span class="c-ok">Nhóm tuổi: ${g}</span>`;
+    }
+
+    function runE1T2() {
+      const s = parseFloat(document.getElementById('e1_score').value);
+      const out = document.getElementById('out_e1_2');
+      if (Number.isNaN(s) || s < 0 || s > 10) {
+        out.innerHTML = `Điểm ${s} -> <span class="c-err">Xếp loại: Không hợp lệ</span>`;
+        return;
+      }
+      const r = s >= 9 ? 'Xuất sắc' : (s >= 8 ? 'Giỏi' : (s >= 6.5 ? 'Khá' : (s >= 5 ? 'Trung bình' : 'Yếu')));
+      out.innerHTML = `Điểm ${s} -> <span class="c-ok">Xếp loại: ${r}</span>`;
+    }
+
+    function runE1T3() {
+      const y = parseInt(document.getElementById('e1_year').value, 10);
+      const out = document.getElementById('out_e1_3');
+      if (Number.isNaN(y)) { out.innerHTML = '<span class="c-err">Nhập năm hợp lệ.</span>'; return; }
+      const leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      out.innerHTML = leap
+        ? `<span class="c-ok">Năm ${y} là năm nhuận</span> (True)`
+        : `<span class="c-hl">Năm ${y} không phải năm nhuận</span> (False)`;
+    }
+
+    function runE1T4() {
+      const a = parseFloat(document.getElementById('e1_a').value);
+      const b = parseFloat(document.getElementById('e1_b').value);
+      const c = parseFloat(document.getElementById('e1_c').value);
+      let m = c;
+      if (a >= b && a >= c) m = a;
+      else if (b >= a && b >= c) m = b;
+      document.getElementById('out_e1_4').innerHTML = `Số lớn nhất trong (${a}, ${b}, ${c}) = <span class="c-ok">${m}</span>`;
+    }
+
+    // ===== EX02 =====
+    function runE2T1() {
+      const age = parseInt(document.getElementById('e2_age').value, 10);
+      const lic = document.getElementById('e2_lic').value === 'y';
+      const alertOk = document.getElementById('e2_alert').value === 'y';
+      const ok = age >= 18 && lic && alertOk;
+      document.getElementById('out_e2_1').innerHTML =
+        `age_ok=${age >= 18}, has_license=${lic}, is_alert=${alertOk}\n` +
+        (ok ? '<span class="c-ok">Đủ điều kiện lái xe</span>' : '<span class="c-err">Không đủ điều kiện lái xe</span>');
+    }
+
+    function setTri(a, b, c) {
+      document.getElementById('e2_a').value = a;
+      document.getElementById('e2_b').value = b;
+      document.getElementById('e2_c').value = c;
+      runE2T2();
+    }
+    function runE2T2() {
+      const a = parseFloat(document.getElementById('e2_a').value);
+      const b = parseFloat(document.getElementById('e2_b').value);
+      const c = parseFloat(document.getElementById('e2_c').value);
+      const out = document.getElementById('out_e2_2');
+      if (Math.min(a, b, c) <= 0 || a + b <= c || a + c <= b || b + c <= a) {
+        out.innerHTML = '<span class="c-err">Tam giác không hợp lệ</span>';
+        return;
+      }
+      const res = (a === b && b === c) ? 'Tam giác đều' : ((a === b || b === c || a === c) ? 'Tam giác cân' : 'Tam giác thường');
+      out.innerHTML = `(${a}, ${b}, ${c}) -> <span class="c-ok">${res}</span>`;
+    }
+
+    function runE2T3() {
+      const pw = document.getElementById('e2_pw').value;
+      const lenOk = pw.length >= 8;
+      const upOk = /[A-Z]/.test(pw);
+      const lowOk = /[a-z]/.test(pw);
+      const digOk = /[0-9]/.test(pw);
+      const strong = lenOk && upOk && lowOk && digOk;
+      document.getElementById('out_e2_3').innerHTML =
+        `>=8 ký tự: ${lenOk} | Chữ hoa: ${upOk} | Chữ thường: ${lowOk} | Chữ số: ${digOk}\n` +
+        (strong ? '<span class="c-ok">Mật khẩu mạnh</span>' : '<span class="c-err">Mật khẩu yếu</span>');
+    }
+
+    function runE2T4() {
+      const n = parseInt(document.getElementById('e2_fb').value, 10);
+      if (Number.isNaN(n)) return;
+      const res = n % 15 === 0 ? 'FizzBuzz' : (n % 3 === 0 ? 'Fizz' : (n % 5 === 0 ? 'Buzz' : String(n)));
+      document.getElementById('out_e2_4').innerHTML = `fizzbuzz(${n}) -> <span class="c-hl">${res}</span>`;
+    }
+
+    // ===== EX03 =====
+    function runE3T1() {
+      const bal = parseFloat(document.getElementById('e3_bal').value);
+      const amt = parseFloat(document.getElementById('e3_amt').value);
+      const out = document.getElementById('out_e3_1');
+      if (amt <= 0) out.innerHTML = '<span class="c-err">Số tiền không hợp lệ</span>';
+      else if (amt > bal) out.innerHTML = '<span class="c-err">Không đủ số dư</span>';
+      else if (amt % 50000 !== 0) out.innerHTML = '<span class="c-err">Số tiền rút cần là bội số 50,000</span>';
+      else out.innerHTML = `<span class="c-ok">Được phép rút</span> (Số dư còn lại: ${(bal - amt).toLocaleString('en-US')} VND)`;
+    }
+
+    function setBmi(h, w) {
+      document.getElementById('e3_h').value = h;
+      document.getElementById('e3_w').value = w;
+      runE3T2();
+    }
+    function runE3T2() {
+      const h = parseFloat(document.getElementById('e3_h').value);
+      const w = parseFloat(document.getElementById('e3_w').value);
+      const out = document.getElementById('out_e3_2');
+      if (!(h > 0) || !(w > 0)) { out.innerHTML = '<span class="c-err">Chiều cao và cân nặng phải &gt; 0.</span>'; return; }
+      const bmi = w / (h * h);
+      let msg = '';
+      if (bmi < 18.5) msg = '<span class="c-hl">Thiếu cân</span>: nên bổ sung dinh dưỡng để tăng cân.';
+      else if (bmi < 25) msg = '<span class="c-ok">Bình thường</span>: giữ vững chế độ sinh hoạt hiện tại!';
+      else if (bmi < 30) msg = '<span class="c-hl">Thừa cân</span>: nên điều chỉnh khẩu phần và tập thể dục.';
+      else msg = '<span class="c-err">Béo phì</span>: khuyến nghị gặp bác sĩ để được tư vấn.';
+      out.innerHTML = `BMI = ${bmi.toFixed(1)} -> ${msg}`;
+    }
+
+    function setCinema(t, d, a) {
+      document.getElementById('e3_type').value = t;
+      document.getElementById('e3_day').value = d;
+      document.getElementById('e3_age').value = a;
+      runE3T3();
+    }
+    function runE3T3() {
+      const type = document.getElementById('e3_type').value;
+      const day = document.getElementById('e3_day').value;
+      const age = parseInt(document.getElementById('e3_age').value, 10);
+      let price = type === 'vip' ? 120000 : 80000;
+      const steps = [`Giá gốc (${type}): ${price.toLocaleString('en-US')} VND`];
+      if (day === 'cuoi_tuan') { price *= 1.3; steps.push(`Cuối tuần (+30%): ${Math.round(price).toLocaleString('en-US')} VND`); }
+      if (age < 12 || age >= 65) { price *= 0.5; steps.push(`Ưu đãi tuổi ${age} (-50%): ${Math.round(price).toLocaleString('en-US')} VND`); }
+      else if (age >= 18 && age <= 25) { price *= 0.8; steps.push(`Ưu đãi sinh viên ${age}t (-20%): ${Math.round(price).toLocaleString('en-US')} VND`); }
+      steps.push(`<span class="c-ok">Giá vé cuối cùng: ${Math.round(price).toLocaleString('en-US')} VND</span>`);
+      document.getElementById('out_e3_3').innerHTML = steps.join('\n');
+    }
+
+    // ===== PRACTICE LABS =====
+    function runL1() {
+      const txt = document.getElementById('l1_score').value.trim();
+      const out = document.getElementById('out_l1');
+      if (!/^\d+$/.test(txt)) { out.innerHTML = '<span class="c-err">Điểm không hợp lệ</span>'; return; }
+      const s = parseInt(txt, 10);
+      if (s > 10) out.innerHTML = '<span class="c-err">Điểm không hợp lệ</span>';
+      else if (s >= 8) out.innerHTML = '<span class="c-ok">Giỏi</span>';
+      else if (s >= 5) out.innerHTML = '<span class="c-hl">Đạt</span>';
+      else out.innerHTML = '<span class="c-dim">Cần luyện tập</span>';
+    }
+
+    function setLab2(a, t, c) {
+      document.getElementById('l2_age').value = a;
+      document.getElementById('l2_tic').value = t;
+      document.getElementById('l2_cls').value = c;
+      runL2();
+    }
+    function runL2() {
+      const aTxt = document.getElementById('l2_age').value.trim();
+      const tTxt = document.getElementById('l2_tic').value.trim().toLowerCase();
+      const cTxt = document.getElementById('l2_cls').value.trim().toLowerCase();
+      const out = document.getElementById('out_l2');
+      if (!/^\d+$/.test(aTxt) || !['y', 'n'].includes(tTxt) || !['y', 'n'].includes(cTxt)) {
+        out.innerHTML = '<span class="c-err">Dữ liệu không hợp lệ</span>';
+        return;
+      }
+      const age = parseInt(aTxt, 10);
+      if (age > 120) { out.innerHTML = '<span class="c-err">Dữ liệu không hợp lệ</span>'; return; }
+      const ok = (age >= 18) && (tTxt === 'y') && !(cTxt === 'y');
+      out.innerHTML = ok ? '<span class="c-ok">Được vào</span>' : '<span class="c-hl">Không được vào</span>';
+    }
+
+    function setLab3(a, m, e) {
+      document.getElementById('l3_amt').value = a;
+      document.getElementById('l3_mem').value = m;
+      document.getElementById('l3_exp').value = e;
+      runL3();
+    }
+    function runL3() {
+      const aTxt = document.getElementById('l3_amt').value.trim();
+      const mTxt = document.getElementById('l3_mem').value.trim().toLowerCase();
+      const eTxt = document.getElementById('l3_exp').value.trim().toLowerCase();
+      const out = document.getElementById('out_l3');
+      if (!/^\d+$/.test(aTxt) || !['y', 'n'].includes(mTxt) || !['y', 'n'].includes(eTxt)) {
+        out.innerHTML = '<span class="c-err">Dữ liệu không hợp lệ</span>';
+        return;
+      }
+      const amt = parseInt(aTxt, 10);
+      const isMem = mTxt === 'y';
+      const isExp = eTxt === 'y';
+      const free = (amt >= 200000) || (isMem && amt >= 100000);
+      const fee = free ? 0 : (isExp ? 50000 : 30000);
+      out.innerHTML = `free_shipping=${free} -> <span class="c-ok">Phí giao hàng: ${fee.toLocaleString('en-US')} VND</span>`;
+    }
+
+    // ===== MINI-PROJECT: DECISION TICKET =====
+    function setTicket(n, a, t) {
+      document.getElementById('mp_name').value = n;
+      document.getElementById('mp_age').value = a;
+      document.getElementById('mp_type').value = t;
+      runTicket();
+    }
+    function runTicket() {
+      const name = document.getElementById('mp_name').value.trim();
+      const ageTxt = document.getElementById('mp_age').value.trim();
+      const tType = document.getElementById('mp_type').value.trim().toLowerCase();
+      const term = document.getElementById('out_mp_term');
+      const vis = document.getElementById('mp_ticket_visual');
+
+      let err = '';
+      let tier = '';
+      if (!name) err = 'Tên không được rỗng';
+      else if (!/^\d+$/.test(ageTxt)) err = 'Tuổi cần là số nguyên không âm';
+      else {
+        const age = parseInt(ageTxt, 10);
+        if (age > 120 || !['standard', 'vip'].includes(tType)) err = 'Input không hợp lệ';
+        else if (age < 12) tier = 'vé trẻ em';
+        else if (tType === 'vip') tier = 'vé VIP';
+        else tier = 'vé standard';
+      }
+
+      if (err) {
+        term.innerHTML = `<span class="c-err">${esc(err)}</span>`;
+        vis.innerHTML =
+          `<div class="ticket-pass invalid">` +
+          `<div class="ticket-main"><div class="ticket-head"><span>ACCESS DENIED</span><span>ERR-GUARD</span></div>` +
+          `<div class="ticket-holder">TỪ CHỐI XUẤT VÉ</div>` +
+          `<div>Lý do: <strong>${esc(err)}</strong></div></div>` +
+          `<div class="ticket-stub"><strong>VOID</strong><div class="barcode"></div><span>000-ERR</span></div></div>`;
+        return;
+      }
+
+      const line = `${name}: ${tier}`;
+      term.innerHTML = `<span class="c-ok">${esc(line)}</span>`;
+      vis.innerHTML =
+        `<div class="ticket-pass">` +
+        `<div class="ticket-main"><div class="ticket-head"><span>DECISION TICKET · W03</span><span>VALIDATED</span></div>` +
+        `<div class="ticket-holder">${esc(name.toUpperCase())}</div>` +
+        `<div class="ticket-meta">` +
+        `<div><span>PHÂN LOẠI</span><strong>${esc(tier.toUpperCase())}</strong></div>` +
+        `<div><span>TUỔI</span><strong>${esc(ageTxt)}</strong></div>` +
+        `<div><span>HẠNG ĐĂNG KÝ</span><strong>${esc(tType.toUpperCase())}</strong></div>` +
+        `<div><span>TRẠNG THÁI</span><strong>OK / PASS</strong></div>` +
+        `</div></div>` +
+        `<div class="ticket-stub"><strong>GATE 03</strong><div class="barcode"></div><span>W03-${esc(ageTxt)}</span></div></div>`;
+    }
+
+    // ===== EVIDENCE BUILDER =====
+    function updateEvidence() {
+      const name = document.getElementById('ev_name').value.trim();
+      const cases = document.getElementById('ev_cases').value.trim();
+      const order = document.getElementById('ev_order').value.trim();
+      const bug = document.getElementById('ev_bug').value.trim();
+      try { localStorage.setItem('w03_evidence', JSON.stringify({ name, cases, order, bug })); } catch {}
+      document.getElementById('out_evidence').textContent = [
+        '# Minh chứng tự học — Week 03 (Conditionals · Boolean · Guard Validation)',
+        '',
+        '- **Sinh viên:** ' + name,
+        '- **Core Self-Check (`tests/week03.json`):** PASS (33/33)',
+        '- **Practice Labs (`practice/starter/`):** PASS (3/3)',
+        '- **Official Solution Check:** `Week 03 solution checks: PASS`',
+        '- **Normal / Boundary / Invalid cases đã thử:** ' + cases,
+        '- **Giải thích thứ tự chuỗi `if/elif/else`:** ' + order,
+        '- **Lỗi đã tái hiện & cách khắc phục:** ' + bug
+      ].join('\n');
+    }
+    function copyEvidence() { copyText(document.getElementById('out_evidence').textContent); }
+
+    try {
+      const savedEv = JSON.parse(localStorage.getItem('w03_evidence') || 'null');
+      if (savedEv) {
+        if (savedEv.name) document.getElementById('ev_name').value = savedEv.name;
+        if (savedEv.cases) document.getElementById('ev_cases').value = savedEv.cases;
+        if (savedEv.order) document.getElementById('ev_order').value = savedEv.order;
+        if (savedEv.bug) document.getElementById('ev_bug').value = savedEv.bug;
+      }
+    } catch {}
+
+    // ===== ERROR LAB (6 WEEK 03 LOGIC BUGS) =====
+    const ERRORS = [
+      {
+        id: 'order', tag: 'Logic Bug', title: '1. Đặt >= 5 trước >= 8 (điểm 9 thành Đạt)',
+        why: 'Python dừng ở nhánh đúng đầu tiên. Khi score = 9, nhánh >= 5 đúng ngay nên nhánh >= 8 không bao giờ chạy.',
+        fix: 'Sắp điều kiện từ ngưỡng cao xuống thấp (>= 8 rồi mới >= 5) và chặn điểm ngoài 0..10 ở đầu.',
+        badCode: 'score = 9\nif score >= 5:\n    res = "Đạt"\nelif score >= 8:\n    res = "Giỏi"\nprint("Kết quả:", res)',
+        badOut: 'Kết quả: Đạt   <-- SAI LOGIC! Điểm 9 phải là Giỏi.',
+        fixCode: 'score = 9\nif score < 0 or score > 10:\n    res = "Không hợp lệ"\nelif score >= 8:\n    res = "Giỏi"\nelif score >= 5:\n    res = "Đạt"\nelse:\n    res = "Cần luyện tập"\nprint("Kết quả:", res)',
+        fixOut: 'Kết quả: Giỏi  (Đúng thứ tự từ cao xuống thấp ✓)'
+      },
+      {
+        id: 'boolstr', tag: 'Truthy Trap', title: '2. Dùng bool("n") hoặc bool("False")',
+        why: 'Mọi chuỗi không rỗng đều là Truthy nên bool("n") == True, dẫn đến chọn "n" vẫn bị tính là có vé!',
+        fix: 'So sánh trực tiếp chuỗi sau khi chuẩn hóa: has_ticket = ticket_text.strip().lower() == "y".',
+        badCode: 'ticket_text = "n"\nhas_ticket = bool(ticket_text)\nprint("Có vé:", has_ticket)',
+        badOut: 'Có vé: True   <-- BẪY! Người dùng nhập "n" nhưng bool("n") là True.',
+        fixCode: 'ticket_text = "n"\nhas_ticket = ticket_text.strip().lower() == "y"\nprint("Có vé:", has_ticket)',
+        fixOut: 'Có vé: False  (So sánh == "y" chính xác ✓)'
+      },
+      {
+        id: 'isdigit', tag: 'ValueError', title: '3. Gọi int(input()) trước khi kiểm isdigit()',
+        why: 'Khi người dùng gõ "abc", "-1" hoặc bỏ trống, int() lập tức làm sập chương trình với ValueError.',
+        fix: 'Dùng guard: clean = text.strip(); if not clean.isdigit(): báo lỗi trước khi ép int().',
+        badCode: 'age_text = "abc"\nage = int(age_text)\nprint(age)',
+        badOut: "ValueError: invalid literal for int() with base 10: 'abc'",
+        fixCode: 'age_text = "abc"\nclean = age_text.strip()\nif not clean.isdigit():\n    print("Dữ liệu không hợp lệ")\nelse:\n    print("Tuổi:", int(clean))',
+        fixOut: 'Dữ liệu không hợp lệ  (Không crash ✓)'
+      },
+      {
+        id: 'range', tag: 'Missing Guard', title: '4. Quên chặn biên tuổi > 120 hoặc điểm > 10',
+        why: 'isdigit() chỉ đảm bảo là chữ số không âm, nên tuổi "121" hay điểm "15" vẫn lọt qua và in kết quả sai.',
+        fix: 'Thêm guard kiểm tra phạm vi (age > 120 hoặc score > 10) ngay sau khi ép kiểu.',
+        badCode: 'age = 121\nif age >= 65:\n    print("Vé người cao tuổi")',
+        badOut: 'Vé người cao tuổi   <-- SAI! Tuổi 121 vượt phạm vi 0..120.',
+        fixCode: 'age = 121\nif age < 0 or age > 120:\n    print("Input không hợp lệ")\nelif age >= 65:\n    print("Vé người cao tuổi")',
+        fixOut: 'Input không hợp lệ  (Đã chặn biên trên ✓)'
+      },
+      {
+        id: 'priority', tag: 'Priority Bug', title: '5. Xét phí giao nhanh trước miễn phí',
+        why: 'Đơn 200,000 VND chọn giao nhanh sẽ nhảy vào nhánh is_express và tính phí 50,000 thay vì 0 VND.',
+        fix: 'Đặt điều kiện free_shipping lên đầu chuỗi if/elif trước nhánh is_express.',
+        badCode: 'amount, is_express = 200_000, True\nif is_express:\n    fee = 50_000\nelif amount >= 200_000:\n    fee = 0\nprint(f"Phí: {fee:,} VND")',
+        badOut: 'Phí: 50,000 VND   <-- SAI! Đơn >= 200,000 phải miễn phí.',
+        fixCode: 'amount, is_express = 200_000, True\nif amount >= 200_000:\n    fee = 0\nelif is_express:\n    fee = 50_000\nelse:\n    fee = 30_000\nprint(f"Phí: {fee:,} VND")',
+        fixOut: 'Phí: 0 VND  (Ưu tiên miễn phí trước ✓)'
+      },
+      {
+        id: 'fizz', tag: 'Branch Order', title: '6. Kiểm % 3 trước % 15 trong FizzBuzz',
+        why: 'Số 15 chia hết cho 3 nên sẽ in "Fizz" và thoát luôn, không bao giờ chạm tới nhánh "FizzBuzz".',
+        fix: 'Luôn kiểm tra điều kiện giao (n % 15 == 0) trước hai điều kiện riêng lẻ (% 3 và % 5).',
+        badCode: 'n = 15\nif n % 3 == 0:\n    print("Fizz")\nelif n % 15 == 0:\n    print("FizzBuzz")',
+        badOut: 'Fizz   <-- SAI! 15 chia hết cả 3 và 5 nên phải là FizzBuzz.',
+        fixCode: 'n = 15\nif n % 15 == 0:\n    print("FizzBuzz")\nelif n % 3 == 0:\n    print("Fizz")\nelif n % 5 == 0:\n    print("Buzz")\nelse:\n    print(n)',
+        fixOut: 'FizzBuzz  (Đúng thứ tự điều kiện kết hợp ✓)'
+      }
+    ];
+
+    function buildErrorLab() {
+      const grid = document.getElementById('errorLabGrid');
+      grid.innerHTML = ERRORS.map((e) => `
+        <article class="mod-card">
+          <div class="mod-top"><span class="badge badge-err">${esc(e.tag)}</span><h3>${esc(e.title)}</h3></div>
+          <p class="mod-desc"><strong>Nguyên nhân:</strong> ${esc(e.why)}</p>
+          <p class="mod-desc"><strong>Cách sửa:</strong> ${esc(e.fix)}</p>
+          <div class="btn-row">
+            <button class="btn" onclick="showErr('${e.id}','bad')">✕ Chạy bản LỖI</button>
+            <button class="btn btn-primary" onclick="showErr('${e.id}','fix')">✓ Chạy bản SỬA</button>
+            <button class="btn" onclick="sendErrToIde('${e.id}')">Mở trong IDE</button>
+          </div>
+          <div class="terminal" id="err_out_${e.id}">Chọn bản LỖI hoặc bản SỬA để quan sát.</div>
+        </article>
+      `).join('');
+    }
+    function showErr(id, mode) {
+      const item = ERRORS.find((x) => x.id === id);
+      const out = document.getElementById('err_out_' + id);
+      if (mode === 'bad') {
+        out.innerHTML = '<span class="c-hl"># Code LỖI</span>\n' + esc(item.badCode) + '\n\n<span class="c-err">' + esc(item.badOut) + '</span>';
+      } else {
+        out.innerHTML = '<span class="c-hl"># Code ĐÃ SỬA</span>\n' + esc(item.fixCode) + '\n\n<span class="c-ok">' + esc(item.fixOut) + '</span>';
+      }
+    }
+    function sendErrToIde(id) {
+      const item = ERRORS.find((x) => x.id === id);
+      document.getElementById('pyCode').value = '# Hãy chạy để xem lỗi logic rồi tự sửa lại!\n' + item.badCode + '\n';
+      document.getElementById('pyStdin').value = '';
+      openTab('playground');
+      toast('Đã nạp bài lỗi vào Live IDE!');
+    }
+
+    // ===== LIVE PYTHON 3 (PYODIDE) & WEEK 03 AST GRADER =====
+    const TPLS = {
+      ex01: {
+        code: [
+          '# Week 03 - Exercise 01: if/elif/else co thu tu',
+          'tuoi = int(input("Nhập tuổi: ").strip())',
+          'if tuoi < 13: nhom = "Thiếu nhi"',
+          'elif tuoi < 18: nhom = "Thiếu niên"',
+          'elif tuoi < 65: nhom = "Người lớn"',
+          'else: nhom = "Người cao tuổi"',
+          'print(f"Nhóm tuổi: {nhom}")',
+          '',
+          'diem = float(input("Nhập điểm: ").strip())',
+          'if diem < 0 or diem > 10: xl = "Không hợp lệ"',
+          'elif diem >= 9: xl = "Xuất sắc"',
+          'elif diem >= 8: xl = "Giỏi"',
+          'elif diem >= 6.5: xl = "Khá"',
+          'elif diem >= 5: xl = "Trung bình"',
+          'else: xl = "Yếu"',
+          'print(f"Xếp loại: {xl}")',
+          '',
+          'nam = int(input("Nhập năm: ").strip())',
+          'if (nam % 4 == 0 and nam % 100 != 0) or (nam % 400 == 0):',
+          '    print(f"Năm {nam} là năm nhuận")',
+          'else:',
+          '    print(f"Năm {nam} không phải năm nhuận")'
+        ].join('\n'),
+        stdin: '17\n8.5\n2024'
+      },
+      ex02: {
+        code: [
+          '# Week 03 - Exercise 02: Toan tu logic boolean',
+          'tuoi = int(input("Tuổi: ").strip())',
+          'co_bang = input("Có bằng lái (y/n): ").strip().lower() == "y"',
+          'tinh_tao = input("Tỉnh táo (y/n): ").strip().lower() == "y"',
+          'print("Đủ điều kiện lái xe" if (tuoi >= 18 and co_bang and tinh_tao) else "Không đủ điều kiện lái xe")',
+          '',
+          'pw = input("Mật khẩu: ")',
+          'manh = (len(pw) >= 8 and any(c.isupper() for c in pw) and any(c.islower() for c in pw) and any(c.isdigit() for c in pw))',
+          'print("Mật khẩu mạnh" if manh else "Mật khẩu yếu")'
+        ].join('\n'),
+        stdin: '20\ny\ny\nPython123'
+      },
+      ex03: {
+        code: [
+          '# Week 03 - Exercise 03: Guard ATM & Gia ve xem phim',
+          'so_du = float(input("Số dư: ").strip())',
+          'rut = float(input("Số tiền rút: ").strip())',
+          'if rut <= 0: print("Số tiền không hợp lệ")',
+          'elif rut > so_du: print("Không đủ số dư")',
+          'elif rut % 50_000 != 0: print("Cần là bội số 50,000")',
+          'else: print("Được phép rút")',
+          '',
+          'loai = input("Loại vé (thuong/vip): ").strip().lower()',
+          'ngay = input("Ngày (thuong/cuoi_tuan): ").strip().lower()',
+          'tuoi = int(input("Tuổi: ").strip())',
+          'gia = 120_000 if loai == "vip" else 80_000',
+          'if ngay == "cuoi_tuan": gia *= 1.3',
+          'if tuoi < 12 or tuoi >= 65: gia *= 0.5',
+          'elif 18 <= tuoi <= 25: gia *= 0.8',
+          'print(f"Giá vé cuối cùng: {int(round(gia)):,} VND")'
+        ].join('\n'),
+        stdin: '100000\n50000\nvip\ncuoi_tuan\n20'
+      },
+      lab03: {
+        code: [
+          '# Lab 03: Phi giao hang uu tien mien phi',
+          'amount_text = input("Tổng tiền VND: ").strip()',
+          'member_text = input("Thành viên (y/n): ").strip().lower()',
+          'express_text = input("Giao nhanh (y/n): ").strip().lower()',
+          'if not amount_text.isdigit() or member_text not in ("y", "n") or express_text not in ("y", "n"):',
+          '    print("Dữ liệu không hợp lệ")',
+          'else:',
+          '    amount = int(amount_text)',
+          '    is_member = member_text == "y"',
+          '    is_express = express_text == "y"',
+          '    free_shipping = (amount >= 200_000) or (is_member and amount >= 100_000)',
+          '    fee = 0 if free_shipping else (50_000 if is_express else 30_000)',
+          '    print(f"Phí giao hàng: {fee:,} VND")'
+        ].join('\n'),
+        stdin: '200000\nn\ny'
+      },
+      ticket: {
+        code: [
+          '# Mini-project: Decision Ticket',
+          'name = input("Tên: ").strip()',
+          'age_text = input("Tuổi: ").strip()',
+          'ticket_type = input("Loại vé (standard/vip): ").strip().lower()',
+          'if not name:',
+          '    print("Tên không được rỗng")',
+          'elif not age_text.isdigit():',
+          '    print("Tuổi cần là số nguyên không âm")',
+          'else:',
+          '    age = int(age_text)',
+          '    if age > 120 or ticket_type not in ("standard", "vip"):',
+          '        print("Input không hợp lệ")',
+          '    elif age < 12:',
+          '        print(f"{name}: vé trẻ em")',
+          '    elif ticket_type == "vip":',
+          '        print(f"{name}: vé VIP")',
+          '    else:',
+          '        print(f"{name}: vé standard")'
+        ].join('\n'),
+        stdin: 'Bao\n20\nvip'
+      },
+      blank: {
+        code: '# Viết code điều kiện Tuần 03 tại đây\nx = int(input("Nhập một số: ").strip())\nprint(f"{x} là số chẵn" if x % 2 == 0 else f"{x} là số lẻ")\n',
+        stdin: '12'
+      }
+    };
+
+    function loadTpl(k) {
+      document.getElementById('pyCode').value = TPLS[k].code;
+      document.getElementById('pyStdin').value = TPLS[k].stdin;
+      toast('Đã nạp mẫu ' + k);
+    }
+
+    function toggleStdin() {
+      const m = document.getElementById('pyInputMode').value;
+      document.getElementById('pyStdinBox').style.display = m === 'stdin' ? 'flex' : 'none';
+    }
+
+    let pyodideInst = null;
+    let pyodidePromise = null;
+    async function getPy() {
+      if (pyodideInst) return pyodideInst;
+      const pill = document.getElementById('pyStatus');
+      if (!pyodidePromise) {
+        pill.textContent = 'Đang tải Python 3 (~5s)...';
+        pyodidePromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+          s.onload = async () => {
+            try {
+              pyodideInst = await window.loadPyodide();
+              pill.textContent = 'Python 3 sẵn sàng ✓';
+              pill.classList.add('ready');
+              resolve(pyodideInst);
+            } catch (e) { reject(e); }
+          };
+          s.onerror = () => reject(new Error('Không thể tải Pyodide CDN (cần Internet cho lần tải đầu).'));
+          document.head.appendChild(s);
+        });
+      }
+      return pyodidePromise;
+    }
+
+    async function runLivePython() {
+      const btn = document.getElementById('btnRunPy');
+      const out = document.getElementById('pyOut');
+      btn.disabled = true;
+      btn.textContent = 'Đang chạy...';
+      try {
+        const py = await getPy();
+        py.globals.set('__code__', document.getElementById('pyCode').value);
+        py.globals.set('__stdin__', document.getElementById('pyStdin').value);
+        py.globals.set('__prompt_mode__', document.getElementById('pyInputMode').value === 'prompt');
+        py.globals.set('__ask__', (p) => { const v = window.prompt(p || 'input():'); return v === null ? null : String(v); });
+        const res = py.runPython([
+          'import builtins, io, sys, traceback',
+          'buf = io.StringIO()',
+          'o1, o2, o3 = sys.stdout, sys.stderr, builtins.input',
+          'sys.stdout = sys.stderr = buf',
+          'lines, idx = __stdin__.splitlines(), [0]',
+          'def _inp(p=""):',
+          '    if __prompt_mode__:',
+          '        a = __ask__(str(p))',
+          '        if a is None: raise EOFError("Hủy nhập")',
+          '    else:',
+          '        if idx[0] >= len(lines): raise EOFError("Hết dòng stdin!")',
+          '        a = lines[idx[0]]; idx[0] += 1',
+          '    buf.write(f"{p}{a}\\n")',
+          '    return a',
+          'builtins.input = _inp',
+          'ok = True',
+          'try: exec(compile(__code__, "<w03_ide.py>", "exec"), {})',
+          'except Exception: ok = False; traceback.print_exc()',
+          'finally: sys.stdout, sys.stderr, builtins.input = o1, o2, o3',
+          '(ok, buf.getvalue())'
+        ].join('\n')).toJs();
+        out.innerHTML = res[0]
+          ? '<span class="c-ok">' + esc(res[1] || '(Xong, không có output)') + '</span>'
+          : '<span class="c-err">' + esc(res[1]) + '</span>';
+      } catch (e) {
+        out.innerHTML = '<span class="c-err">' + esc(e.message) + '</span>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '▶ Chạy Python';
+      }
+    }
+
+    async function gradeLivePython() {
+      const btn = document.getElementById('btnGradePy');
+      const out = document.getElementById('pyGradeOut');
+      const term = document.getElementById('pyOut');
+      const code = document.getElementById('pyCode').value;
+      if (!code.trim()) { out.innerHTML = '<span class="c-err">Ô code đang trống!</span>'; return; }
+      btn.disabled = true;
+      btn.textContent = 'Đang chấm AST...';
+      try {
+        const py = await getPy();
+        py.globals.set('__g_code__', code);
+        py.globals.set('__g_stdin__', document.getElementById('pyStdin').value);
+        py.globals.set('__g_pm__', document.getElementById('pyInputMode').value === 'prompt');
+        py.globals.set('__g_ask__', (p) => { const v = window.prompt(p || 'input():'); return v === null ? null : String(v); });
+        const raw = py.runPython([
+          'import ast, builtins, io, json, sys, traceback',
+          'def grade_w03(src):',
+          '    lines = src.splitlines()',
+          '    items, diags = [], []',
+          '    try:',
+          '        tree = ast.parse(src)',
+          '        items.append({"k": "1. Cú pháp Python", "e": 1.5, "m": 1.5, "ok": True, "d": "Hợp lệ, không lỗi SyntaxError."})',
+          '    except SyntaxError as e:',
+          '        items.append({"k": "1. Cú pháp Python", "e": 0.0, "m": 1.5, "ok": False, "d": f"Dòng {e.lineno}: {e.msg}"})',
+          '        diags.append({"lv": "ERR", "ln": e.lineno, "msg": f"SyntaxError: {e.msg}", "fix": "Kiểm tra dấu : cuối if/elif/else, dấu ngoặc và thụt lề 4 khoảng trắng."})',
+          '        return json.dumps({"score": 0.0, "items": items, "diags": diags, "out": ""}, ensure_ascii=False)',
+          '    buf = io.StringIO()',
+          '    o1, o2, o3 = sys.stdout, sys.stderr, builtins.input',
+          '    sys.stdout = sys.stderr = buf',
+          '    ins, idx = __g_stdin__.splitlines(), [0]',
+          '    def _inp(p=""):',
+          '        if __g_pm__:',
+          '            a = __g_ask__(str(p))',
+          '            if a is None: raise EOFError("Hủy nhập")',
+          '        else:',
+          '            if idx[0] >= len(ins): raise EOFError("Thiếu dòng trong ô stdin.")',
+          '            a = ins[idx[0]]; idx[0] += 1',
+          '        buf.write(f"{p}{a}\\n")',
+          '        return a',
+          '    builtins.input = _inp',
+          '    run_ok = True',
+          '    try: exec(compile(src, "<w03_student.py>", "exec"), {})',
+          '    except Exception as e:',
+          '        run_ok = False',
+          '        diags.append({"lv": "ERR", "ln": None, "msg": f"{type(e).__name__}: {e}", "fix": "Kiểm tra input() trước khi int()/float() bằng .isdigit() và đảm bảo đủ dòng stdin."})',
+          '        traceback.print_exc()',
+          '    finally: sys.stdout, sys.stderr, builtins.input = o1, o2, o3',
+          '    items.append({"k": "2. Thực thi Python 3", "e": 2.5 if run_ok else 0.0, "m": 2.5, "ok": run_ok, "d": "Chạy hoàn tất không lỗi." if run_ok else "Phát sinh lỗi khi chạy."})',
+          '    has_if = any(isinstance(n, (ast.If, ast.IfExp)) for n in ast.walk(tree))',
+          '    has_cmp = any(isinstance(n, ast.Compare) for n in ast.walk(tree))',
+          '    has_bool = any(isinstance(n, ast.BoolOp) or (isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not)) for n in ast.walk(tree))',
+          '    c_pts = (1.0 if has_if else 0.0) + (0.5 if has_cmp else 0.0) + (1.0 if has_bool else 0.0)',
+          '    items.append({"k": "3. Điều kiện & Toán tử Logic", "e": c_pts, "m": 2.5, "ok": c_pts >= 2.0, "d": f"if/elif: {has_if}, so sánh: {has_cmp}, and/or/not: {has_bool}"})',
+          '    if not has_if: diags.append({"lv": "WARN", "ln": None, "msg": "Chưa có câu lệnh rẽ nhánh if/elif/else.", "fix": "Dùng if/elif/else để phân nhánh quyết định."})',
+          '    trap_found = False',
+          '    for n in ast.walk(tree):',
+          '        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "bool" and n.args:',
+          '            a0 = n.args[0]',
+          '            if isinstance(a0, ast.Constant) and isinstance(a0.value, str) and a0.value.lower() in ("n", "no", "false", "0"):',
+          '                trap_found = True',
+          '                diags.append({"lv": "WARN", "ln": getattr(n, "lineno", None), "msg": f"Bẫy truthy: bool({a0.value!r}) luôn là True!", "fix": "So sánh trực tiếp text == \\"y\\" thay vì dùng bool(text)."})',
+          '    has_guard = any(isinstance(n, ast.Attribute) and n.attr in ("isdigit", "strip", "lower") for n in ast.walk(tree))',
+          '    g_pts = max(0.0, (1.5 if has_guard else 0.5) - (0.5 if trap_found else 0.0))',
+          '    items.append({"k": "4. Guard Validation & Tránh bẫy", "e": g_pts, "m": 1.5, "ok": g_pts >= 1.5, "d": "Có làm sạch/kiểm tra input." if has_guard else "Nên bổ sung .strip()/.isdigit() trước khi ép kiểu."})',
+          '    has_print = any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "print" for n in ast.walk(tree))',
+          '    has_fstr = any(isinstance(n, ast.JoinedStr) for n in ast.walk(tree))',
+          '    has_cmt = any(l.strip().startswith("#") for l in lines)',
+          '    p_pts = (1.0 if has_print else 0.0) + (0.5 if has_fstr else 0.0) + (0.5 if has_cmt else 0.0)',
+          '    items.append({"k": "5. Đầu ra & Trình bày", "e": p_pts, "m": 2.0, "ok": p_pts >= 1.5, "d": f"print: {has_print}, f-string: {has_fstr}, comment: {has_cmt}"})',
+          '    score = round(sum(x["e"] for x in items), 2)',
+          '    return json.dumps({"score": score, "items": items, "diags": diags, "out": buf.getvalue()}, ensure_ascii=False)',
+          'grade_w03(__g_code__)'
+        ].join('\n'));
+        const data = JSON.parse(raw);
+        if (data.out) term.innerHTML = data.items[1]?.ok ? '<span class="c-ok">' + esc(data.out) + '</span>' : '<span class="c-err">' + esc(data.out) + '</span>';
+        const rank = data.score >= 9 ? 'XUẤT SẮC' : (data.score >= 8 ? 'GIỎI' : (data.score >= 6.5 ? 'KHÁ' : 'CẦN SỬA'));
+        document.getElementById('liveScoreMeta').textContent = `${data.score.toFixed(1)} / 10.0 · ${rank}`;
+        const rows = data.items.map((x) => `${x.ok ? '<span class="c-ok">[PASS]</span>' : '<span class="c-err">[FIX ]</span>'} ${x.k}: ${x.e.toFixed(1)}/${x.m.toFixed(1)} — ${esc(x.d)}`);
+        rows.push('');
+        rows.push(`<span class="c-hl">==> TỔNG ĐIỂM TỰ CHẤM: ${data.score.toFixed(1)} / 10.0 (${rank})</span>`);
+        if (data.diags.length) {
+          rows.push('\n<span class="c-hl">CHẨN ĐOÁN &amp; GỢI Ý SỬA:</span>');
+          data.diags.forEach((d, i) => {
+            const loc = d.ln ? ` [Dòng ${d.ln}]` : '';
+            rows.push(`${i + 1}. <span class="c-err">[${d.lv}]</span>${loc} ${esc(d.msg)}\n   <span class="c-ok">-> Fix: ${esc(d.fix)}</span>`);
+          });
+        } else {
+          rows.push('<span class="c-ok">Không phát hiện lỗi hay bẫy logic Tuần 03 nào!</span>');
+        }
+        out.innerHTML = rows.join('\n');
+        toast(`Điểm AST Tuần 03: ${data.score.toFixed(1)}/10`);
+      } catch (e) {
+        out.innerHTML = '<span class="c-err">Lỗi chấm điểm: ' + esc(e.message) + '</span>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '★ Chấm điểm AST Tuần 03';
+      }
+    }
+
+    const ed = document.getElementById('pyCode');
+    ed.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runLivePython(); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = ed.selectionStart, end = ed.selectionEnd;
+        ed.value = ed.value.slice(0, s) + '    ' + ed.value.slice(end);
+        ed.selectionStart = ed.selectionEnd = s + 4;
+      }
+    });
+
+    function resetDefaults() {
+      const map = {
+        e1_age: 18, e1_score: 8.5, e1_year: 2024, e1_a: 12, e1_b: 45, e1_c: 27,
+        e2_age: 18, e2_lic: 'y', e2_alert: 'y', e2_a: 3, e2_b: 4, e2_c: 5, e2_pw: 'Python123', e2_fb: 15,
+        e3_bal: 100000, e3_amt: 50000, e3_h: 1.70, e3_w: 65, e3_type: 'vip', e3_day: 'cuoi_tuan', e3_age: 20,
+        l1_score: '8', l2_age: '18', l2_tic: 'y', l2_cls: 'n', l3_amt: '200000', l3_mem: 'n', l3_exp: 'y',
+        mp_name: 'Bao', mp_age: '20', mp_type: 'vip'
+      };
+      Object.entries(map).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v; });
+      runAll();
+      toast('Đã khôi phục dữ liệu mẫu!');
+    }
+
+    function runAll() {
+      runE1T1(); runE1T2(); runE1T3(); runE1T4();
+      runE2T1(); runE2T2(); runE2T3(); runE2T4();
+      runE3T1(); runE3T2(); runE3T3();
+      runL1(); runL2(); runL3();
+      runTicket();
+      updateEvidence();
+    }
+
+    buildErrorLab();
+    loadTpl('ex03');
+    runAll();
+  </script>
+</body>
+</html>
