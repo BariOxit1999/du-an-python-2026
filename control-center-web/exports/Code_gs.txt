@@ -1954,3 +1954,696 @@ function backupSnapshotToDrive(adminToken) {
     sizeBytes: jsonText.length
   };
 }
+
+
+// =============================================================================
+// CHẶNG 2D — DỮ LIỆU HÀNG LOẠT, CỘNG ĐỒNG, BLOG & MINI-SHOP (#71 - #80)
+// =============================================================================
+const PAGE_VIEWS_HEADERS = ['PageKey', 'Views', 'UpdatedAt'];
+const COMMENTS_HEADERS = ['Id', 'WeekNum', 'Author', 'Content', 'Status', 'CreatedAt'];
+const REACTIONS_HEADERS = ['WeekNum', 'Likes', 'RatingSum', 'RatingCount', 'UpdatedAt'];
+const BLOG_HEADERS = ['Id', 'Title', 'Tags', 'ContentMd', 'PublishedAt'];
+const SHOP_HEADERS = ['Id', 'Name', 'Category', 'Price', 'Icon', 'Description', 'Stock', 'UpdatedAt'];
+const COUPON_HEADERS = ['Code', 'Type', 'Value', 'ExpiresAt', 'Active'];
+const ORDER_HEADERS = ['OrderId', 'CustomerName', 'Email', 'ItemsJson', 'Subtotal', 'Discount', 'Total', 'CouponCode', 'Status', 'CreatedAt'];
+const LEAD_HEADERS = ['Id', 'Name', 'Email', 'Interest', 'CreatedAt'];
+
+// --- #71 Bộ đếm lượt xem trang & xếp hạng tuần (Page_Views) ---
+function recordPageView(targetKey) {
+  const cleanKey = String(targetKey || 'home').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'home';
+  const sh = _getDbSheet_('Page_Views', PAGE_VIEWS_HEADERS);
+  const rows = _readDbObjects_('Page_Views', PAGE_VIEWS_HEADERS);
+  const now = _nowVn_();
+
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].PageKey) === cleanKey) {
+      const nextViews = (parseInt(rows[i].Views, 10) || 0) + 1;
+      sh.getRange(rows[i]._rowIndex, 2, 1, 2).setValues([[nextViews, now]]);
+      return { ok: true, key: cleanKey, views: nextViews };
+    }
+  }
+  sh.appendRow([cleanKey, 1, now]);
+  return { ok: true, key: cleanKey, views: 1 };
+}
+
+function getPageViewStats() {
+  const rows = _readDbObjects_('Page_Views', PAGE_VIEWS_HEADERS);
+  let homeViews = 0;
+  let totalViews = 0;
+  const weekStats = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const key = String(rows[i].PageKey || '');
+    const views = parseInt(rows[i].Views, 10) || 0;
+    totalViews += views;
+    if (key === 'home') {
+      homeViews += views;
+    } else if (/^week-\d{2}$/.test(key)) {
+      const num = key.slice(5);
+      const meta = WEEK_CATALOG[num] || { title: 'Week ' + num, phase: '' };
+      weekStats.push({
+        week: num,
+        title: meta.title,
+        views: views,
+        updatedAt: rows[i].UpdatedAt || ''
+      });
+    }
+  }
+
+  weekStats.sort(function (a, b) { return b.views - a.views; });
+  return {
+    ok: true,
+    homeViews: homeViews,
+    totalViews: totalViews,
+    topWeeks: weekStats.slice(0, 10)
+  };
+}
+
+// --- #72 Nhập dữ liệu hàng loạt (Bulk Import -> Resource_Hub / Shop_Items / Coupons) ---
+function bulkImportRecords(targetType, records, adminToken) {
+  requireAdmin_(adminToken);
+  if (!Array.isArray(records) || records.length === 0) {
+    throw new Error('Danh sách bản ghi nhập vào đang trống.');
+  }
+  const type = String(targetType || '').trim().toLowerCase();
+  const batch = records.slice(0, 200);
+  const now = _nowVn_();
+  let inserted = 0;
+  let skipped = 0;
+
+  if (type === 'resources') {
+    const sh = _getDbSheet_('Resource_Hub', RESOURCE_HEADERS);
+    const toAppend = [];
+    for (let i = 0; i < batch.length; i++) {
+      const r = batch[i] || {};
+      const title = String(r.Title || r.title || r.Name || r.name || '').trim();
+      const url = String(r.Url || r.url || r.Link || r.link || '').trim();
+      if (!title || !/^https?:\/\//i.test(url)) { skipped++; continue; }
+      const tag = String(r.Tag || r.tag || r.Category || 'Tài liệu').trim().slice(0, 40);
+      const wk = String(r.Week || r.week || '01').replace(/\D/g, '').padStart(2, '0').slice(-2) || '01';
+      const note = String(r.Note || r.note || r.Description || '').trim().slice(0, 400);
+      toAppend.push(['res-' + Date.now() + '-' + i, title, url, tag, wk, note, now]);
+      inserted++;
+    }
+    if (toAppend.length > 0) {
+      sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, RESOURCE_HEADERS.length).setValues(toAppend);
+    }
+  } else if (type === 'shop') {
+    const sh = _getDbSheet_('Shop_Items', SHOP_HEADERS);
+    const toAppend = [];
+    for (let i = 0; i < batch.length; i++) {
+      const r = batch[i] || {};
+      const name = String(r.Name || r.name || r.Title || r.title || '').trim();
+      if (!name) { skipped++; continue; }
+      const cat = String(r.Category || r.category || 'Tài liệu').trim().slice(0, 40);
+      const price = Math.max(0, parseInt(r.Price !== undefined ? r.Price : r.price, 10) || 0);
+      const icon = String(r.Icon || r.icon || '📘').trim().slice(0, 12);
+      const desc = String(r.Description || r.description || r.Note || '').trim().slice(0, 500);
+      const stock = Math.max(0, parseInt(r.Stock !== undefined ? r.Stock : (r.stock !== undefined ? r.stock : 99), 10) || 0);
+      toAppend.push(['item-' + Date.now() + '-' + i, name, cat, price, icon, desc, stock, now]);
+      inserted++;
+    }
+    if (toAppend.length > 0) {
+      sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, SHOP_HEADERS.length).setValues(toAppend);
+    }
+  } else if (type === 'coupons') {
+    const sh = _getDbSheet_('Coupons', COUPON_HEADERS);
+    const toAppend = [];
+    for (let i = 0; i < batch.length; i++) {
+      const r = batch[i] || {};
+      const code = String(r.Code || r.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!code) { skipped++; continue; }
+      const cType = String(r.Type || r.type || 'percent').toLowerCase() === 'fixed' ? 'fixed' : 'percent';
+      const val = Math.max(0, parseInt(r.Value !== undefined ? r.Value : r.value, 10) || 0);
+      const exp = String(r.ExpiresAt || r.expiresAt || '2026-12-31').trim();
+      const active = String(r.Active !== undefined ? r.Active : 'TRUE').toUpperCase() === 'FALSE' ? 'FALSE' : 'TRUE';
+      toAppend.push([code, cType, val, exp, active]);
+      inserted++;
+    }
+    if (toAppend.length > 0) {
+      sh.getRange(sh.getLastRow() + 1, 1, toAppend.length, COUPON_HEADERS.length).setValues(toAppend);
+    }
+  } else {
+    throw new Error('Loại dữ liệu nhập không hợp lệ (hỗ trợ: resources, shop, coupons).');
+  }
+
+  _writeAuditLog_('BULK_IMPORT', 'admin', type + ': +' + inserted + ' dòng (bỏ qua ' + skipped + ')');
+  return {
+    ok: true,
+    targetType: type,
+    inserted: inserted,
+    skipped: skipped,
+    message: 'Đã nhập thành công ' + inserted + ' bản ghi vào ' + type + (skipped ? (' (bỏ qua ' + skipped + ' dòng chưa hợp lệ).') : '.')
+  };
+}
+
+// --- #73 Bình luận & Góp ý theo từng tuần (Comments) ---
+function getComments(weekNum, adminToken) {
+  const isAdmin = Boolean(adminToken && checkAdminSession(adminToken).authenticated);
+  const filterWk = String(weekNum || 'all').trim().toLowerCase();
+  const rows = _readDbObjects_('Comments', COMMENTS_HEADERS);
+  const list = [];
+
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const r = rows[i];
+    const rowWk = String(r.WeekNum || 'general').toLowerCase();
+    const st = String(r.Status || 'pending').toLowerCase();
+    if (filterWk && filterWk !== 'all' && rowWk !== filterWk && rowWk !== filterWk.padStart(2, '0')) {
+      continue;
+    }
+    if (!isAdmin && st !== 'approved') {
+      continue;
+    }
+    list.push({
+      Id: r.Id,
+      WeekNum: r.WeekNum,
+      Author: r.Author,
+      Content: r.Content,
+      Status: st,
+      CreatedAt: r.CreatedAt
+    });
+  }
+  return { ok: true, isAdmin: isAdmin, items: list.slice(0, 120) };
+}
+
+function addComment(payload) {
+  const p = payload || {};
+  const author = String(p.author || '').trim().slice(0, 60);
+  const content = String(p.content || '').trim().slice(0, 1200);
+  const rawWk = String(p.weekNum || 'general').trim();
+  const weekNum = /^\d{1,2}$/.test(rawWk) ? rawWk.padStart(2, '0') : 'general';
+  if (author.length < 2) throw new Error('Vui lòng nhập tên (ít nhất 2 ký tự).');
+  if (content.length < 3) throw new Error('Nội dung góp ý cần ít nhất 3 ký tự.');
+
+  const isAdmin = Boolean(p.adminToken && checkAdminSession(p.adminToken).authenticated);
+  const status = isAdmin ? 'approved' : 'pending';
+  const id = 'cmt-' + Date.now();
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Comments', COMMENTS_HEADERS);
+  sh.appendRow([id, weekNum, author, content, status, now]);
+  _writeAuditLog_('COMMENT_NEW', author, 'Week ' + weekNum + ' (' + status + ')');
+  _sendWebhookNotice_(
+    '💬 Góp ý mới — Week ' + weekNum,
+    'Người gửi: ' + author + '\nTrạng thái: ' + status + '\nNội dung: ' + content.slice(0, 260)
+  );
+
+  return {
+    ok: true,
+    id: id,
+    status: status,
+    message: isAdmin
+      ? 'Đã đăng bình luận ngay với quyền Admin.'
+      : 'Đã gửi góp ý thành công! Bình luận sẽ hiển thị sau khi Admin duyệt.'
+  };
+}
+
+function moderateComment(commentId, action, adminToken) {
+  requireAdmin_(adminToken);
+  const id = String(commentId || '').trim();
+  const act = String(action || '').trim().toLowerCase();
+  if (!id || ['approve', 'hide', 'delete'].indexOf(act) === -1) {
+    throw new Error('Thao tác duyệt bình luận không hợp lệ.');
+  }
+
+  const sh = _getDbSheet_('Comments', COMMENTS_HEADERS);
+  const rows = _readDbObjects_('Comments', COMMENTS_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].Id) === id) {
+      if (act === 'delete') {
+        sh.deleteRow(rows[i]._rowIndex);
+      } else {
+        const nextStatus = act === 'approve' ? 'approved' : 'hidden';
+        sh.getRange(rows[i]._rowIndex, 5).setValue(nextStatus);
+      }
+      _writeAuditLog_('COMMENT_MOD', 'admin', act + ' ' + id);
+      return { ok: true, id: id, action: act };
+    }
+  }
+  return { ok: false, message: 'Không tìm thấy bình luận.' };
+}
+
+// --- #74 Nút đánh giá hữu ích (Reactions / 1-5 Star Rating) ---
+function getReactions() {
+  const rows = _readDbObjects_('Reactions', REACTIONS_HEADERS);
+  const map = {};
+  for (let i = 0; i < rows.length; i++) {
+    const wk = String(rows[i].WeekNum || '').padStart(2, '0');
+    if (!wk) continue;
+    const likes = parseInt(rows[i].Likes, 10) || 0;
+    const rSum = parseInt(rows[i].RatingSum, 10) || 0;
+    const rCnt = parseInt(rows[i].RatingCount, 10) || 0;
+    map[wk] = {
+      likes: likes,
+      ratingSum: rSum,
+      ratingCount: rCnt,
+      avg: rCnt > 0 ? Math.round((rSum / rCnt) * 10) / 10 : 0
+    };
+  }
+  return { ok: true, map: map };
+}
+
+function submitReaction(weekNum, type, stars) {
+  const wk = String(weekNum || '01').replace(/\D/g, '').padStart(2, '0').slice(-2) || '01';
+  const kind = String(type || 'like').toLowerCase();
+  const starVal = Math.max(1, Math.min(5, parseInt(stars, 10) || 5));
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Reactions', REACTIONS_HEADERS);
+  const rows = _readDbObjects_('Reactions', REACTIONS_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].WeekNum).padStart(2, '0') === wk) {
+      let likes = parseInt(rows[i].Likes, 10) || 0;
+      let rSum = parseInt(rows[i].RatingSum, 10) || 0;
+      let rCnt = parseInt(rows[i].RatingCount, 10) || 0;
+      if (kind === 'like') likes += 1;
+      else if (kind === 'rate') { rSum += starVal; rCnt += 1; }
+      sh.getRange(rows[i]._rowIndex, 2, 1, 4).setValues([[likes, rSum, rCnt, now]]);
+      return {
+        ok: true,
+        weekNum: wk,
+        likes: likes,
+        ratingCount: rCnt,
+        avg: rCnt > 0 ? Math.round((rSum / rCnt) * 10) / 10 : 0
+      };
+    }
+  }
+
+  const initLikes = kind === 'like' ? 1 : 0;
+  const initSum = kind === 'rate' ? starVal : 0;
+  const initCnt = kind === 'rate' ? 1 : 0;
+  sh.appendRow([wk, initLikes, initSum, initCnt, now]);
+  return {
+    ok: true,
+    weekNum: wk,
+    likes: initLikes,
+    ratingCount: initCnt,
+    avg: initCnt > 0 ? Math.round((initSum / initCnt) * 10) / 10 : 0
+  };
+}
+
+// --- #75 Góc Blog kỹ thuật (Mini CMS — Blog_Posts) ---
+function getBlogPosts() {
+  const sh = _getDbSheet_('Blog_Posts', BLOG_HEADERS);
+  if (sh.getLastRow() < 2) {
+    const now = _nowVn_();
+    sh.getRange(2, 1, 2, 5).setValues([
+      [
+        'post-1',
+        'Kinh nghiệm đạt 100% PASS pytest trong lộ trình Python 15 tuần',
+        'Python, Pytest, Best Practices',
+        '## 1. Chia nhỏ hàm thuần (Pure Functions)\nKhi làm bài tập từ Week 06 trở đi, hãy tách phần tính toán khỏi `input()`/`print()` để `pytest` dễ gọi hàm trực tiếp.\n\n### Quy tắc vàng 3 nhóm test case\n- **Normal cases:** Dữ liệu chuẩn theo đề bài.\n- **Edge cases:** Chuỗi rỗng, danh sách 0 phần tử, giá trị 0 hoặc âm.\n- **Invalid cases:** Kiểm tra `with pytest.raises(ValueError):`.\n\n## 2. Dùng `pathlib.Path` thay cho ghép chuỗi đường dẫn\n```python\nfrom pathlib import Path\ndata_file = Path("data") / "students.csv"\n```\nCách này chạy đồng nhất trên cả Windows lẫn Linux.',
+        now
+      ],
+      [
+        'post-2',
+        'Thiết kế OOP sạch với @dataclass cho Đồ án Capstone Week 15',
+        'OOP, Capstone, Architecture',
+        '## 1. Tại sao nên dùng `@dataclass`?\n`@dataclass` giúp giảm mã lặp (`__init__`, `__repr__`, `__eq__`) và giữ mô hình dữ liệu rõ ràng.\n\n### Ví dụ thực tế\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass TaskItem:\n    task_id: str\n    title: str\n    done: bool = False\n```\n\n## 2. Tách tầng Model · Service · Storage\n- **Model:** Định nghĩa thực thể và validate dữ liệu.\n- **Service:** Xử lý nghiệp vụ tìm kiếm, lọc, thống kê.\n- **Storage:** Lưu/đọc JSON hoặc CSV an toàn với UTF-8.',
+        now
+      ]
+    ]);
+  }
+  return { ok: true, posts: _readDbObjects_('Blog_Posts', BLOG_HEADERS).reverse() };
+}
+
+function saveBlogPost(postObj, adminToken) {
+  requireAdmin_(adminToken);
+  const p = postObj || {};
+  const id = String(p.Id || p.id || ('post-' + Date.now())).trim();
+  const title = String(p.Title || p.title || '').trim();
+  const tags = String(p.Tags || p.tags || 'Python').trim().slice(0, 120);
+  const md = String(p.ContentMd || p.contentMd || '').trim().slice(0, 25000);
+  if (!title || !md) throw new Error('Tiêu đề và nội dung Markdown không được để trống.');
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Blog_Posts', BLOG_HEADERS);
+  const rows = _readDbObjects_('Blog_Posts', BLOG_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].Id) === id) {
+      sh.getRange(rows[i]._rowIndex, 1, 1, 5).setValues([[id, title, tags, md, now]]);
+      _writeAuditLog_('BLOG_UPDATE', 'admin', title);
+      return { ok: true, id: id, action: 'updated' };
+    }
+  }
+  sh.appendRow([id, title, tags, md, now]);
+  _writeAuditLog_('BLOG_CREATE', 'admin', title);
+  return { ok: true, id: id, action: 'created' };
+}
+
+function deleteBlogPost(postId, adminToken) {
+  requireAdmin_(adminToken);
+  const id = String(postId || '').trim();
+  const sh = _getDbSheet_('Blog_Posts', BLOG_HEADERS);
+  const rows = _readDbObjects_('Blog_Posts', BLOG_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].Id) === id) {
+      sh.deleteRow(rows[i]._rowIndex);
+      _writeAuditLog_('BLOG_DELETE', 'admin', id);
+      return { ok: true, deleted: true };
+    }
+  }
+  return { ok: true, deleted: false };
+}
+
+// --- #76 Danh mục tài nguyên / Sản phẩm số (Shop_Items) & #77 Coupons ---
+function _ensureDefaultCoupons_() {
+  const sh = _getDbSheet_('Coupons', COUPON_HEADERS);
+  if (sh.getLastRow() < 2) {
+    sh.getRange(2, 1, 2, 5).setValues([
+      ['PYTHON2026', 'percent', 20, '2026-12-31', 'TRUE'],
+      ['GIAM15K', 'fixed', 15000, '2026-12-31', 'TRUE']
+    ]);
+  }
+  return sh;
+}
+
+function getShopCatalog() {
+  const sh = _getDbSheet_('Shop_Items', SHOP_HEADERS);
+  if (sh.getLastRow() < 2) {
+    const now = _nowVn_();
+    sh.getRange(2, 1, 4, 8).setValues([
+      ['item-1', 'Bộ đề 100 câu trắc nghiệm Python 3.12 (Kèm giải thích)', 'Đề ôn tập', 29000, '📝', 'Bao phủ toàn bộ 15 tuần từ biến, hàm, Regex, File I/O đến Pytest & OOP.', 99, now],
+      ['item-2', 'Sổ tay Cheat Sheet OOP & Pytest Thực chiến (PDF A4)', 'Tài liệu PDF', 0, '📘', 'Tài liệu tổng hợp miễn phí dành cho sinh viên ôn thi cuối kỳ Python.', 999, now],
+      ['item-3', 'Template Đồ án Capstone CLI (Clean Architecture + Tests)', 'Source Mẫu', 49000, '🧩', 'Bộ khung dự án chuẩn Week 15 gồm Model/Service/Storage, pytest và CI.', 50, now],
+      ['item-4', 'Combo Ôn luyện Full 15 Tuần + Bộ bài tập nâng cao', 'Combo', 79000, '🚀', 'Trọn bộ đề thi thử, mẫu evidence.md, bài tập mở rộng và hướng dẫn trình bày.', 30, now]
+    ]);
+  }
+  _ensureDefaultCoupons_();
+  const vietQrReady = Boolean(_getScriptProp_('VIETQR_BANK', '') && _getScriptProp_('VIETQR_ACCOUNT', ''));
+  return {
+    ok: true,
+    vietQrReady: vietQrReady,
+    items: _readDbObjects_('Shop_Items', SHOP_HEADERS)
+  };
+}
+
+function saveShopItem(itemObj, adminToken) {
+  requireAdmin_(adminToken);
+  const it = itemObj || {};
+  const id = String(it.Id || it.id || ('item-' + Date.now())).trim();
+  const name = String(it.Name || it.name || '').trim();
+  if (!name) throw new Error('Tên tài nguyên/sản phẩm không được trống.');
+  const cat = String(it.Category || it.category || 'Tài liệu').trim();
+  const price = Math.max(0, parseInt(it.Price !== undefined ? it.Price : it.price, 10) || 0);
+  const icon = String(it.Icon || it.icon || '📘').trim().slice(0, 12);
+  const desc = String(it.Description || it.description || '').trim().slice(0, 500);
+  const stock = Math.max(0, parseInt(it.Stock !== undefined ? it.Stock : it.stock, 10) || 0);
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Shop_Items', SHOP_HEADERS);
+  const rows = _readDbObjects_('Shop_Items', SHOP_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].Id) === id) {
+      sh.getRange(rows[i]._rowIndex, 1, 1, 8).setValues([[id, name, cat, price, icon, desc, stock, now]]);
+      _writeAuditLog_('SHOP_UPDATE', 'admin', name);
+      return { ok: true, id: id, action: 'updated' };
+    }
+  }
+  sh.appendRow([id, name, cat, price, icon, desc, stock, now]);
+  _writeAuditLog_('SHOP_CREATE', 'admin', name);
+  return { ok: true, id: id, action: 'created' };
+}
+
+function deleteShopItem(id, adminToken) {
+  requireAdmin_(adminToken);
+  const cleanId = String(id || '').trim();
+  const sh = _getDbSheet_('Shop_Items', SHOP_HEADERS);
+  const rows = _readDbObjects_('Shop_Items', SHOP_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].Id) === cleanId) {
+      sh.deleteRow(rows[i]._rowIndex);
+      _writeAuditLog_('SHOP_DELETE', 'admin', cleanId);
+      return { ok: true, deleted: true };
+    }
+  }
+  return { ok: true, deleted: false };
+}
+
+function validateCoupon(code) {
+  _ensureDefaultCoupons_();
+  const clean = String(code || '').trim().toUpperCase();
+  if (!clean) return { ok: false, message: 'Vui lòng nhập mã giảm giá.' };
+  const rows = _readDbObjects_('Coupons', COUPON_HEADERS);
+  const todayStr = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd');
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (String(r.Code || '').trim().toUpperCase() !== clean) continue;
+    const activeVal = String(r.Active || '').trim().toUpperCase();
+    if (activeVal === 'FALSE' || activeVal === '0' || activeVal === 'NO') {
+      return { ok: false, message: 'Mã giảm giá ' + clean + ' đã tạm ngưng áp dụng.' };
+    }
+    const exp = String(r.ExpiresAt || '').trim();
+    if (exp && /^\d{4}-\d{2}-\d{2}$/.test(exp) && exp < todayStr) {
+      return { ok: false, message: 'Mã giảm giá ' + clean + ' đã hết hạn (' + exp + ').' };
+    }
+    const type = String(r.Type || 'percent').toLowerCase() === 'fixed' ? 'fixed' : 'percent';
+    const val = Math.max(0, parseInt(r.Value, 10) || 0);
+    return {
+      ok: true,
+      code: clean,
+      type: type,
+      value: val,
+      expiresAt: exp,
+      message: type === 'percent'
+        ? ('Áp dụng mã ' + clean + ': giảm ' + val + '%.')
+        : ('Áp dụng mã ' + clean + ': giảm ' + val.toLocaleString('vi-VN') + 'đ.')
+    };
+  }
+  return { ok: false, message: 'Không tìm thấy mã giảm giá "' + clean + '".' };
+}
+
+// --- #78 Sinh mã đơn & QR thanh toán VietQR tự động (Orders) ---
+function createShopOrder(payload) {
+  const p = payload || {};
+  const customerName = String(p.customerName || '').trim().slice(0, 80);
+  const email = String(p.email || '').trim().slice(0, 120);
+  const rawItems = Array.isArray(p.items) ? p.items : [];
+  if (customerName.length < 2) throw new Error('Vui lòng nhập họ tên người nhận.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Email nhận tài liệu không hợp lệ.');
+  if (rawItems.length === 0) throw new Error('Giỏ hàng đang trống.');
+
+  const catalog = getShopCatalog().items;
+  const catalogMap = {};
+  for (let i = 0; i < catalog.length; i++) {
+    catalogMap[String(catalog[i].Id)] = catalog[i];
+  }
+
+  let subtotal = 0;
+  const resolvedItems = [];
+  for (let i = 0; i < rawItems.length; i++) {
+    const req = rawItems[i] || {};
+    const catItem = catalogMap[String(req.id || req.Id)];
+    if (!catItem) continue;
+    const qty = Math.max(1, Math.min(99, parseInt(req.qty, 10) || 1));
+    const unitPrice = Math.max(0, parseInt(catItem.Price, 10) || 0);
+    subtotal += unitPrice * qty;
+    resolvedItems.push({ id: catItem.Id, name: catItem.Name, price: unitPrice, qty: qty });
+  }
+  if (resolvedItems.length === 0) throw new Error('Không tìm thấy sản phẩm hợp lệ trong danh mục.');
+
+  let discount = 0;
+  let appliedCoupon = '';
+  const reqCoupon = String(p.couponCode || '').trim().toUpperCase();
+  if (reqCoupon) {
+    const cRes = validateCoupon(reqCoupon);
+    if (cRes.ok) {
+      appliedCoupon = cRes.code;
+      discount = cRes.type === 'percent'
+        ? Math.round(subtotal * Math.min(100, cRes.value) / 100)
+        : Math.min(subtotal, cRes.value);
+    }
+  }
+  const total = Math.max(0, subtotal - discount);
+
+  const datePart = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd');
+  const randPart = Utilities.getUuid().replace(/-/g, '').slice(0, 4).toUpperCase();
+  const orderId = 'ORD-' + datePart + '-' + randPart;
+  const status = total === 0 ? 'Hoàn tất' : 'Chờ xác nhận';
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Orders', ORDER_HEADERS);
+  sh.appendRow([
+    orderId,
+    customerName,
+    email,
+    JSON.stringify(resolvedItems),
+    subtotal,
+    discount,
+    total,
+    appliedCoupon,
+    status,
+    now
+  ]);
+
+  const bank = _getScriptProp_('VIETQR_BANK', '');
+  const account = _getScriptProp_('VIETQR_ACCOUNT', '');
+  const accName = _getScriptProp_('VIETQR_NAME', '');
+  let vietQrUrl = '';
+  let vietQrNotice = '';
+
+  if (total === 0) {
+    vietQrNotice = 'Đơn tài nguyên miễn phí (0đ) — đã tự động xác nhận Hoàn tất.';
+  } else if (bank && account) {
+    vietQrUrl = 'https://img.vietqr.io/image/' +
+      encodeURIComponent(bank) + '-' + encodeURIComponent(account) +
+      '-compact2.png?amount=' + encodeURIComponent(String(total)) +
+      '&addInfo=' + encodeURIComponent(orderId) +
+      (accName ? ('&accountName=' + encodeURIComponent(accName)) : '');
+    vietQrNotice = 'Quét mã VietQR với nội dung chuyển khoản chính xác là ' + orderId + '.';
+  } else {
+    vietQrNotice = 'Chưa cấu hình VIETQR_BANK & VIETQR_ACCOUNT trong Script Properties. Đơn hàng đã được lưu thành công trên Google Sheets (Orders).';
+  }
+
+  _writeAuditLog_('CREATE_ORDER', customerName, orderId + ' · ' + total + 'đ (' + status + ')');
+  _sendWebhookNotice_(
+    '🛒 Đơn hàng mới: ' + orderId,
+    'Khách: ' + customerName + '\nEmail: ' + _maskEmail_(email) + '\nTổng thanh toán: ' + total + 'đ\nTrạng thái: ' + status
+  );
+
+  return {
+    ok: true,
+    orderId: orderId,
+    subtotal: subtotal,
+    discount: discount,
+    total: total,
+    couponCode: appliedCoupon,
+    status: status,
+    createdAt: now,
+    vietQrUrl: vietQrUrl,
+    vietQrNotice: vietQrNotice,
+    bankCode: bank || '',
+    accountName: accName || ''
+  };
+}
+
+// --- #79 Tra cứu trạng thái đơn hàng / bài nộp & Quản lý đơn Admin ---
+function lookupOrderStatus(orderId) {
+  const cleanId = String(orderId || '').trim().toUpperCase();
+  if (!cleanId) return { ok: false, message: 'Vui lòng nhập mã đơn (VD: ORD-20261214-ABCD).' };
+  const rows = _readDbObjects_('Orders', ORDER_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].OrderId || '').trim().toUpperCase() === cleanId) {
+      let items = [];
+      try { items = JSON.parse(rows[i].ItemsJson || '[]'); } catch (e) {}
+      return {
+        ok: true,
+        order: {
+          orderId: rows[i].OrderId,
+          customerName: rows[i].CustomerName,
+          emailMasked: _maskEmail_(rows[i].Email),
+          items: items,
+          subtotal: parseInt(rows[i].Subtotal, 10) || 0,
+          discount: parseInt(rows[i].Discount, 10) || 0,
+          total: parseInt(rows[i].Total, 10) || 0,
+          couponCode: rows[i].CouponCode || '',
+          status: rows[i].Status || 'Chờ xác nhận',
+          createdAt: rows[i].CreatedAt || ''
+        }
+      };
+    }
+  }
+  return { ok: false, message: 'Không tìm thấy đơn hàng có mã "' + cleanId + '".' };
+}
+
+function listOrdersAdmin(adminToken) {
+  requireAdmin_(adminToken);
+  const rows = _readDbObjects_('Orders', ORDER_HEADERS).reverse().slice(0, 80);
+  const list = rows.map(function (r) {
+    let items = [];
+    try { items = JSON.parse(r.ItemsJson || '[]'); } catch (e) {}
+    return {
+      orderId: r.OrderId,
+      customerName: r.CustomerName,
+      email: r.Email,
+      items: items,
+      total: parseInt(r.Total, 10) || 0,
+      couponCode: r.CouponCode || '',
+      status: r.Status || 'Chờ xác nhận',
+      createdAt: r.CreatedAt || ''
+    };
+  });
+  return { ok: true, orders: list };
+}
+
+function updateOrderStatus(orderId, newStatus, adminToken) {
+  requireAdmin_(adminToken);
+  const cleanId = String(orderId || '').trim().toUpperCase();
+  const validStatuses = ['Chờ xác nhận', 'Đang xử lý', 'Hoàn tất', 'Đã hủy'];
+  const nextSt = validStatuses.indexOf(String(newStatus || '')) !== -1 ? String(newStatus) : 'Đang xử lý';
+
+  const sh = _getDbSheet_('Orders', ORDER_HEADERS);
+  const rows = _readDbObjects_('Orders', ORDER_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].OrderId || '').trim().toUpperCase() === cleanId) {
+      sh.getRange(rows[i]._rowIndex, 9).setValue(nextSt);
+      _writeAuditLog_('ORDER_STATUS', 'admin', cleanId + ' -> ' + nextSt);
+      return { ok: true, orderId: cleanId, status: nextSt };
+    }
+  }
+  throw new Error('Không tìm thấy mã đơn ' + cleanId + '.');
+}
+
+// --- #80 Form đăng ký nhận tài liệu (Lead Capture + Auto Gmail) ---
+function submitLeadCapture(payload) {
+  const p = payload || {};
+  const name = String(p.name || '').trim().slice(0, 80);
+  const email = String(p.email || '').trim().slice(0, 120);
+  const interest = String(p.interest || 'Trọn bộ tài liệu & đề ôn Python 2026').trim().slice(0, 160);
+  if (name.length < 2) throw new Error('Vui lòng nhập họ tên của bạn.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Địa chỉ email chưa hợp lệ.');
+
+  const id = 'lead-' + Date.now();
+  const now = _nowVn_();
+  const sh = _getDbSheet_('Leads', LEAD_HEADERS);
+  sh.appendRow([id, name, email, interest, now]);
+
+  const resourceUrl = _getScriptProp_('LEAD_RESOURCE_URL', GITHUB_REPO_URL);
+  const subject = '[Python Journey 2026] Gửi bạn liên kết tải bộ tài liệu ôn tập Python';
+  const plainBody = [
+    'Xin chào ' + name + ',',
+    '',
+    'Cảm ơn bạn đã đăng ký nhận tài liệu từ Python Journey 2026 — Single Control Center!',
+    'Nội dung bạn quan tâm: ' + interest,
+    '',
+    'Liên kết tải / truy cập tài liệu: ' + resourceUrl,
+    'Kho mã nguồn GitHub chính thức: ' + GITHUB_REPO_URL,
+    '',
+    'Chúc bạn học tốt Python 3.12+!',
+    '— Trần Ngọc Bảo'
+  ].join('\n');
+
+  const htmlBody = [
+    '<div style="font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden">',
+    '  <div style="background:#0f172a;color:#fff;padding:18px 22px">',
+    '    <h2 style="margin:0;font-size:18px">🎁 Bộ tài liệu Python Journey 2026</h2>',
+    '  </div>',
+    '  <div style="padding:20px 22px;color:#1e293b;line-height:1.6">',
+    '    <p>Xin chào <strong>' + _escapeHtml_(name) + '</strong>,</p>',
+    '    <p>Cảm ơn bạn đã đăng ký nhận bộ tài liệu / đề ôn tập (<em>' + _escapeHtml_(interest) + '</em>).</p>',
+    '    <p style="margin:18px 0"><a href="' + _escapeHtml_(resourceUrl) + '" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700">Mở &amp; Tải bộ tài liệu ngay ↗</a></p>',
+    '    <p style="font-size:12px;color:#64748b">Kho GitHub dự án: <a href="' + GITHUB_REPO_URL + '">' + GITHUB_REPO_URL + '</a></p>',
+    '  </div>',
+    '</div>'
+  ].join('\n');
+
+  MailApp.sendEmail({
+    to: email,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: 'Python Journey 2026 Resources'
+  });
+
+  _writeAuditLog_('LEAD_CAPTURE', name, _maskEmail_(email));
+  _sendWebhookNotice_('🎁 Đăng ký nhận tài liệu mới', 'Tên: ' + name + '\nEmail: ' + _maskEmail_(email) + '\nQuan tâm: ' + interest);
+
+  return {
+    ok: true,
+    id: id,
+    emailMasked: _maskEmail_(email),
+    sentAt: now,
+    message: 'Đã lưu đăng ký và gửi tự động liên kết tài liệu tới ' + _maskEmail_(email) + '!'
+  };
+}
