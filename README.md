@@ -1,22 +1,24 @@
 # Dự án Python Journey 2026 — Trần Ngọc Bảo
 
-> **Kho học tập & thực hành Python 3.12+ theo lộ trình 15 tuần (học qua làm, kiểm chứng bằng `pytest` / AutoGrade), tích hợp Web App điều hành trực quan trên Google Apps Script.**
+> **Kho học tập & thực hành Python 3.12+ theo lộ trình 15 tuần (học qua làm, kiểm chứng bằng `pytest` / AutoGrade), tích hợp nền tảng Web App điều hành trực quan 80+ tính năng trên Google Apps Script.**
 
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Progress](https://img.shields.io/badge/Tiến%20độ-14%2F15%20tuần%20(93%25)-16a34a?style=flat-square)](#bảng-tiến-độ-15-tuần)
-[![Web App](https://img.shields.io/badge/Control%20Center-Google%20Apps%20Script-6c47ff?style=flat-square)](control-center-web/DEPLOY_GUIDE.md)
-[![Repository](https://img.shields.io/badge/GitHub-Public%20Portfolio-1e293b?style=flat-square)](https://github.com/BariOxit1999/du-an-python-2026)
+[![Live Web App](https://img.shields.io/badge/🌐%20Mở%20Web%20App%20Live-Google%20Apps%20Script-16a34a?style=for-the-badge)](https://script.google.com/macros/s/AKfycbx4a5uO5HTq-obQIpD3VKYGOzlcZMfo_acUHmCucnLHlKyd6GZiiz4j0KcnLDCL2wyK/exec)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Progress](https://img.shields.io/badge/Tiến%20độ-14%2F15%20tuần%20(93%25)-2563eb?style=for-the-badge)](#3-bảng-tiến-độ-15-tuần)
+[![Repository](https://img.shields.io/badge/GitHub-Public%20Portfolio-1e293b?style=for-the-badge)](https://github.com/BariOxit1999/du-an-python-2026)
 
-> **🌐 Link Web App Live (Single Control Center):** *(Chờ chèn đường dẫn `https://script.google.com/macros/s/.../exec` sau khi triển khai theo [`control-center-web/DEPLOY_GUIDE.md`](control-center-web/DEPLOY_GUIDE.md))*
+> **🚀 Trải nghiệm trực tiếp Web App (Single Control Center):**
+> **https://script.google.com/macros/s/AKfycbx4a5uO5HTq-obQIpD3VKYGOzlcZMfo_acUHmCucnLHlKyd6GZiiz4j0KcnLDCL2wyK/exec**
+> *(Giảng viên và người xem có thể mở trực tiếp không cần cài đặt; mọi thao tác quản trị ghi Drive / Sheets / Docs / Calendar được bảo vệ bằng lớp đăng nhập Admin SHA-256).*
 
 ---
 
 ## 1. Giới thiệu dự án
 
-Repository này lưu trữ toàn bộ quá trình học tập lập trình Python năm 2026 của **Trần Ngọc Bảo**, bao gồm hai hợp phần bổ trợ nhau:
+Repository này lưu trữ toàn bộ hành trình học tập & xây dựng phần mềm Python năm 2026 của **Trần Ngọc Bảo**, gồm hai hợp phần bổ trợ nhau:
 
-1. **Lộ trình thực hành `python-journey-main/` (15 tuần):** Đi theo chu trình `Learn → Build → Test → Debug → Improve → Commit → Prove`, từ nền tảng biến/điều kiện/chuỗi/regex đến cấu trúc dữ liệu, xử lý tệp (TXT/CSV/JSON), kiểm thử tự động `pytest`, CLI/HTTP và lập trình hướng đối tượng (OOP).
-2. **Single Control Center Web App (`control-center-web/`):** Giao diện điều hành học tập đơn tệp chạy trên **Google Apps Script + Google Drive**, giúp sinh viên và giảng viên theo dõi tiến độ 15 tuần, chạy thử Python 3 ngay trên trình duyệt, xuất báo cáo Excel/Sheets/CSV, ôn tập trắc nghiệm bằng AI và gửi phản hồi trực tiếp qua Gmail.
+1. **Lộ trình thực hành `python-journey-main/` (15 tuần):** Đi theo chu trình `Learn → Build → Test → Debug → Improve → Commit → Prove`, bao phủ từ nền tảng biến, điều kiện, chuỗi/regex đến cấu trúc dữ liệu, xử lý tệp (TXT/CSV/JSON), kiểm thử tự động `pytest`, CLI/HTTP và lập trình hướng đối tượng (OOP).
+2. **Single Control Center Web App (`control-center-web/`):** Nền tảng điều hành học tập **80+ tính năng** chạy trên **Google Apps Script + Google Drive + Google Sheets (`Python_Journey_App_DB`)**, kiến trúc mô-đun đóng gói tự động thành 2 tệp đơn duy nhất, tích hợp Code Studio (Pyodide + CodeMirror 5 + Piston đa ngôn ngữ), Trợ giảng AI Gemini Multimodal, Google Workspace Automation, Blog kỹ thuật, Cộng đồng & Mini-Shop VietQR.
 
 ---
 
@@ -24,34 +26,36 @@ Repository này lưu trữ toàn bộ quá trình học tập lập trình Pytho
 
 ```text
 du-an-python-2026/
-├── README.md                          # Trang tổng quan dự án (dành cho giảng viên & tự học)
-├── .gitignore                         # Quy tắc loại trừ tệp tạm, .venv, .env, cache
+├── README.md                          # Trang tổng quan dự án & link Web App live
+├── .gitignore                         # Loại trừ tệp tạm, .venv, .env, cache
 ├── control-center-web/                # Web App Google Apps Script — Single Control Center
+│   ├── build_bundle.py                # Script gộp mô-đun + kiểm tra cú pháp Node.js (< 52KB/block)
 │   ├── src/
-│   │   ├── Code.gs                    # Backend Apps Script (Drive, Sheets, Mail, Admin, Gemini API)
-│   │   └── Index.html                 # Frontend đơn tệp hoàn chỉnh (HTML + CSS + JS)
+│   │   ├── Code.gs                    # Backend Apps Script (64 RPC · Drive/Sheets/Docs/Calendar/Mail/AI)
+│   │   ├── Index.html                 # Khung frontend gốc + hệ thống hook window.PYJ
+│   │   └── modules/                   # 10 mô-đun JS + 8 mô-đun CSS (Gói 1: 1A–1D · Gói 2: 2A–2D)
 │   ├── exports/
-│   │   ├── Code_gs.txt                # Bản sao đồng bộ 1:1 từ src/Code.gs để dán nhanh
-│   │   └── Index_html.txt             # Bản sao đồng bộ 1:1 từ src/Index.html để dán nhanh
+│   │   ├── Code_gs.txt                # Bản đóng gói hoàn chỉnh sẵn sàng dán vào Code.gs
+│   │   └── Index_html.txt             # Bản đóng gói hoàn chỉnh sẵn sàng dán vào Index.html
 │   ├── backup/
-│   │   ├── GS_MAIN.txt                # Bản gốc dự phòng (rollback, không chỉnh sửa)
-│   │   └── INDEX_HTML_MAIN.txt        # Bản gốc dự phòng (rollback, không chỉnh sửa)
-│   └── DEPLOY_GUIDE.md                # Hướng dẫn dán code, đặt Script Properties & Deploy
+│   │   ├── GS_MAIN.txt                # Bản gốc dự phòng (rollback, nguyên vẹn)
+│   │   └── INDEX_HTML_MAIN.txt        # Bản gốc dự phòng (rollback, nguyên vẹn)
+│   └── DEPLOY_GUIDE.md                # Hướng dẫn dán code, Script Properties & quyền OAuth
 ├── python-journey-main/               # Kho học liệu, bài tập, kiểm thử & dự án 15 tuần
 │   ├── weeks/                         # week-01-hello-python/ → week-15-capstone-project/
 │   ├── assessment/                    # Công cụ tự kiểm AutoGrade (AG-01 + AG-02)
 │   ├── projects/                      # Dự án xoắn ốc VuaCóc Bot Journey
 │   ├── review/                        # Bộ ôn tập tổng hợp Week 01–11
 │   ├── docs/, cheatsheets/, tests/    # Tài liệu hướng dẫn, tóm tắt nhanh & kiểm thử hệ thống
-│   ├── README.md, SYLLABUS.md, PROGRESS.md, FINAL_PROJECT.md
-└── TÀI NGUYÊN ĐẦU TIÊN/               # Thư mục lưu trữ tài nguyên ban đầu
+│   └── README.md, SYLLABUS.md, PROGRESS.md, FINAL_PROJECT.md
+└── TÀI NGUYÊN ĐẦU TIÊN/               # Lưu trữ tài nguyên khởi tạo ban đầu
 ```
 
 ---
 
 ## 3. Bảng tiến độ 15 tuần
 
-**Tổng quan hiện tại:** **14 / 15 tuần hoàn thành (93%)** — sẵn sàng bước vào giai đoạn **Capstone Project (Tuần 15)**.
+**Tổng quan hiện tại:** **14 / 15 tuần hoàn thành (93%)** — sẵn sàng triển khai **Đồ án Capstone (Tuần 15)**.
 
 | Tuần | Giai đoạn | Chủ đề chính | Quy trình / Flow | Trạng thái | Ghi chú kiểm chứng |
 |:---:|---|---|---|:---:|---|
@@ -73,24 +77,19 @@ du-an-python-2026/
 
 ---
 
-## 4. Tính năng nổi bật của Single Control Center Web App
+## 4. Năng lực nổi bật của Single Control Center Web App (80+ tính năng)
 
-Mã nguồn nằm trong [`control-center-web/src/`](control-center-web/src/) và có bản copy nhanh tại [`control-center-web/exports/`](control-center-web/exports/):
+### Nền tảng cốt lõi & Gói 1 (`#01–#40`)
+- **Giao diện & UX hiện đại:** Bố cục 3 cột full-width, **26+ bộ Theme** (8 Sáng/Pastel + 18 Tối + Custom Theme chia sẻ mã màu), Auto Theme theo giờ/OS, Zen Mode (`Alt+Z`), Song ngữ `VI/EN`, Command Palette (`Ctrl+K`), bảng phím tắt (`?`), Onboarding Tour 5 bước, Trung tâm Thông báo, Offline Snapshot Cache mở trang tức thì.
+- **Quản lý học tập cá nhân:** Đồng hồ Pomodoro + Web Audio, Ghi chú theo tuần autosave, Ghim yêu thích, Đếm ngược hạn nộp bài, Âm thanh tập trung (White/Pink/Rain + YouTube Lo-fi), Bộ lọc đa tiêu chí, Goal Tracker, Nhật ký sửa lỗi (Bug Journal), Tạo mã QR (`QRCode.js` lazy-load), Tự sinh `PROGRESS.md`.
+- **Ôn luyện & Công cụ lập trình:** Cheat Sheet tương tác, Flashcards SM-2, Kho câu làm sai, Phòng thi bấm giờ (trộn đề & đáp án), Xuất đề chuẩn Azota (`.txt`), Snippet Manager, Regex Playground trực quan, Streak & Heatmap 365 ngày, Cây kỹ năng 15 tuần.
+- **Biểu đồ & Trưng bày chuyên nghiệp:** 3 biểu đồ Chart.js + Radar 5 trụ cột (lazy-load), Xuất báo cáo Google Sheets / Excel `.xlsx` / CSV UTF-8 BOM / PDF A4-A5 (`html2pdf.js`), Chế độ Trình chiếu Slide, Kế hoạch vs Thực tế, Chế độ Hồ sơ năng lực (Portfolio), Trực quan hóa Thuật toán, Trình đọc Markdown (`Marked.js`) & PDF Drive, Diff Viewer và Chia đôi Đề bài – Code Studio.
 
-- **Giao diện 3 cột full-width & 26+ bộ Theme:** 8 giao diện Sáng/Pastel + 18 giao diện Tối + **My Custom Theme** (4 bộ chọn màu trực tiếp), cuộn mượt gia tốc, thanh tiến độ đọc, thang máy lên/xuống và **Command Palette (`Ctrl + K`)**.
-- **Code Studio trực tuyến:** Chạy **Python 3 thật trên trình duyệt (Pyodide)**, xem trước **HTML/CSS/JS Live**, quét/đọc file bài tập trực tiếp từ Google Drive và lưu đè/tạo mới lên Drive (bảo vệ bằng quyền Admin).
-- **Trình tạo Prompt hỏi AI (0đ phí API):** Tự gắn ngữ cảnh tuần học, tên file, đoạn code và lỗi để copy 1 chạm sang Gemini / ChatGPT.
-- **Báo cáo & Xuất dữ liệu (Đợt 4):**
-  - Xuất/cập nhật tự động **Google Sheets** 2 sheet (`Tong_Hop_15_Tuan` có công thức `COUNTIF` + `Thong_Ke_Giai_Doan`).
-  - Xuất **Excel `.xlsx`** 2 sheet bằng SheetJS (lazy-load).
-  - Xuất **CSV UTF-8 có BOM (`\uFEFF`)** hiển thị tiếng Việt chuẩn trên Excel Windows.
-  - **Sao lưu & Khôi phục cấu hình JSON** (`Python_Journey_Backup.json`).
-- **Phân quyền Admin & Liên hệ Gmail (Đợt 5):**
-  - Xác thực Admin bằng token **SHA-256** lưu trên `CacheService` (hiệu lực 6 giờ), mật khẩu đọc ưu tiên từ `ADMIN_PASSWORD` trong Script Properties; bảo vệ thao tác ghi Drive và xuất Google Sheets.
-  - Tab **Liên hệ Gmail** gọi `MailApp.sendEmail()` cho phép giảng viên/người xem gửi góp ý trực tiếp.
-- **AI Chat kết nối Google AI Studio (`gemini-2.5-flash`) & Trắc nghiệm tuần:**
-  - Khung Chat Bot nổi chuyển đổi 2 chế độ **AI Studio (Gemini API)** (kèm ngữ cảnh tuần học và lịch sử 8 lượt gần nhất) và **Nhanh (Offline)**.
-  - Modal **Trắc nghiệm kiểm tra bài học tuần** (chọn Tuần 01–15, 3–10 câu hỏi) sinh đề JSON bằng Gemini API kèm ngân hàng câu hỏi dự phòng Offline cho đủ 15 tuần, chấm điểm thang 10, tô màu đúng/sai và hiển thị giải thích chi tiết từng câu.
+### Nâng cấp chuyên sâu — Gói 2 (`#41–#80`)
+- **Code Studio Pro, GitHub Live & Bảo mật Admin (`2A`):** Trình soạn thảo **CodeMirror 5** (lazy-load), **Mini AutoGrade** chạy test case Pyodide trên trình duyệt, chạy đa ngôn ngữ **C / C++ / Java / C# / SQL** qua Piston API, tải trọn bộ bài tập tuần dạng **`.zip`** (JSZip), bảng **GitHub Activity** & đọc file thẳng từ repo vào Studio, **Drive Repo Auditor**, chống dò mật khẩu Admin (khóa 5 phút sau 5 lần sai), **System Health Panel** và **Audit Log** (`System_Logs`).
+- **AI Studio Gemini Multimodal (`2B`):** Hỗ trợ `gemini-3.5-flash-lite` (tự fallback model), sửa lỗi Traceback 1 chạm, chấm code theo **Rubric 5 tiêu chí**, gia sư **Socratic 3 cấp độ**, tóm tắt `README.md`/`notes.md` từng tuần, tự sinh file test **`pytest`**, quản lý nhiều phiên chat (`AI_Chats`), hỏi AI bằng **ảnh chụp màn hình lỗi (`Ctrl+V` Vision)**, dịch code Python ↔ C++ ↔ JS, tự soạn **`evidence.md`** và nhập/đọc giọng nói (Web Speech API).
+- **Google Workspace & Tự động hóa (`2C`):** Tùy chỉnh Model / Temperature / Độ dài AI, bảng kéo thả **Kanban** đồng bộ 2 chiều (`Kanban_Tasks`), tạo lịch ôn bài **Google Calendar**, kéo thả **Upload file lên Drive** (< 8MB), Admin đổi tên / tạo thư mục / xóa file Drive, xuất báo cáo **Google Docs**, thông báo tức thì **Discord / Telegram Webhook**, Trigger báo cáo định kỳ **Chủ nhật qua Gmail**, Kho tài liệu (`Resource_Hub`) và sao lưu Snapshot tự động vào `_backups/`.
+- **Cộng đồng, Blog CMS & Mini-Shop VietQR (`2D`):** Bộ đếm lượt xem & xếp hạng tuần (`Page_Views`), **Bulk Import** `.xlsx`/`.csv`/`.json` có xem trước bảng, Bình luận theo tuần + Admin duyệt/ẩn/xóa (`Comments`), Thích ♥ & Chấm sao 1–5 (`Reactions`), **Góc Blog kỹ thuật** Markdown tự tính thời gian đọc & Mục lục TOC (`Blog_Posts`), Danh mục tài nguyên số (`Shop_Items`), Giỏ hàng + Mã giảm giá (`Coupons`), Đặt hàng & sinh ảnh **VietQR tự động** (`Orders`), Tra cứu trạng thái đơn hàng và Form đăng ký nhận tài liệu tự gửi Gmail (`Leads`).
 
 ---
 
@@ -98,40 +97,20 @@ Mã nguồn nằm trong [`control-center-web/src/`](control-center-web/src/) và
 
 Yêu cầu **Python >= 3.12** và `pytest`.
 
-### Thiết lập nhanh trên Windows PowerShell
-
 ```powershell
 cd python-journey-main
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
 
-# Kiểm tra Python & cài pytest (nếu chưa có)
-python --version
-python -m pip install pytest
-```
-
-### Chạy kiểm thử `pytest`
-
-```powershell
-# Chạy toàn bộ bộ test trong repo python-journey-main
+# Chạy toàn bộ bộ kiểm thử pytest
 python -m pytest -v
 
-# Hoặc chạy kiểm thử riêng một tuần (ví dụ Week 04 hoặc Week 14)
+# Hoặc chạy kiểm thử riêng từng tuần
 python -m pytest weeks/week-04-strings-text -v
 python -m pytest weeks/week-14-oop-essentials -v
-```
 
-### Chạy công cụ tự kiểm AutoGrade (`assessment`)
-
-```powershell
-# Chấm tự động bài tập Week 01 (chế độ sinh viên)
+# Chạy AutoGrade (tuần 01–14)
 python -m assessment grade --week 01 --acknowledge-local-code
-
-# Kiểm tra chế độ reference (bài mẫu)
-python -m assessment grade --week 01 --mode reference
-
-# Xem hướng dẫn & tự kiểm các tuần từ Week 02 đến Week 14
-python -m assessment guide --week 12
 python -m assessment selfcheck --week 12 --acknowledge-local-code
 ```
 
@@ -139,5 +118,6 @@ python -m assessment selfcheck --week 12 --acknowledge-local-code
 
 ## 6. Triển khai & Bảo mật
 
-- Hướng dẫn chi tiết cách dán mã nguồn, thiết lập **Script Properties** (`GEMINI_API_KEY`, `ADMIN_PASSWORD`, `CONTACT_EMAIL`) và triển khai Web App nằm tại [`control-center-web/DEPLOY_GUIDE.md`](control-center-web/DEPLOY_GUIDE.md).
-- Vì repository ở chế độ **Public**, toàn bộ API key, mật khẩu quản trị và email nhận thư đều được tách riêng khỏi mã nguồn và đọc qua `PropertiesService.getScriptProperties()` trên Google Apps Script.
+- Toàn bộ hướng dẫn dán mã nguồn, danh sách **13 Script Properties tùy chọn**, danh sách **7 nhóm quyền OAuth** và quy trình đóng gói `build_bundle.py` nằm tại [`control-center-web/DEPLOY_GUIDE.md`](control-center-web/DEPLOY_GUIDE.md).
+- Vì repository ở chế độ **Public**, toàn bộ khóa API (`GEMINI_API_KEY`), mật khẩu Admin (`ADMIN_PASSWORD`), Webhook Discord/Telegram và thông tin tài khoản VietQR đều tách hoàn toàn khỏi mã nguồn và chỉ đọc tại runtime qua `PropertiesService.getScriptProperties()`.
+- Toàn bộ thư viện CDN nặng (`Pyodide`, `CodeMirror 5`, `JSZip`, `SheetJS`, `Chart.js`, `Marked.js`, `html2pdf.js`, `QRCode.js`) đều được **lazy-load** để trang khởi chạy nhanh và mượt trên mọi thiết bị.
