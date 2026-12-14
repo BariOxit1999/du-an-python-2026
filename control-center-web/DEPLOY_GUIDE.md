@@ -73,8 +73,21 @@ Sau khi đã có đường dẫn `https://script.google.com/macros/s/.../exec`, 
 
 ---
 
-## 6. Cập nhật phiên bản sau này
+## 6. Quy trình đóng gói tự động & Gói 1 (40 tính năng mở rộng)
 
-Mỗi khi chỉnh sửa `src/Code.gs` hoặc `src/Index.html`:
-1. Copy nội dung mới từ `exports/Code_gs.txt` và `exports/Index_html.txt` dán đè lên Apps Script → **Lưu**.
-2. Bấm **Triển khai (Deploy)** → **Quản lý các bản triển khai (Manage deployments)** → bấm biểu tượng cây bút **Chỉnh sửa (Edit)** → chọn **Phiên bản mới (New version)** → bấm **Triển khai (Deploy)** *(giữ nguyên link Web App cũ, không cần gửi lại link mới cho giảng viên)*.
+Mã nguồn frontend hiện được tổ chức gọn theo mô-đun trong `control-center-web/src/modules/` và tự động đóng gói thành đúng **2 tệp đơn duy nhất** bằng script `build_bundle.py`:
+
+- **Chặng 1A (`m1a_ux`):** Cỡ chữ & font Code, Auto Theme (theo giờ / OS), chia sẻ mã màu Custom, Zen Mode (`Alt+Z`), bảng phím tắt (`?`), song ngữ `VI/EN`, Onboarding Tour 5 bước, Trung tâm Thông báo, Offline Snapshot Cache, Thanh liên hệ nổi tùy biến.
+- **Chặng 1B (`m1b_productivity`):** Pomodoro + chuông Web Audio, Ghi chú tuần tự động lưu, Ghim yêu thích, Đếm ngược hạn nộp bài, Âm thanh tập trung (White/Pink/Rain + YouTube Lo-fi), Bộ lọc đa tiêu chí & sắp xếp, Goal Tracker, Nhật ký sửa lỗi (xuất `.md`), Mã QR lazy-load (`QRCode.js`), Tự sinh `PROGRESS.md`.
+- **Chặng 1C (`m1c1_practice`, `m1c2_devtools`):** Cheat Sheet tương tác, Flashcards SM-2, Kho câu làm sai, Phòng thi bấm giờ (trộn câu + trộn A/B/C/D), Xuất đề chuẩn Azota (`.txt`), Snippet Manager, Regex Playground, Phím tắt `Ctrl+Enter`/`Ctrl+S` + Căn lề 4 space, Streak & Heatmap 365 ngày, Cây kỹ năng 15 tuần.
+- **Chặng 1D (`m1d1_charts_showcase`, `m1d2_viz_readers`):** 3 biểu đồ Chart.js + Radar 5 trụ cột kỹ năng (lazy-load), Xuất PDF A4/A5 (`html2pdf.js` lazy-load + `@media print`), Chế độ Trình chiếu Slide, Bảng Kế hoạch vs Thực tế, Chế độ Portfolio, Trực quan hóa Thuật toán (Bubble/Selection/Quick/Stack/Queue), Trình đọc Markdown (`Marked.js` lazy-load) & PDF Drive nhúng, Diff Viewer, Chia đôi Đề bài & Code Studio.
+
+### Cập nhật phiên bản sau này
+
+Mỗi khi chỉnh sửa `src/Code.gs`, `src/Index.html` hoặc bất kỳ tệp nào trong `src/modules/`:
+1. Chạy lệnh sau để tự động gộp và kiểm tra cú pháp JS bằng Node.js (đảm bảo mọi khối `<script>` < 52 KB, 0 lỗi syntax):
+   ```powershell
+   python control-center-web/build_bundle.py
+   ```
+2. Copy nội dung mới từ [`exports/Code_gs.txt`](exports/Code_gs.txt) và [`exports/Index_html.txt`](exports/Index_html.txt) dán đè lên Apps Script → **Ctrl + S**.
+3. Bấm **Triển khai (Deploy)** → **Quản lý các bản triển khai (Manage deployments)** → bấm biểu tượng bút **Chỉnh sửa (Edit)** → chọn **Phiên bản mới (New version)** → bấm **Triển khai (Deploy)** *(giữ nguyên link Web App cũ, không cần gửi lại link mới cho giảng viên)*.
