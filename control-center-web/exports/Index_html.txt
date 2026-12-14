@@ -1835,10 +1835,70 @@
 
   <div class="toast" id="toast">Đã sao chép!</div>
 
-  <script>
+  <script id="pyj-core">
     // =========================================================================
-    // 0. TIỆN ÍCH CHUNG + CUỘN MƯỢT GIA TỐC (SMOOTH MOTION ENGINE)
+    // 0. BẮT LỖI TOÀN CỤC + LƯU TRỮ AN TOÀN + CUỘN MƯỢT GIA TỐC
     // =========================================================================
+    function reportRuntimeError(contextLabel, err) {
+      try {
+        const msg = err && err.message ? err.message : String(err || 'Lỗi không xác định');
+        const syncEl = document.getElementById('pillSync');
+        if (syncEl && (syncEl.textContent === 'Đang tải...' || syncEl.textContent === 'Đang đồng bộ...')) {
+          syncEl.textContent = 'Lỗi JS';
+        }
+        const grid = document.getElementById('weekGrid');
+        if (grid && !document.getElementById('pyjRuntimeErrBox')) {
+          const box = document.createElement('div');
+          box.id = 'pyjRuntimeErrBox';
+          box.className = 'state-box error';
+          box.innerHTML = '<strong>Lỗi JavaScript (' + esc(contextLabel) + '):</strong><br>' + esc(msg);
+          grid.prepend(box);
+        }
+      } catch (_e) {}
+    }
+
+    window.onerror = function (message, source, lineno, colno, error) {
+      reportRuntimeError('line ' + (lineno || '?') + ':' + (colno || '?'), error || message);
+      return false;
+    };
+    window.addEventListener('unhandledrejection', function (ev) {
+      reportRuntimeError('Promise', ev && ev.reason ? ev.reason : 'Unhandled rejection');
+    });
+
+    function safeLocalGet(key, fallbackVal) {
+      try {
+        const v = window.localStorage.getItem(key);
+        return v !== null ? v : fallbackVal;
+      } catch (_e) {
+        return fallbackVal;
+      }
+    }
+    function safeLocalSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_e) {}
+    }
+    function safeSessionGet(key, fallbackVal) {
+      try {
+        const v = window.sessionStorage.getItem(key);
+        return v !== null ? v : fallbackVal;
+      } catch (_e) {
+        return fallbackVal;
+      }
+    }
+    function safeSessionSet(key, val) {
+      try { window.sessionStorage.setItem(key, val); } catch (_e) {}
+    }
+    function safeSessionRemove(key) {
+      try { window.sessionStorage.removeItem(key); } catch (_e) {}
+    }
+
+    // Trạng thái dùng chung giữa các khối <script>
+    var STATE = null;
+    var statusFilter = 'all';
+    var adminSession = { authenticated: false, token: '', user: '', expiresAt: '' };
+    var chatMode = 'gemini';
+    var chatHistory = [];
+    var chatBusy = false;
+
     const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     function showToast(msg) {
@@ -1857,8 +1917,6 @@
         _scrollAnimId = null;
       }
     }
-    window.addEventListener('wheel', stopSmoothScroll, { passive: true });
-    window.addEventListener('touchstart', stopSmoothScroll, { passive: true });
 
     function smoothScrollTo(targetY, duration = 620) {
       stopSmoothScroll();
@@ -2005,15 +2063,15 @@
       .concat(['My Custom Theme']);
     const ALL_THEME_NAMES = [...LIGHT_NAMES, ...DARK_NAMES];
 
-    let customColors = { ...DEFAULT_CUSTOM_COLORS };
+    var customColors = { ...DEFAULT_CUSTOM_COLORS };
     try {
-      const savedCustom = JSON.parse(localStorage.getItem('pyj_cc_custom_theme') || 'null');
+      const savedCustom = JSON.parse(safeLocalGet('pyj_cc_custom_theme', 'null') || 'null');
       if (savedCustom && typeof savedCustom === 'object') {
         ['bg', 'surface', 'accent', 'text'].forEach((k) => {
           if (/^#[0-9a-fA-F]{6}$/.test(savedCustom[k] || '')) customColors[k] = savedCustom[k];
         });
       }
-    } catch {}
+    } catch (_e) {}
 
     function getThemeObject(name) {
       if (name === 'My Custom Theme') {
@@ -2055,7 +2113,7 @@
         .join('');
 
       document.getElementById('customThemeBox').classList.toggle('show', name === 'My Custom Theme');
-      try { localStorage.setItem('pyj_cc_theme', name); } catch {}
+      safeLocalSet('pyj_cc_theme', name);
     }
 
     function syncCustomInputs() {
@@ -2067,7 +2125,7 @@
 
     function resetCustomTheme() {
       customColors = { ...DEFAULT_CUSTOM_COLORS };
-      try { localStorage.setItem('pyj_cc_custom_theme', JSON.stringify(customColors)); } catch {}
+      safeLocalSet('pyj_cc_custom_theme', JSON.stringify(customColors));
       syncCustomInputs();
       applyTheme('My Custom Theme');
       showToast('Đã khôi phục màu Custom mặc định');
@@ -2075,6 +2133,8 @@
 
     function initThemeUI() {
       const sel = document.getElementById('themeSelect');
+      if (!sel) return;
+      sel.innerHTML = '';
       const gLight = document.createElement('optgroup');
       gLight.label = 'Giao diện Sáng & Pastel (8)';
       LIGHT_NAMES.forEach((name) => {
@@ -2096,10 +2156,8 @@
       sel.appendChild(gDark);
 
       let initial = 'Light (Mặc định)';
-      try {
-        const saved = localStorage.getItem('pyj_cc_theme');
-        if (saved && ALL_THEME_NAMES.includes(saved)) initial = saved;
-      } catch {}
+      const saved = safeLocalGet('pyj_cc_theme', '');
+      if (saved && ALL_THEME_NAMES.includes(saved)) initial = saved;
 
       sel.value = initial;
       syncCustomInputs();
@@ -2113,9 +2171,11 @@
         ['ctAccent', 'accent'],
         ['ctText', 'text']
       ].forEach(([id, key]) => {
-        document.getElementById(id).addEventListener('input', (e) => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener('input', (e) => {
           customColors[key] = e.target.value;
-          try { localStorage.setItem('pyj_cc_custom_theme', JSON.stringify(customColors)); } catch {}
+          safeLocalSet('pyj_cc_custom_theme', JSON.stringify(customColors));
           if (sel.value === 'My Custom Theme') applyTheme('My Custom Theme');
         });
       });
@@ -2141,9 +2201,6 @@
       { num: '14', folderName: 'week-14-oop-essentials', phase: 'Giai đoạn 4 · Kiến trúc & OOP', title: 'OOP Essentials & Composition', flow: 'Classes → Composition → Inheritance → Bot Pytest PASS', status: 'Hoàn thành', note: 'Student checks PASS · Reference & test_bot.py PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '15', folderName: 'week-15-capstone-project', phase: 'Giai đoạn 4 · Kiến trúc & OOP', title: 'Capstone Project', flow: 'Tổng hợp → Kiểm thử → Bàn giao', status: 'Kế tiếp', note: 'Giai đoạn dự án cuối khóa.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } }
     ];
-
-    let STATE = null;
-    let statusFilter = 'all';
 
     function getActiveWeeks() {
       return (STATE && Array.isArray(STATE.weeks) && STATE.weeks.length) ? STATE.weeks : FALLBACK_WEEKS;
@@ -2400,6 +2457,9 @@
       }).join('');
     }
 
+  </script>
+
+  <script id="pyj-tools">
     // =========================================================================
     // 3. ĐỢT 1: PROFILE SOCIAL LINKS + SCROLL PROGRESS + COMMAND PALETTE
     // =========================================================================
@@ -2438,7 +2498,6 @@
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       bar.style.width = pct + '%';
     }
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
     let currentCmdActions = [];
     function openCmdPalette() {
@@ -2592,7 +2651,7 @@
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); showToast('Đã sao chép Prompt!'); }
-      catch { showToast('Không thể tự copy, hãy bôi đen sao chép thủ công'); }
+      catch (_e) { showToast('Không thể tự copy, hãy bôi đen sao chép thủ công'); }
       document.body.removeChild(ta);
     }
 
@@ -2635,24 +2694,26 @@ diem = [8.5, 9.0, 7.5, 9.5]
 print("Kết quả thống kê:", thong_ke_diem(diem))
 `;
 
-    const HTML_TEMPLATE = `<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <style>
-    body { font-family: system-ui, sans-serif; padding: 20px; background: #f8fafc; color: #0f172a; }
-    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; max-width: 420px; }
-    button { background: #6c47ff; color: #fff; border: none; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <h3>Live HTML / CSS / JS Preview</h3>
-    <p id="msg">Bấm nút bên dưới để kiểm tra JavaScript trực tiếp!</p>
-    <button onclick="document.getElementById('msg').textContent = 'Chạy mượt lúc ' + new Date().toLocaleTimeString('vi-VN')">Thử tương tác</button>
-  </div>
-</body>
-</html>`;
+    const HTML_TEMPLATE = [
+      '<' + '!doctype html>',
+      '<html lang="vi">',
+      '<head>',
+      '  <meta charset="utf-8">',
+      '  <style>',
+      '    body { font-family: system-ui, sans-serif; padding: 20px; background: #f8fafc; color: #0f172a; }',
+      '    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; max-width: 420px; }',
+      '    button { background: #6c47ff; color: #fff; border: none; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 700; }',
+      '  <' + '/style>',
+      '<' + '/head>',
+      '<body>',
+      '  <div class="box">',
+      '    <h3>Live HTML / CSS / JS Preview</h3>',
+      '    <p id="msg">Bấm nút bên dưới để kiểm tra JavaScript trực tiếp!</p>',
+      '    <button onclick="document.getElementById(\'msg\').textContent = \'Chạy mượt lúc \' + new Date().toLocaleTimeString(\'vi-VN\')">Thử tương tác</button>',
+      '  </div>',
+      '<' + '/body>',
+      '<' + '/html>'
+    ].join('\n');
 
     function updateEditorStats() {
       const val = document.getElementById('codeEditor').value;
@@ -2746,7 +2807,10 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         out.textContent = '';
         py.setStdout({ batched: (msg) => { out.textContent += msg + '\n'; } });
         py.setStderr({ batched: (msg) => { out.textContent += '[STDERR] ' + msg + '\n'; } });
-        py.globals.set('_js_prompt', (msg) => window.prompt(msg || 'Nhập dữ liệu (input):') ?? '');
+        py.globals.set('_js_prompt', (msg) => {
+          const ans = window.prompt(msg || 'Nhập dữ liệu (input):');
+          return ans !== null && ans !== undefined ? ans : '';
+        });
         await py.runPythonAsync('import builtins\nbuiltins.input = lambda prompt="": _js_prompt(str(prompt))');
         await py.runPythonAsync(code);
         if (!out.textContent.trim()) out.textContent = '(Chạy xong — không có output in ra màn hình)';
@@ -2842,29 +2906,15 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         .saveCodeToDrive(weekNum, subFolder, fileName, content, adminSession.token);
     }
 
-    // Hỗ trợ phím Tab trong trình soạn thảo code
-    document.getElementById('codeEditor').addEventListener('keydown', function (e) {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const start = this.selectionStart;
-        const end = this.selectionEnd;
-        this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
-        this.selectionStart = this.selectionEnd = start + 4;
-      }
-    });
+  </script>
 
+  <script id="pyj-ops">
     // =========================================================================
     // 6. CHAT BOT TRỢ LÝ NỔI — 2 CHẾ ĐỘ: AI STUDIO (GEMINI API) & NHANH (OFFLINE)
     // =========================================================================
-    let chatMode = 'gemini';
-    let chatHistory = [];
-    let chatBusy = false;
-
     function initChatModeUI() {
-      try {
-        const saved = localStorage.getItem('pyj_cc_chat_mode');
-        if (saved === 'gemini' || saved === 'offline') chatMode = saved;
-      } catch {}
+      const saved = safeLocalGet('pyj_cc_chat_mode', '');
+      if (saved === 'gemini' || saved === 'offline') chatMode = saved;
       setChatMode(chatMode, true);
     }
 
@@ -2887,7 +2937,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       const btnO = document.getElementById('chatModeOffline');
       if (btnG) btnG.classList.toggle('active', chatMode === 'gemini');
       if (btnO) btnO.classList.toggle('active', chatMode === 'offline');
-      try { localStorage.setItem('pyj_cc_chat_mode', chatMode); } catch {}
+      safeLocalSet('pyj_cc_chat_mode', chatMode);
       updateChatHeaderSub();
       if (!silent) {
         showToast(chatMode === 'gemini' ? 'Đã chuyển Chat sang AI Studio (Gemini)' : 'Đã chuyển Chat sang Nhanh (Offline)');
@@ -3238,7 +3288,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
           (w.links && w.links.folder) ? w.links.folder : ''
         ].map(csvCell).join(','))
       ];
-      const bom = '\uFEFF';
+      const bom = String.fromCharCode(0xFEFF);
       const blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       triggerFileDownload(blob, 'Python_Journey_2026_Report.csv');
       showBanner('reportStatusBanner', 'ok', 'Đã tải xuống tệp <strong>Python_Journey_2026_Report.csv</strong> chuẩn UTF-8 có BOM (hiển thị chuẩn tiếng Việt trên Excel).');
@@ -3258,7 +3308,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
     function downloadConfigBackup() {
       let quizScores = {};
-      try { quizScores = JSON.parse(localStorage.getItem('pyj_cc_quiz_scores') || '{}') || {}; } catch {}
+      try { quizScores = JSON.parse(safeLocalGet('pyj_cc_quiz_scores', '{}') || '{}') || {}; } catch (_e) {}
       const payload = {
         app: 'Python Journey Control Center',
         version: '2.0',
@@ -3289,7 +3339,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
                 customColors[k] = data.customColors[k];
               }
             });
-            try { localStorage.setItem('pyj_cc_custom_theme', JSON.stringify(customColors)); } catch {}
+            safeLocalSet('pyj_cc_custom_theme', JSON.stringify(customColors));
             syncCustomInputs();
           }
 
@@ -3304,7 +3354,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
           }
 
           if (data.quizScores && typeof data.quizScores === 'object') {
-            try { localStorage.setItem('pyj_cc_quiz_scores', JSON.stringify(data.quizScores)); } catch {}
+            safeLocalSet('pyj_cc_quiz_scores', JSON.stringify(data.quizScores));
           }
 
           showBanner('reportStatusBanner', 'ok', `Đã khôi phục cấu hình thành công từ <strong>${esc(file.name)}</strong> (Theme: ${esc(data.theme || 'giữ nguyên')}).`);
@@ -3321,8 +3371,6 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     // =========================================================================
     // 8. ĐỢT 5: PHÂN QUYỀN ADMIN (SHA-256 + 6 GIỜ) & LIÊN HỆ GMAIL
     // =========================================================================
-    let adminSession = { authenticated: false, token: '', user: '', expiresAt: '' };
-
     function updateAdminUI() {
       const btn = document.getElementById('adminStatusBtn');
       const form = document.getElementById('adminLoginForm');
@@ -3344,13 +3392,12 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
     function clearLocalAdminSession() {
       adminSession = { authenticated: false, token: '', user: '', expiresAt: '' };
-      try { sessionStorage.removeItem('pyj_cc_admin_token'); } catch {}
+      safeSessionRemove('pyj_cc_admin_token');
       updateAdminUI();
     }
 
     function initAdminSession() {
-      let savedToken = '';
-      try { savedToken = sessionStorage.getItem('pyj_cc_admin_token') || ''; } catch {}
+      const savedToken = safeSessionGet('pyj_cc_admin_token', '');
       updateAdminUI();
       if (!savedToken) return;
       if (typeof google === 'undefined' || !google.script || !google.script.run) return;
@@ -3433,7 +3480,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
               user: res.user || user,
               expiresAt: res.expiresAt || ''
             };
-            try { sessionStorage.setItem('pyj_cc_admin_token', res.token); } catch {}
+            safeSessionSet('pyj_cc_admin_token', res.token);
             document.getElementById('adminPass').value = '';
             updateAdminUI();
             showBanner('adminNotice', 'ok', esc(res.message || 'Đăng nhập Admin thành công!'));
@@ -3509,6 +3556,9 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         .sendContactEmail(payload);
     }
 
+  </script>
+
+  <script id="pyj-quiz-boot">
     // =========================================================================
     // 9. TRẮC NGHIỆM KIỂM TRA BÀI HỌC TUẦN (GEMINI API + NGÂN HÀNG OFFLINE 15 TUẦN)
     // =========================================================================
@@ -3570,7 +3620,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       '10': [
         { q: 'Vì sao nên mở tệp bằng câu lệnh with open(..., encoding="utf-8") as f:?', options: ['Tự động đóng tệp kể cả khi xảy ra lỗi bên trong khối with', 'Đọc tệp nhanh gấp 100 lần', 'Không cần đường dẫn tệp', 'Tự động tạo thư mục cha'], answer: 0, explanation: 'Context manager (with) đảm bảo tài nguyên tệp luôn được đóng an toàn.' },
         { q: 'Lớp nào trong thư viện chuẩn pathlib giúp thao tác đường dẫn đa nền tảng (Windows/Linux/macOS)?', options: ['os.string', 'pathlib.Path', 'sys.filepath', 'io.Dir'], answer: 1, explanation: 'pathlib.Path hỗ trợ nối đường dẫn bằng toán tử / và đọc/ghi tệp gọn gàng.' },
-        { q: 'Khi ghi JSON tiếng Việt để đọc rõ dấu (không bị mã hóa \\uXXXX), ta truyền tham số nào vào json.dump()?', options: ['utf8=True', 'ensure_ascii=False', 'vietnamese=True', 'raw=True'], answer: 1, explanation: 'ensure_ascii=False giữ nguyên ký tự Unicode tiếng Việt khi tuần tự hóa JSON.' },
+        { q: 'Khi ghi JSON tiếng Việt để đọc rõ dấu (không bị mã hóa dạng ' + String.fromCharCode(92) + 'uXXXX), ta truyền tham số nào vào json.dump()?', options: ['utf8=True', 'ensure_ascii=False', 'vietnamese=True', 'raw=True'], answer: 1, explanation: 'ensure_ascii=False giữ nguyên ký tự Unicode tiếng Việt khi tuần tự hóa JSON.' },
         { q: 'Khi mở tệp CSV để ghi bằng csv.DictWriter trên Windows, nên truyền thêm tham số nào để tránh dòng trống xen kẽ?', options: ['newline=""', 'sep=","', 'blank=False', 'mode="csv"'], answer: 0, explanation: 'Trong Python, tài liệu chuẩn yêu cầu truyền newline="" cho open() khi dùng module csv.' }
       ],
       '11': [
@@ -3627,8 +3677,8 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     };
 
     function getSavedQuizScores() {
-      try { return JSON.parse(localStorage.getItem('pyj_cc_quiz_scores') || '{}') || {}; }
-      catch { return {}; }
+      try { return JSON.parse(safeLocalGet('pyj_cc_quiz_scores', '{}') || '{}') || {}; }
+      catch (_e) { return {}; }
     }
 
     function saveQuizBestScore(weekNum, score10) {
@@ -3636,7 +3686,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       const prev = typeof scores[weekNum] === 'number' ? scores[weekNum] : -1;
       if (score10 > prev) {
         scores[weekNum] = score10;
-        try { localStorage.setItem('pyj_cc_quiz_scores', JSON.stringify(scores)); } catch {}
+        safeLocalSet('pyj_cc_quiz_scores', JSON.stringify(scores));
       }
       updateQuizBestBadge(weekNum);
     }
@@ -3884,37 +3934,80 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       `;
     }
 
-    document.getElementById('quizWeek').addEventListener('change', (e) => {
-      updateQuizBestBadge(e.target.value);
-    });
+    // =========================================================================
+    // 10. GẮN SỰ KIỆN AN TOÀN & KHỞI TẠO CÓ BẢO VỆ TRY/CATCH
+    // =========================================================================
+    function initEventListeners() {
+      window.addEventListener('wheel', stopSmoothScroll, { passive: true });
+      window.addEventListener('touchstart', stopSmoothScroll, { passive: true });
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
-    // =========================================================================
-    // 10. PHÍM TẮT TOÀN TRANG (CTRL+K, ESC) & KHỞI TẠO
-    // =========================================================================
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        const isOpen = document.getElementById('cmdBackdrop').classList.contains('open');
-        isOpen ? closeCmdPalette() : openCmdPalette();
-      } else if (e.key === 'Escape') {
-        closeCmdPalette();
-        closeAdminModal();
-        closeQuizModal();
-        toggleChatBot(false);
-      } else if (e.key === 'Enter' && document.getElementById('cmdBackdrop').classList.contains('open')) {
-        e.preventDefault();
-        if (currentCmdActions.length) runCmdAction(0);
+      const codeEditorEl = document.getElementById('codeEditor');
+      if (codeEditorEl) {
+        codeEditorEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+            this.selectionStart = this.selectionEnd = start + 4;
+          }
+        });
       }
-    });
 
-    initThemeUI();
-    mountSocialHub();
-    populateWeekSelectors([]);
-    loadCodeTemplate();
-    initChatModeUI();
-    initAdminSession();
-    updateScrollProgress();
-    loadData();
+      const quizWeekEl = document.getElementById('quizWeek');
+      if (quizWeekEl) {
+        quizWeekEl.addEventListener('change', (e) => {
+          updateQuizBestBadge(e.target.value);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          const bd = document.getElementById('cmdBackdrop');
+          if (bd) bd.classList.contains('open') ? closeCmdPalette() : openCmdPalette();
+        } else if (e.key === 'Escape') {
+          closeCmdPalette();
+          closeAdminModal();
+          closeQuizModal();
+          toggleChatBot(false);
+        } else if (e.key === 'Enter') {
+          const bd = document.getElementById('cmdBackdrop');
+          if (bd && bd.classList.contains('open')) {
+            e.preventDefault();
+            if (currentCmdActions.length) runCmdAction(0);
+          }
+        }
+      });
+    }
+
+    function bootControlCenter() {
+      const steps = [
+        ['initThemeUI', initThemeUI],
+        ['mountSocialHub', mountSocialHub],
+        ['populateWeekSelectors', () => populateWeekSelectors([])],
+        ['loadCodeTemplate', loadCodeTemplate],
+        ['initChatModeUI', initChatModeUI],
+        ['initEventListeners', initEventListeners],
+        ['initAdminSession', initAdminSession],
+        ['updateScrollProgress', updateScrollProgress],
+        ['loadData', loadData]
+      ];
+      steps.forEach(([name, fn]) => {
+        try {
+          fn();
+        } catch (err) {
+          reportRuntimeError(name, err);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootControlCenter);
+    } else {
+      bootControlCenter();
+    }
   </script>
 </body>
 </html>
