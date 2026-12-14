@@ -1,0 +1,83 @@
+/* ===== STAGE 2A: CODEMIRROR, MINI AUTOGRADE, PISTON, GITHUB LIVE, AUDITOR, HEALTH, LOGS ===== */
+.devops-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.devops-pane { display: none; }
+.devops-pane.active { display: block; animation: viewReveal 0.24s var(--ease-smooth); }
+
+.CodeMirror {
+  height: 360px !important;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-family: var(--mono) !important;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.ext-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.autograde-panel {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+.autograde-panel.open { display: flex; animation: viewReveal 0.22s var(--ease-smooth); }
+.ag-pass { color: var(--ok); font-weight: 800; }
+.ag-fail { color: #dc2626; font-weight: 800; }
+
+.gh-commit-row {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+.gh-commit-row a { color: var(--primary); font-family: var(--mono); font-weight: 800; text-decoration: none; }
+.gh-tree-item {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 7px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+.gh-tree-item:hover { border-color: var(--primary); color: var(--primary); }
+
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.health-tile {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+.health-tile strong { font-size: 0.86rem; }

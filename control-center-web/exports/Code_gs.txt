@@ -10,17 +10,29 @@ const ROOT_FOLDER_ID = 'DAN_FOLDER_ID_CUA_BAN_VAO_DAY';
 // 2. Liên kết GitHub Repository chính thức của dự án
 const GITHUB_REPO_URL = 'https://github.com/BariOxit1999/du-an-python-2026';
 
-// 3. Tên file Google Sheets báo cáo tự động
+// 3. Tên file Google Sheets báo cáo tự động & Database thống nhất (1 file duy nhất)
 const REPORT_SHEET_TITLE = 'Python_Journey_Control_Center_Report';
+const APP_DB_SHEET_TITLE = 'Python_Journey_App_DB';
 
 // 4. Cấu hình phiên Admin (ưu tiên đọc ADMIN_PASSWORD / ADMIN_USERNAME từ Script Properties)
 const DEFAULT_ADMIN_USERNAME = 'admin';
 const DEFAULT_ADMIN_PASSWORD = 'python2026';
 const ADMIN_SESSION_TTL_SEC = 6 * 60 * 60; // 6 giờ (21.600 giây)
 const ADMIN_CACHE_PREFIX = 'PYJ_ADMIN_SESSION_';
+const ADMIN_FAIL_KEY = 'PYJ_ADMIN_LOGIN_FAILS';
+const ADMIN_LOCK_KEY = 'PYJ_ADMIN_LOCK_UNTIL';
+const ADMIN_MAX_FAILS = 5;
+const ADMIN_LOCK_SEC = 5 * 60; // Khóa 5 phút nếu sai 5 lần liên tiếp
 
 // 5. Cấu hình Google AI Studio (đọc GEMINI_API_KEY từ Script Properties — KHÔNG dán key vào code)
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const ALLOWED_GEMINI_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash',
+  'gemini-2.5-pro',
+  'gemini-2.0-flash'
+];
 
 const WEEK_CATALOG = {
   '01': { phase: 'Giai đoạn 1 · Nền tảng', title: 'Hello Python & Môi trường', flow: 'Exercises → ASCII Card → AutoGrade 5/5 PASS', status: 'Hoàn thành', note: 'AutoGrade 5/5 · Reference checks & Pytest PASS.' },
@@ -233,6 +245,21 @@ function _getAdminCredentials_() {
 }
 
 function verifyAdminLogin(username, password) {
+  const cache = CacheService.getScriptCache();
+  const lockUntilRaw = cache.get(ADMIN_LOCK_KEY);
+  if (lockUntilRaw) {
+    const lockUntilMs = parseInt(lockUntilRaw, 10) || 0;
+    const remainSec = Math.ceil((lockUntilMs - Date.now()) / 1000);
+    if (remainSec > 0) {
+      return {
+        ok: false,
+        locked: true,
+        retryAfterSec: remainSec,
+        message: 'Đăng nhập Admin tạm khóa do sai quá ' + ADMIN_MAX_FAILS + ' lần. Vui lòng thử lại sau ' + remainSec + ' giây.'
+      };
+    }
+  }
+
   const inputUser = String(username || '').trim();
   const inputPass = String(password || '');
   const creds = _getAdminCredentials_();
@@ -242,8 +269,30 @@ function verifyAdminLogin(username, password) {
   }
 
   if (inputUser.toLowerCase() !== creds.username.toLowerCase() || inputPass !== creds.password) {
-    return { ok: false, message: 'Sai tài khoản hoặc mật khẩu Admin.' };
+    const fails = (parseInt(cache.get(ADMIN_FAIL_KEY), 10) || 0) + 1;
+    if (fails >= ADMIN_MAX_FAILS) {
+      const untilMs = Date.now() + ADMIN_LOCK_SEC * 1000;
+      cache.put(ADMIN_LOCK_KEY, String(untilMs), ADMIN_LOCK_SEC);
+      cache.remove(ADMIN_FAIL_KEY);
+      _writeAuditLog_('ADMIN_LOCKED', inputUser, 'Khóa đăng nhập 5 phút sau ' + fails + ' lần sai liên tiếp');
+      return {
+        ok: false,
+        locked: true,
+        retryAfterSec: ADMIN_LOCK_SEC,
+        message: 'Bạn đã nhập sai ' + ADMIN_MAX_FAILS + ' lần liên tiếp! Tạm khóa đăng nhập trong ' + ADMIN_LOCK_SEC + ' giây.'
+      };
+    }
+    cache.put(ADMIN_FAIL_KEY, String(fails), ADMIN_LOCK_SEC);
+    _writeAuditLog_('ADMIN_LOGIN_FAIL', inputUser, 'Sai mật khẩu (lần ' + fails + '/' + ADMIN_MAX_FAILS + ')');
+    return {
+      ok: false,
+      attemptsLeft: ADMIN_MAX_FAILS - fails,
+      message: 'Sai tài khoản hoặc mật khẩu Admin (còn ' + (ADMIN_MAX_FAILS - fails) + ' lần thử trước khi khóa 5 phút).'
+    };
   }
+
+  cache.remove(ADMIN_FAIL_KEY);
+  cache.remove(ADMIN_LOCK_KEY);
 
   const seed = [
     creds.username,
@@ -261,11 +310,12 @@ function verifyAdminLogin(username, password) {
     expiresAt: Utilities.formatDate(expiresAt, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm')
   };
 
-  CacheService.getScriptCache().put(
+  cache.put(
     ADMIN_CACHE_PREFIX + token,
     JSON.stringify(sessionObj),
     ADMIN_SESSION_TTL_SEC
   );
+  _writeAuditLog_('ADMIN_LOGIN', creds.username, 'Đăng nhập Admin thành công (hiệu lực 6 giờ)');
 
   return {
     ok: true,
@@ -464,6 +514,7 @@ function saveCodeToDrive(weekNum, subFolderName, fileName, content, adminToken) 
   } else {
     file = targetFolder.createFile(cleanName, String(content || ''), MimeType.PLAIN_TEXT);
   }
+  _writeAuditLog_('SAVE_CODE', 'admin', 'Week ' + String(weekNum).padStart(2, '0') + '/' + (subClean || '(gốc)') + '/' + cleanName + ' (' + action + ')');
 
   return {
     ok: true,
@@ -608,6 +659,7 @@ function exportGoogleSheetsReport(adminToken) {
 
   phaseSheet.setFrozenRows(3);
   phaseSheet.autoResizeColumns(1, phaseHeaders.length);
+  _writeAuditLog_('EXPORT_SHEETS', 'admin', 'Xuất báo cáo Google Sheets (' + rows.length + ' tuần)');
 
   return {
     ok: true,
@@ -715,6 +767,10 @@ function sendContactEmail(payload) {
   }
 
   MailApp.sendEmail(mailOptions);
+  _writeAuditLog_('SEND_CONTACT', name, 'Gửi liên hệ Gmail: ' + finalSubject);
+  if (typeof _sendWebhookNotice_ === 'function') {
+    _sendWebhookNotice_('✉ Liên hệ Gmail mới', 'Người gửi: ' + name + '\nTuần: ' + weekRef + '\nTiêu đề: ' + (subjectRaw || '(không tiêu đề)'));
+  }
 
   return {
     ok: true,
@@ -738,107 +794,137 @@ function _buildCatalogBrief_() {
   }).join('\n');
 }
 
-function _callGeminiApi_(userPrompt, systemInstruction, historyList, generationConfig) {
+function _resolveGeminiModel_(requestedModel) {
+  const req = String(requestedModel || '').trim();
+  if (req && ALLOWED_GEMINI_MODELS.indexOf(req) !== -1) return req;
+  return GEMINI_MODEL;
+}
+
+function _callGeminiApi_(userPrompt, systemInstruction, historyList, generationConfig, options) {
   const apiKey = _getGeminiApiKey_();
   if (!apiKey) {
     throw new Error('NO_GEMINI_API_KEY');
   }
 
-  const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent';
-  const contents = [];
+  const opts = options || {};
+  const chosenModel = _resolveGeminiModel_(opts.model);
 
-  if (Array.isArray(historyList) && historyList.length > 0) {
-    const recent = historyList.slice(-8);
-    for (let i = 0; i < recent.length; i++) {
-      const item = recent[i];
-      if (!item || !item.text) continue;
-      const role = item.role === 'user' ? 'user' : 'model';
-      const txt = String(item.text).slice(0, 1800);
-      contents.push({ role: role, parts: [{ text: txt }] });
-    }
-  }
+  function executeWithModel(modelName) {
+    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent';
+    const contents = [];
 
-  contents.push({
-    role: 'user',
-    parts: [{ text: String(userPrompt || '').slice(0, 3000) }]
-  });
-
-  const body = {
-    contents: contents,
-    generationConfig: generationConfig || {
-      temperature: 0.45,
-      maxOutputTokens: 1200
-    }
-  };
-
-  if (systemInstruction) {
-    body.systemInstruction = {
-      parts: [{ text: String(systemInstruction) }]
-    };
-  }
-
-  const response = UrlFetchApp.fetch(endpoint, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {
-      'x-goog-api-key': apiKey
-    },
-    payload: JSON.stringify(body),
-    muteHttpExceptions: true
-  });
-
-  const code = response.getResponseCode();
-  const rawText = response.getContentText('UTF-8');
-
-  if (code !== 200) {
-    let apiErrMsg = 'HTTP ' + code;
-    try {
-      const errJson = JSON.parse(rawText);
-      if (errJson && errJson.error && errJson.error.message) {
-        apiErrMsg = errJson.error.message;
+    if (Array.isArray(historyList) && historyList.length > 0) {
+      const recent = historyList.slice(-8);
+      for (let i = 0; i < recent.length; i++) {
+        const item = recent[i];
+        if (!item || !item.text) continue;
+        const role = item.role === 'user' ? 'user' : 'model';
+        const txt = String(item.text).slice(0, 1800);
+        contents.push({ role: role, parts: [{ text: txt }] });
       }
-    } catch (e) {
-      // Giữ nguyên mã HTTP
     }
-    if (code === 400 || code === 401 || code === 403) {
-      throw new Error('GEMINI_API_KEY không hợp lệ hoặc chưa được bật quyền gọi Gemini API (' + apiErrMsg + ').');
+
+    const userParts = [{ text: String(userPrompt || '').slice(0, 8000) }];
+    if (opts.imageBase64 && opts.imageMimeType) {
+      userParts.push({
+        inlineData: {
+          mimeType: String(opts.imageMimeType),
+          data: String(opts.imageBase64)
+        }
+      });
     }
-    if (code === 429) {
-      throw new Error('Gemini API đang tạm giới hạn tần suất (429). Vui lòng đợi vài giây hoặc dùng chế độ Offline.');
+
+    contents.push({
+      role: 'user',
+      parts: userParts
+    });
+
+    const body = {
+      contents: contents,
+      generationConfig: generationConfig || {
+        temperature: 0.45,
+        maxOutputTokens: 1400
+      }
+    };
+
+    if (systemInstruction) {
+      body.systemInstruction = {
+        parts: [{ text: String(systemInstruction) }]
+      };
     }
-    throw new Error('Lỗi gọi Gemini API (' + apiErrMsg + ').');
+
+    const response = UrlFetchApp.fetch(endpoint, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: {
+        'x-goog-api-key': apiKey
+      },
+      payload: JSON.stringify(body),
+      muteHttpExceptions: true
+    });
+
+    const code = response.getResponseCode();
+    const rawText = response.getContentText('UTF-8');
+
+    if (code !== 200) {
+      let apiErrMsg = 'HTTP ' + code;
+      try {
+        const errJson = JSON.parse(rawText);
+        if (errJson && errJson.error && errJson.error.message) {
+          apiErrMsg = errJson.error.message;
+        }
+      } catch (e) {}
+      if ((code === 404 || /no longer available|not found/i.test(apiErrMsg)) && modelName !== GEMINI_MODEL) {
+        return executeWithModel(GEMINI_MODEL);
+      }
+      if (code === 400 || code === 401 || code === 403) {
+        throw new Error('GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền gọi Gemini API (' + apiErrMsg + ').');
+      }
+      if (code === 429) {
+        throw new Error('Gemini API đang tạm giới hạn tần suất (429). Vui lòng đợi vài giây hoặc dùng chế độ Offline.');
+      }
+      throw new Error('Lỗi gọi Gemini API (' + apiErrMsg + ').');
+    }
+
+    const parsed = JSON.parse(rawText);
+    const candidates = parsed && parsed.candidates;
+    if (!candidates || !candidates.length || !candidates[0].content || !candidates[0].content.parts) {
+      throw new Error('Gemini API không trả về nội dung phản hồi.');
+    }
+
+    const text = candidates[0].content.parts
+      .map(function (p) { return p && p.text ? p.text : ''; })
+      .join('')
+      .trim();
+
+    if (!text) {
+      throw new Error('Nội dung phản hồi từ Gemini trống.');
+    }
+    return text;
   }
 
-  const parsed = JSON.parse(rawText);
-  const candidates = parsed && parsed.candidates;
-  if (!candidates || !candidates.length || !candidates[0].content || !candidates[0].content.parts) {
-    throw new Error('Gemini API không trả về nội dung phản hồi.');
-  }
-
-  const text = candidates[0].content.parts
-    .map(function (p) { return p && p.text ? p.text : ''; })
-    .join('')
-    .trim();
-
-  if (!text) {
-    throw new Error('Nội dung phản hồi từ Gemini trống.');
-  }
-  return text;
+  return executeWithModel(chosenModel);
 }
 
-function askGeminiStudyAssistant(question, weekContext, historyList) {
+function askGeminiStudyAssistant(question, weekContext, historyList, aiOptions) {
   const q = String(question || '').trim();
-  if (!q) {
-    return { ok: false, reply: 'Bạn hãy nhập câu hỏi trước nhé.' };
+  const opts = aiOptions || {};
+  if (!q && !opts.imageBase64) {
+    return { ok: false, reply: 'Bạn hãy nhập câu hỏi (hoặc đính kèm ảnh chụp lỗi) trước nhé.' };
   }
 
   if (!_getGeminiApiKey_()) {
     return {
       ok: false,
       needApiKey: true,
-      reply: 'Chưa cấu hình GEMINI_API_KEY trong Project Settings > Script Properties trên Apps Script. Bạn có thể xem file DEPLOY_GUIDE.md để thêm key miễn phí từ Google AI Studio, hoặc chuyển sang chế độ "Nhanh (Offline)".'
+      reply: 'Chưa cấu hình GEMINI_API_KEY trong Project Settings > Script Properties trên Apps Script. Hãy xem DEPLOY_GUIDE.md hoặc chuyển sang chế độ "Nhanh (Offline)".'
     };
   }
+
+  const temp = typeof opts.temperature === 'number' ? Math.max(0, Math.min(1, opts.temperature)) : 0.45;
+  const lenMode = String(opts.lengthMode || 'vừa');
+  const maxTokens = lenMode === 'ngắn' ? 600 : (lenMode === 'chi tiết' ? 2400 : 1400);
+  const chosenModel = _resolveGeminiModel_(opts.model);
 
   const ctxLine = weekContext
     ? ('Ngữ cảnh tuần học sinh viên đang chọn: ' + String(weekContext))
@@ -846,20 +932,23 @@ function askGeminiStudyAssistant(question, weekContext, historyList) {
 
   const systemPrompt = [
     'Bạn là Trợ giảng lập trình Python 3.12+ của dự án "Python Journey 2026 — Trần Ngọc Bảo".',
-    'Phong cách: trả lời bằng tiếng Việt rõ ràng, thân thiện, ngắn gọn, có ví dụ code Python ngắn khi cần, ưu tiên tư duy hiểu bản chất và kiểm thử bằng pytest.',
+    'Độ dài trả lời mong muốn: ' + lenMode + '. Trả lời bằng tiếng Việt rõ ràng, thân thiện, có ví dụ code Python khi cần.',
     ctxLine,
     'Danh mục 15 tuần của khóa học:',
     _buildCatalogBrief_()
   ].join('\n');
 
   try {
-    const reply = _callGeminiApi_(q, systemPrompt, historyList || [], {
-      temperature: 0.5,
-      maxOutputTokens: 1200
-    });
+    const reply = _callGeminiApi_(
+      q || 'Hãy phân tích ảnh chụp màn hình lỗi này và hướng dẫn cách sửa chi tiết.',
+      systemPrompt,
+      historyList || [],
+      { temperature: temp, maxOutputTokens: maxTokens },
+      { model: chosenModel, imageBase64: opts.imageBase64 || '', imageMimeType: opts.imageMimeType || '' }
+    );
     return {
       ok: true,
-      model: GEMINI_MODEL,
+      model: chosenModel,
       reply: reply
     };
   } catch (err) {
@@ -976,4 +1065,304 @@ function generateWeekQuiz(weekNum, numQuestions) {
       message: (err && err.message ? err.message : String(err)) + ' — chuyển sang bộ câu hỏi Offline.'
     };
   }
+}
+
+
+// =============================================================================
+// GÓI 2 — CƠ SỞ DỮ LIỆU GOOGLE SHEETS THỐNG NHẤT (1 FILE: Python_Journey_App_DB)
+// =============================================================================
+function _getAppDatabaseSpreadsheet_() {
+  const existing = DriveApp.getFilesByName(APP_DB_SHEET_TITLE);
+  while (existing.hasNext()) {
+    const f = existing.next();
+    if (f.getMimeType() === MimeType.GOOGLE_SHEETS && !f.isTrashed()) {
+      return SpreadsheetApp.open(f);
+    }
+  }
+  const ss = SpreadsheetApp.create(APP_DB_SHEET_TITLE);
+  const first = ss.getActiveSheet();
+  first.setName('System_Logs');
+  first.getRange(1, 1, 1, 4).setValues([['Timestamp', 'Action', 'Actor', 'Detail']]).setFontWeight('bold');
+  return ss;
+}
+
+function _getDbSheet_(sheetName, headers) {
+  const ss = _getAppDatabaseSpreadsheet_();
+  let sh = ss.getSheetByName(sheetName);
+  if (!sh) {
+    sh = ss.insertSheet(sheetName);
+    if (headers && headers.length) {
+      sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+  } else if (sh.getLastRow() === 0 && headers && headers.length) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function _readDbObjects_(sheetName, headers) {
+  const sh = _getDbSheet_(sheetName, headers);
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return [];
+  const values = sh.getRange(2, 1, lastRow - 1, headers.length).getValues();
+  return values.map(function (row, idx) {
+    const obj = { _rowIndex: idx + 2 };
+    for (let i = 0; i < headers.length; i++) {
+      obj[headers[i]] = row[i];
+    }
+    return obj;
+  });
+}
+
+function _nowVn_() {
+  return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
+}
+
+function _writeAuditLog_(action, actor, detail) {
+  try {
+    const sh = _getDbSheet_('System_Logs', ['Timestamp', 'Action', 'Actor', 'Detail']);
+    sh.appendRow([_nowVn_(), String(action || 'EVENT'), String(actor || 'guest'), String(detail || '').slice(0, 500)]);
+  } catch (err) {
+    // Không làm gián đoạn luồng chính nếu log lỗi
+  }
+}
+
+// =============================================================================
+// CHẶNG 2A — PISTON MULTI-LANG, ZIP BUNDLE, DRIVE AUDITOR, SYSTEM HEALTH & LOGS
+// =============================================================================
+function runExternalCode(language, code, stdin) {
+  const langMap = {
+    c: { language: 'c', version: '*', file: 'main.c' },
+    cpp: { language: 'c++', version: '*', file: 'main.cpp' },
+    java: { language: 'java', version: '*', file: 'Main.java' },
+    csharp: { language: 'csharp', version: '*', file: 'Main.cs' },
+    sql: { language: 'sqlite3', version: '*', file: 'query.sql' }
+  };
+  const key = String(language || '').toLowerCase().trim();
+  const spec = langMap[key];
+  if (!spec) {
+    throw new Error('Ngôn ngữ chưa hỗ trợ: ' + key + '. Chọn c, cpp, java, csharp hoặc sql.');
+  }
+  const src = String(code || '');
+  if (!src.trim()) throw new Error('Mã nguồn trống.');
+
+  const pistonUrl = _getScriptProp_('PISTON_API_URL', 'https://emkc.org/api/v2/piston/execute');
+  const payload = {
+    language: spec.language,
+    version: spec.version,
+    files: [{ name: spec.file, content: src.slice(0, 20000) }],
+    stdin: String(stdin || '').slice(0, 4000)
+  };
+
+  const resp = UrlFetchApp.fetch(pistonUrl, {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+
+  const httpCode = resp.getResponseCode();
+  const raw = resp.getContentText('UTF-8');
+  if (httpCode === 429) {
+    return { ok: false, stdout: '', stderr: 'Piston API đang giới hạn tốc độ (429). Vui lòng đợi 2–5 giây rồi chạy lại.' };
+  }
+  if (httpCode !== 200) {
+    return { ok: false, stdout: '', stderr: 'Máy chủ Piston API tạm không khả dụng (HTTP ' + httpCode + '). Bạn có thể thử lại sau hoặc dùng Python 3 (Pyodide) chạy offline ngay trên trình duyệt.' };
+  }
+
+  const parsed = JSON.parse(raw);
+  const compileOut = (parsed.compile && (parsed.compile.stderr || parsed.compile.stdout)) || '';
+  const runOut = (parsed.run && parsed.run.stdout) || '';
+  const runErr = (parsed.run && parsed.run.stderr) || '';
+  return {
+    ok: true,
+    language: parsed.language || spec.language,
+    version: parsed.version || '',
+    stdout: runOut,
+    stderr: [compileOut, runErr].filter(Boolean).join('\n').trim(),
+    code: parsed.run ? parsed.run.code : 0
+  };
+}
+
+function getWeekBundleForZip(weekNum) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const weekFolder = _findWeekFolder_(pad);
+  const allowedExt = /\.(py|md|txt|json|csv|html|htm|css|js|toml|yml|yaml|ini)$/i;
+  const files = [];
+  let totalBytes = 0;
+  const MAX_TOTAL_BYTES = 1500000; // 1.5 MB giới hạn an toàn cho JSON RPC
+
+  function collect(folder, relPrefix, depth) {
+    if (depth > 3 || totalBytes >= MAX_TOTAL_BYTES) return;
+    const it = folder.getFiles();
+    while (it.hasNext() && totalBytes < MAX_TOTAL_BYTES) {
+      const f = it.next();
+      const name = f.getName();
+      if (!allowedExt.test(name)) continue;
+      if (f.getSize() > 300000) continue;
+      const content = f.getBlob().getDataAsString('UTF-8');
+      totalBytes += content.length;
+      files.push({
+        path: relPrefix ? (relPrefix + '/' + name) : name,
+        content: content
+      });
+    }
+    const subs = folder.getFolders();
+    while (subs.hasNext() && totalBytes < MAX_TOTAL_BYTES) {
+      const s = subs.next();
+      const sn = s.getName();
+      if (/^(__pycache__|\.pytest_cache|\.git|node_modules)$/i.test(sn)) continue;
+      collect(s, relPrefix ? (relPrefix + '/' + sn) : sn, depth + 1);
+    }
+  }
+
+  collect(weekFolder, '', 0);
+  return {
+    ok: true,
+    weekNum: pad,
+    folderName: weekFolder.getName(),
+    count: files.length,
+    files: files
+  };
+}
+
+function auditDriveRepository() {
+  const weeksRoot = _getWeeksRoot_();
+  const folderMap = {};
+  const it = weeksRoot.getFolders();
+  while (it.hasNext()) {
+    const f = it.next();
+    const m = f.getName().match(/^week-(\d{2})/i);
+    if (m) folderMap[m[1]] = f;
+  }
+
+  const report = [];
+  const keys = Object.keys(WEEK_CATALOG).sort();
+  for (let i = 0; i < keys.length; i++) {
+    const num = keys[i];
+    const folder = folderMap[num];
+    if (!folder) {
+      report.push({
+        week: num,
+        title: WEEK_CATALOG[num].title,
+        status: 'Thiếu thư mục',
+        issues: ['Chưa có thư mục week-' + num + ' trên Google Drive'],
+        pyCount: 0,
+        ok: false
+      });
+      continue;
+    }
+
+    let hasReadme = false;
+    let hasExercises = false;
+    let hasChecks = false;
+    let pyCount = 0;
+
+    const rootFiles = folder.getFiles();
+    while (rootFiles.hasNext()) {
+      const n = rootFiles.next().getName().toLowerCase();
+      if (n === 'readme.md') hasReadme = true;
+      if (n.endsWith('.py')) pyCount++;
+    }
+
+    const subs = folder.getFolders();
+    while (subs.hasNext()) {
+      const s = subs.next();
+      const sn = s.getName().toLowerCase();
+      if (sn === 'exercises' || sn === 'starter') hasExercises = true;
+      if (sn === 'checks' || sn === 'assessment' || sn === 'tests' || sn === 'learner_tests') hasChecks = true;
+      const sf = s.getFiles();
+      while (sf.hasNext()) {
+        if (sf.next().getName().toLowerCase().endsWith('.py')) pyCount++;
+      }
+    }
+
+    const issues = [];
+    if (!hasReadme) issues.push('Thiếu README.md');
+    if (!hasExercises && num !== '09' && num !== '15') issues.push('Thiếu exercises/');
+    if (!hasChecks && num !== '09') issues.push('Thiếu checks/ hoặc tests/');
+    if (pyCount === 0 && num !== '15') issues.push('Chưa có file .py');
+
+    report.push({
+      week: num,
+      title: WEEK_CATALOG[num].title,
+      folderName: folder.getName(),
+      hasReadme: hasReadme,
+      hasExercises: hasExercises,
+      hasChecks: hasChecks,
+      pyCount: pyCount,
+      issues: issues,
+      ok: issues.length === 0
+    });
+  }
+
+  return {
+    ok: true,
+    checkedAt: _nowVn_(),
+    total: report.length,
+    healthyCount: report.filter(function (r) { return r.ok; }).length,
+    items: report
+  };
+}
+
+function getSystemHealth(adminToken) {
+  requireAdmin_(adminToken);
+
+  let driveOk = false;
+  let rootName = '';
+  try {
+    const root = DriveApp.getFolderById(_getRootFolderId_());
+    driveOk = true;
+    rootName = root.getName();
+  } catch (e) {
+    rootName = e.message;
+  }
+
+  let dbUrl = '';
+  let dbSheetsCount = 0;
+  try {
+    const ss = _getAppDatabaseSpreadsheet_();
+    dbUrl = ss.getUrl();
+    dbSheetsCount = ss.getSheets().length;
+  } catch (e) {
+    dbUrl = '';
+  }
+
+  let mailQuota = -1;
+  try {
+    mailQuota = MailApp.getRemainingDailyQuota();
+  } catch (e) {}
+
+  return {
+    ok: true,
+    checkedAt: _nowVn_(),
+    driveOk: driveOk,
+    rootName: rootName,
+    dbName: APP_DB_SHEET_TITLE,
+    dbUrl: dbUrl,
+    dbSheetsCount: dbSheetsCount,
+    mailQuota: mailQuota,
+    geminiModel: GEMINI_MODEL,
+    properties: {
+      GEMINI_API_KEY: Boolean(_getScriptProp_('GEMINI_API_KEY', '')),
+      ADMIN_PASSWORD: Boolean(_getScriptProp_('ADMIN_PASSWORD', '')),
+      CONTACT_EMAIL: Boolean(_getScriptProp_('CONTACT_EMAIL', '')),
+      DISCORD_WEBHOOK_URL: Boolean(_getScriptProp_('DISCORD_WEBHOOK_URL', '')),
+      TELEGRAM_BOT_TOKEN: Boolean(_getScriptProp_('TELEGRAM_BOT_TOKEN', '') && _getScriptProp_('TELEGRAM_CHAT_ID', '')),
+      VIETQR_BANK: Boolean(_getScriptProp_('VIETQR_BANK', '') && _getScriptProp_('VIETQR_ACCOUNT', '')),
+      LEAD_RESOURCE_URL: Boolean(_getScriptProp_('LEAD_RESOURCE_URL', ''))
+    }
+  };
+}
+
+function getSystemLogs(adminToken) {
+  requireAdmin_(adminToken);
+  const rows = _readDbObjects_('System_Logs', ['Timestamp', 'Action', 'Actor', 'Detail']);
+  return {
+    ok: true,
+    total: rows.length,
+    logs: rows.slice(-50).reverse()
+  };
 }

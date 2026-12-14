@@ -1693,7 +1693,7 @@
         <div class="chat-avatar">✦</div>
         <div>
           <strong>Trợ lý Python Journey</strong>
-          <small id="chatHeaderSub">AI Studio (Gemini 2.5 Flash) · Nhớ 8 lượt</small>
+          <small id="chatHeaderSub">AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt</small>
         </div>
       </div>
       <div class="chat-head-actions">
@@ -2991,7 +2991,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         const hasKey = STATE ? STATE.geminiConfigured : null;
         sub.textContent = hasKey === false
           ? 'AI Studio (chưa đặt GEMINI_API_KEY) · Có fallback Offline'
-          : 'AI Studio (Gemini 2.5 Flash) · Nhớ 8 lượt gần nhất';
+          : 'AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt gần nhất';
       } else {
         sub.textContent = 'Chế độ Nhanh (Offline) · Tra cứu Drive · Mẹo Python';
       }
@@ -3034,7 +3034,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     function initChatGreeting() {
       appendChatMsg(
         'bot',
-        'Chào Bảo! Mình là Trợ lý Python Journey.\n• Chế độ "AI Studio": kết nối Gemini 2.5 Flash (nhớ 8 lượt hội thoại & ngữ cảnh tuần học).\n• Chế độ "Nhanh (Offline)": tra cứu Drive, lệnh pytest, git, mở tab tức thì.\nBạn muốn hỏi chủ đề tuần nào?'
+        'Chào Bảo! Mình là Trợ lý Python Journey.\n• Chế độ "AI Studio": kết nối Gemini 3.5 Flash-Lite (nhớ 8 lượt hội thoại & ngữ cảnh tuần học).\n• Chế độ "Nhanh (Offline)": tra cứu Drive, lệnh pytest, git, mở tab tức thì.\nBạn muốn hỏi chủ đề tuần nào?'
       );
     }
 
@@ -3158,7 +3158,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       chatBusy = true;
       const sendBtn = document.getElementById('chatSendBtn');
       if (sendBtn) sendBtn.disabled = true;
-      const thinkingEl = appendChatMsg('bot', 'Đang hỏi Gemini 2.5 Flash...', 'thinking');
+      const thinkingEl = appendChatMsg('bot', 'Đang hỏi Gemini 3.5 Flash-Lite...', 'thinking');
 
       const weekCtx = getSelectedChatWeekContext();
       google.script.run
@@ -3844,7 +3844,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       const btnOff = document.getElementById('btnQuizOffline');
       if (btnAI) { btnAI.disabled = true; btnAI.textContent = 'Đang sinh đề bằng Gemini...'; }
       if (btnOff) btnOff.disabled = true;
-      showBanner('quizStatusBanner', '', `Đang nhờ Gemini 2.5 Flash tạo ${count} câu trắc nghiệm cho Week ${esc(weekNum)}...`);
+      showBanner('quizStatusBanner', '', `Đang nhờ Gemini 3.5 Flash-Lite tạo ${count} câu trắc nghiệm cho Week ${esc(weekNum)}...`);
       document.getElementById('quizBodyArea').innerHTML = '<div class="state-box" style="padding:28px">Đang tạo bộ câu hỏi từ Google AI Studio (khoảng 3–6 giây)...</div>';
 
       google.script.run
@@ -3865,7 +3865,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
               answers: {},
               currentIdx: 0
             };
-            showBanner('quizStatusBanner', 'ok', `Đã tạo <strong>${res.questions.length} câu hỏi</strong> từ <strong>Gemini 2.5 Flash</strong> cho Week ${esc(weekNum)} — ${esc(quizState.topic)}.`);
+            showBanner('quizStatusBanner', 'ok', `Đã tạo <strong>${res.questions.length} câu hỏi</strong> từ <strong>Gemini 3.5 Flash-Lite</strong> cho Week ${esc(weekNum)} — ${esc(quizState.topic)}.`);
             renderQuiz();
           } else {
             loadOfflineNow((res && res.message) || 'Chưa kết nối được AI Studio — tự động dùng ngân hàng câu hỏi Offline.');
@@ -3987,7 +3987,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         ${scoreHtml}
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <div class="quiz-nav-dots">${dotsHtml}</div>
-          <span class="badge-chip">${quizState.source === 'gemini' ? '✦ Gemini 2.5 Flash' : '⚡ Offline Bank'} · Đã chọn ${answeredTotal}/${total}</span>
+          <span class="badge-chip">${quizState.source === 'gemini' ? '✦ Gemini 3.5 Flash-Lite' : '⚡ Offline Bank'} · Đã chọn ${answeredTotal}/${total}</span>
         </div>
         <div class="quiz-question-card">
           <div style="font-size:0.74rem;font-weight:800;color:var(--primary)">CÂU ${idx + 1} / ${total} · WEEK ${esc(quizState.weekNum)}</div>
