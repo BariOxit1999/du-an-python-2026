@@ -1,0 +1,77 @@
+/* ===== STAGE 2B: AI STUDIO ADVANCED, MULTIMODAL VISION, VOICE & CHAT HISTORY ===== */
+.ailab-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ailab-pane { display: none; }
+.ailab-pane.active { display: block; animation: viewReveal 0.24s var(--ease-smooth); }
+
+.ai-output-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.tb-ai-bar {
+  display: none;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #ef4444;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tb-ai-bar.show { display: flex; }
+
+/* Chat Vision Preview + Voice Buttons */
+.chat-vision-bar {
+  display: none;
+  padding: 6px 12px;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+.chat-vision-bar.show { display: flex; }
+.chat-vision-thumb {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.chat-tool-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.chat-tool-btn:hover, .chat-tool-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+.chat-session-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

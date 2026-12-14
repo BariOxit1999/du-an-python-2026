@@ -1366,3 +1366,208 @@ function getSystemLogs(adminToken) {
     logs: rows.slice(-50).reverse()
   };
 }
+
+
+// =============================================================================
+// CHẶNG 2B — AI GEMINI NÂNG CAO & QUẢN LÝ LỊCH SỬ PHIÊN CHAT (AI_Chats)
+// =============================================================================
+function _runAiHelper_(systemPrompt, userPrompt, aiOptions, maxTokOverride) {
+  if (!_getGeminiApiKey_()) {
+    return {
+      ok: false,
+      needApiKey: true,
+      text: 'Chưa cấu hình GEMINI_API_KEY trong Project Settings > Script Properties. Hãy thêm khóa API từ Google AI Studio trước khi dùng tính năng AI này.'
+    };
+  }
+  const opts = aiOptions || {};
+  const model = _resolveGeminiModel_(opts.model);
+  const temp = typeof opts.temperature === 'number' ? Math.max(0, Math.min(1, opts.temperature)) : 0.35;
+  const maxTokens = maxTokOverride || (opts.lengthMode === 'ngắn' ? 700 : (opts.lengthMode === 'chi tiết' ? 2600 : 1600));
+  try {
+    const reply = _callGeminiApi_(userPrompt, systemPrompt, [], { temperature: temp, maxOutputTokens: maxTokens }, { model: model });
+    return { ok: true, model: model, text: reply };
+  } catch (err) {
+    return { ok: false, text: 'Lỗi AI Studio: ' + (err && err.message ? err.message : String(err)) };
+  }
+}
+
+function aiAnalyzeTraceback(code, tracebackText, weekNum, aiOptions) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const sys = 'Bạn là trợ giảng debug Python 3.12+. Trả lời ngắn gọn bằng tiếng Việt theo 3 mục: (1) Nguyên nhân gốc rễ, (2) Dòng gây lỗi, (3) Đoạn code sửa gọn nhất.';
+  const prompt = 'Ngữ cảnh: Week ' + pad + '\n\nMã nguồn:\n```python\n' + String(code || '').slice(0, 5000) + '\n```\n\nTraceback / Lỗi:\n' + String(tracebackText || '').slice(0, 2500);
+  return _runAiHelper_(sys, prompt, aiOptions, 1400);
+}
+
+function aiReviewCodeRubric(code, weekNum, aiOptions) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const meta = WEEK_CATALOG[pad] || { title: 'Python' };
+  const sys = 'Bạn là giảng viên chấm bài Python theo Rubric 5 tiêu chí. Trả về bảng điểm Markdown rõ ràng bằng tiếng Việt.';
+  const prompt = [
+    'Hãy chấm điểm bài làm Python cho Week ' + pad + ' (' + meta.title + ') theo đúng 5 tiêu chí (mỗi tiêu chí chấm thang 10):',
+    '1. Tính đúng đắn',
+    '2. Chuẩn PEP 8',
+    '3. Đặt tên biến & hàm',
+    '4. Xử lý biên (Edge cases)',
+    '5. Độ dễ đọc & phân rã hàm',
+    '',
+    'Trình bày gồm: Bảng điểm 5 tiêu chí + Điểm trung bình + 3 gợi ý tối ưu cụ thể nhất.',
+    '```python',
+    String(code || '').slice(0, 6000),
+    '```'
+  ].join('\n');
+  return _runAiHelper_(sys, prompt, aiOptions, 1800);
+}
+
+function aiSocraticHint(problemText, studentCode, level, weekNum, aiOptions) {
+  const lvl = Math.max(1, Math.min(3, parseInt(level, 10) || 1));
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const rules = {
+    1: 'MỨC 1 (Gợi ý hướng tư duy): TUYỆT ĐỐI KHÔNG viết code lời giải. Chỉ nêu 2-3 câu hỏi định hướng và ý tưởng cốt lõi để sinh viên tự nghĩ.',
+    2: 'MỨC 2 (Khung giả mã / cấu trúc hàm): Chỉ đưa ra chữ ký hàm (def ...), input/output và các bước giả mã ngắn gọn, không điền hết code bên trong.',
+    3: 'MỨC 3 (Gợi ý chi tiết từng bước): Hướng dẫn từng bước cụ thể, nêu rõ các edge case cần xử lý và 1 ví dụ minh họa nhỏ.'
+  };
+  const sys = 'Bạn là Gia sư Socratic dạy lập trình Python 3.12+ bằng tiếng Việt. ' + rules[lvl];
+  const prompt = 'Tuần học: Week ' + pad + '\nĐề bài / Câu hỏi: ' + String(problemText || '').slice(0, 2500) +
+    (studentCode ? ('\n\nCode sinh viên đang viết:\n```python\n' + String(studentCode).slice(0, 4000) + '\n```') : '');
+  return _runAiHelper_(sys, prompt, aiOptions, 1400);
+}
+
+function aiSummarizeWeekDoc(weekNum, aiOptions) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const meta = WEEK_CATALOG[pad] || { title: 'Week ' + pad, flow: '', note: '' };
+  let docText = '';
+  let sourceName = 'WEEK_CATALOG';
+  try {
+    const docs = getWeekDocs(pad);
+    if (docs.readme && docs.readme.content) {
+      docText = docs.readme.content.slice(0, 7000);
+      sourceName = docs.folderName + '/README.md';
+    } else if (docs.notes && docs.notes.content) {
+      docText = docs.notes.content.slice(0, 7000);
+      sourceName = docs.folderName + '/notes.md';
+    }
+  } catch (e) {}
+
+  if (!docText) {
+    docText = 'Tuần ' + pad + ': ' + meta.title + '\nFlow: ' + meta.flow + '\nGhi chú: ' + meta.note;
+  }
+
+  const sys = 'Bạn là trợ giảng Python tóm tắt bài học súc tích bằng tiếng Việt.';
+  const prompt = [
+    'Từ tài liệu sau của Week ' + pad + ' (nguồn: ' + sourceName + '), hãy tóm tắt theo đúng 3 phần:',
+    '### 1. 5 ý cốt lõi cần nắm',
+    '### 2. 3 lỗi sinh viên hay mắc nhất',
+    '### 3. 2 bài tập tự luyện ngắn (kèm ví dụ input/output)',
+    '',
+    docText
+  ].join('\n');
+
+  const res = _runAiHelper_(sys, prompt, aiOptions, 1800);
+  res.sourceName = sourceName;
+  return res;
+}
+
+function aiGeneratePytest(code, fileName, weekNum, aiOptions) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const cleanBase = String(fileName || 'module.py').replace(/\.py$/i, '').replace(/[^A-Za-z0-9_]/g, '_') || 'module';
+  const testFileName = 'test_' + cleanBase + '.py';
+  const sys = 'Bạn là kỹ sư QA Python viết unit test pytest sạch sẽ. Chỉ trả về mã Python hoàn chỉnh cho file ' + testFileName + ' (có thể kèm comment tiếng Việt ngắn).';
+  const prompt = [
+    'Hãy sinh bộ test pytest hoàn chỉnh cho file `' + cleanBase + '.py` (Week ' + pad + '), bao gồm:',
+    '- Normal cases (trường hợp bình thường)',
+    '- Edge cases (giá trị biên, rỗng, 0, âm...)',
+    '- Invalid input cases (dùng `with pytest.raises(...)` nếu phù hợp)',
+    '',
+    'Mã nguồn gốc:',
+    '```python',
+    String(code || '').slice(0, 6000),
+    '```'
+  ].join('\n');
+
+  const res = _runAiHelper_(sys, prompt, aiOptions, 2000);
+  if (res.ok && res.text) {
+    res.cleanCode = res.text.replace(/^```python\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+  }
+  res.testFileName = testFileName;
+  return res;
+}
+
+function aiTranslateCode(code, fromLang, toLang, aiOptions) {
+  const sys = 'Bạn là chuyên gia đa ngôn ngữ (Python, C++, JavaScript). Trả lời bằng tiếng Việt: (1) Đoạn mã đã dịch hoàn chỉnh, (2) 3-5 lưu ý ngắn về khác biệt kiểu dữ liệu, cú pháp hoặc quản lý bộ nhớ.';
+  const prompt = 'Hãy chuyển đổi đoạn mã từ ' + String(fromLang || 'Python') + ' sang ' + String(toLang || 'JavaScript') + ':\n\n```\n' + String(code || '').slice(0, 5000) + '\n```';
+  return _runAiHelper_(sys, prompt, aiOptions, 1800);
+}
+
+function aiGenerateEvidenceMd(payload, aiOptions) {
+  const p = payload || {};
+  const pad = String(p.weekNum || '01').padStart(2, '0');
+  const meta = WEEK_CATALOG[pad] || { title: 'Week ' + pad };
+  const sys = 'Bạn là trợ giảng hỗ trợ sinh viên soạn tệp evidence.md chuyên nghiệp, trung thực, rõ ràng bằng tiếng Việt để nộp giảng viên.';
+  const prompt = [
+    'Hãy soạn nội dung tệp `evidence.md` chuẩn Markdown cho sinh viên Trần Ngọc Bảo:',
+    '- Tuần học: Week ' + pad + ' — ' + meta.title,
+    '- Các file đã hoàn thành: ' + String(p.filesDone || 'exercises/, mini-project/'),
+    '- Các lỗi đã gặp và cách sửa: ' + String(p.bugsFixed || 'Đã kiểm thử các trường hợp biên và sửa lỗi nhập liệu'),
+    '- Commit SHA / Link GitHub: ' + String(p.commitSha || GITHUB_REPO_URL),
+    '- Ghi chú thêm: ' + String(p.extraNote || 'Tự chạy pytest PASS 100%'),
+    '',
+    'Gồm các mục: Thông tin chung, Kết quả tự kiểm, Minh chứng sửa lỗi, Commit GitHub và Tự đánh giá.'
+  ].join('\n');
+  return _runAiHelper_(sys, prompt, aiOptions, 1600);
+}
+
+// --- #56 Multi-session AI Chat History on Sheet AI_Chats ---
+const AI_CHAT_HEADERS = ['SessionId', 'Title', 'UpdatedAt', 'MessagesJson'];
+
+function listAiChatSessions() {
+  const rows = _readDbObjects_('AI_Chats', AI_CHAT_HEADERS);
+  return {
+    ok: true,
+    sessions: rows.reverse().map(function (r) {
+      let count = 0;
+      try {
+        const arr = JSON.parse(String(r.MessagesJson || '[]'));
+        if (Array.isArray(arr)) count = arr.length;
+      } catch (e) {}
+      return {
+        id: String(r.SessionId || ''),
+        title: String(r.Title || 'Phiên chat AI'),
+        updatedAt: String(r.UpdatedAt || ''),
+        count: count,
+        messagesJson: String(r.MessagesJson || '[]')
+      };
+    })
+  };
+}
+
+function saveAiChatSession(sessionId, title, messagesJson) {
+  const sid = String(sessionId || ('chat-' + Date.now())).trim();
+  const cleanTitle = String(title || 'Phiên chat mới').trim().slice(0, 120);
+  const msgStr = String(messagesJson || '[]').slice(0, 45000);
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('AI_Chats', AI_CHAT_HEADERS);
+  const rows = _readDbObjects_('AI_Chats', AI_CHAT_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].SessionId) === sid) {
+      sh.getRange(rows[i]._rowIndex, 1, 1, 4).setValues([[sid, cleanTitle, now, msgStr]]);
+      return { ok: true, id: sid, title: cleanTitle, updatedAt: now, action: 'updated' };
+    }
+  }
+  sh.appendRow([sid, cleanTitle, now, msgStr]);
+  return { ok: true, id: sid, title: cleanTitle, updatedAt: now, action: 'created' };
+}
+
+function deleteAiChatSession(sessionId) {
+  const sid = String(sessionId || '').trim();
+  if (!sid) throw new Error('Thiếu sessionId.');
+  const sh = _getDbSheet_('AI_Chats', AI_CHAT_HEADERS);
+  const rows = _readDbObjects_('AI_Chats', AI_CHAT_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].SessionId) === sid) {
+      sh.deleteRow(rows[i]._rowIndex);
+      return { ok: true, deleted: true };
+    }
+  }
+  return { ok: true, deleted: false };
+}
