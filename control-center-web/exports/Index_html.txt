@@ -1768,6 +1768,202 @@ body.zen-mode .app { grid-template-columns: 1fr !important; max-width: 1320px; m
   .streak-pills { grid-template-columns: 1fr; }
 }
   </style>
+  <style id="pyj-css-m1d_analytics_views">
+/* ===== STAGE 1D: CHARTS, PDF PRINT, PRESENTATION, PORTFOLIO, ALGOVIZ, MD/PDF, DIFF, SPLIT SCREEN ===== */
+.analytics-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.analytics-pane { display: none; }
+.analytics-pane.active { display: block; animation: viewReveal 0.24s var(--ease-smooth); }
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.chart-canvas-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Presentation Fullscreen Overlay */
+.pres-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: var(--bg);
+  color: var(--ink);
+  display: none;
+  flex-direction: column;
+  padding: 24px 32px;
+}
+.pres-overlay.open { display: flex; animation: viewReveal 0.22s var(--ease-smooth); }
+.pres-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pres-slide-stage {
+  flex: 1;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  padding: 36px 44px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  overflow-y: auto;
+}
+.pres-kicker { font-size: 0.85rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em; }
+.pres-title { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 800; line-height: 1.2; }
+.pres-body { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--muted); line-height: 1.65; max-width: 960px; }
+.pres-foot {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Portfolio Showcase Mode */
+body.portfolio-mode .sidebar,
+body.portfolio-mode .right-panel,
+body.portfolio-mode .hero,
+body.portfolio-mode .stat-pills { display: none !important; }
+body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 1120px; margin: 0 auto; }
+.portfolio-hero {
+  background: linear-gradient(120deg, var(--primary), var(--primary-2));
+  color: var(--primary-fg);
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 16px;
+}
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* Algorithm Visualizer */
+.viz-bars-stage {
+  height: 230px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.viz-bar {
+  flex: 1;
+  max-width: 36px;
+  border-radius: 8px 8px 0 0;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+  transition: height 0.16s, background 0.16s;
+}
+.viz-bar.cmp { background: #f59e0b; color: #111111; }
+.viz-bar.swap { background: #ef4444; color: #ffffff; }
+.viz-bar.sorted { background: #16a34a; color: #ffffff; }
+.viz-bar.pivot { background: #8b5cf6; color: #ffffff; }
+
+.ds-stage {
+  min-height: 110px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ds-node {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 0.86rem;
+}
+
+/* Markdown & PDF Reader */
+.md-render-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  overflow-y: auto;
+  max-height: 62vh;
+}
+.md-render-box pre {
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 12px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.md-render-box code { font-family: var(--mono); background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+.md-render-box pre code { background: transparent; padding: 0; }
+.pdf-embed-frame { width: 100%; height: 62vh; border: 1px solid var(--border); border-radius: 14px; background: #ffffff; }
+
+/* Code Diff Viewer */
+.diff-out {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: auto;
+  max-height: 420px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  background: var(--surface-soft);
+}
+.diff-line { display: flex; gap: 10px; padding: 3px 10px; white-space: pre-wrap; word-break: break-word; border-bottom: 1px solid rgba(128, 128, 128, 0.08); }
+.diff-line.add { background: rgba(22, 163, 74, 0.16); color: var(--ok); }
+.diff-line.del { background: rgba(220, 38, 38, 0.16); color: #dc2626; }
+.diff-ln { min-width: 34px; color: var(--muted); user-select: none; text-align: right; }
+.diff-sbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Code Studio Split-Screen README (#40) */
+.code-split-wrap { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.code-split-wrap.split-on { grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.35fr); }
+.code-readme-pane {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  max-height: 760px;
+  overflow-y: auto;
+}
+.code-split-wrap.split-on .code-readme-pane { display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 1120px) {
+  .charts-grid, .portfolio-grid, .diff-sbs, .code-split-wrap.split-on { grid-template-columns: 1fr; }
+}
+
+/* #33 Clean Print A4 / A5 Stylesheet */
+@media print {
+  body { background: #ffffff !important; color: #111111 !important; }
+  .sidebar, .right-panel, .top-bar, .elevator-dock, .contact-dock, .chat-window,
+  .scroll-progress, .toast, .btn, .pill-btn, .hero-actions, .analytics-subtabs { display: none !important; }
+  .app { display: block !important; padding: 0 !important; }
+  .card-panel, .table-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  @page { margin: 12mm; }
+}
+  </style>
 </head>
 <body>
   <div class="app">
@@ -7427,6 +7623,1083 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       { title: 'Mở Chuỗi ngày học & Heatmap 365 ngày', tag: 'STREAK', run: () => { switchView('practice', true); switchPracticeSubtab('heatmap'); } },
       { title: 'Mở Sơ đồ cây kỹ năng 15 tuần (Skill Tree)', tag: 'TREE', run: () => { switchView('practice', true); switchPracticeSubtab('skilltree'); } },
       { title: 'Tự động căn lề 4 dấu cách trong Code Studio', tag: 'CODE', run: () => formatCodeStudioIndent() }
+    ];
+  });
+})();
+  </script>
+  <script id="pyj-mod-m1d1_charts_showcase">
+// =============================================================================
+// STAGE 1D (PHẦN 1) — CHART.JS, RADAR, PDF A4/A5, PRESENTATION, PLANNED VS ACTUAL, PORTFOLIO (#31-#36)
+// =============================================================================
+(function () {
+  const PLANNED_KEY = 'pyj_m1d_planned_dates';
+  let plannedDates = {};
+  let chartInstances = {};
+  let presSlides = [];
+  let presIdx = 0;
+
+  function loadPlannedDates() {
+    try {
+      const raw = JSON.parse(safeLocalGet(PLANNED_KEY, '{}') || '{}');
+      plannedDates = (raw && typeof raw === 'object') ? raw : {};
+    } catch (_e) { plannedDates = {}; }
+  }
+
+  function cssVar(name, fallback) {
+    try {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    } catch (_e) { return fallback; }
+  }
+
+  // --- #31 & #32 Lazy-load Chart.js + 4 Visual Charts (Bar, Doughnut, Line, Radar) ---
+  async function ensureChartJs() {
+    if (typeof window.Chart !== 'undefined') return window.Chart;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Không tải được Chart.js từ CDN.'));
+      document.head.appendChild(s);
+    });
+    return window.Chart;
+  }
+
+  function computeRadarScores(weeks) {
+    const scores = typeof getSavedQuizScores === 'function' ? getSavedQuizScores() : {};
+    const pillars = [
+      { name: 'Nền tảng (W01–04)', nums: ['01', '02', '03', '04'] },
+      { name: 'Cấu trúc DL (W05–09)', nums: ['05', '06', '07', '08', '09'] },
+      { name: 'File & Lỗi (W10–11)', nums: ['10', '11'] },
+      { name: 'Testing Pytest (W12)', nums: ['12'] },
+      { name: 'OOP & Kiến trúc (W13–15)', nums: ['13', '14', '15'] }
+    ];
+    return pillars.map((p) => {
+      const matched = weeks.filter((w) => p.nums.includes(w.num));
+      const donePct = matched.length ? (matched.filter((w) => w.status === 'Hoàn thành').length / matched.length) * 100 : 0;
+      const qVals = p.nums.map((n) => scores[n]).filter((v) => typeof v === 'number');
+      const quizPct = qVals.length ? (qVals.reduce((a, b) => a + b, 0) / qVals.length) * 10 : null;
+      const finalPct = quizPct !== null ? Math.round(donePct * 0.65 + quizPct * 0.35) : Math.round(donePct);
+      return { name: p.name, pct: Math.max(0, Math.min(100, finalPct)) };
+    });
+  }
+
+  window.renderAllAnalyticsCharts = async function () {
+    const statusEl = document.getElementById('chartsLoadStatus');
+    if (statusEl) statusEl.textContent = 'Đang tải Chart.js...';
+    try {
+      const ChartLib = await ensureChartJs();
+      if (statusEl) statusEl.textContent = 'Chart.js sẵn sàng ✓';
+
+      const weeks = getActiveWeeks();
+      const phases = computePhaseStats(weeks);
+      const done = weeks.filter((w) => w.status === 'Hoàn thành').length;
+      const remain = Math.max(0, weeks.length - done);
+      const radarData = computeRadarScores(weeks);
+
+      const primary = cssVar('--primary', '#6c47ff');
+      const primary2 = cssVar('--primary-2', '#8b6dff');
+      const okCol = cssVar('--ok', '#16a34a');
+      const muted = cssVar('--muted', '#7c8299');
+      const ink = cssVar('--ink', '#1e2235');
+      const border = cssVar('--border', '#cbd5e1');
+
+      Object.keys(chartInstances).forEach((k) => {
+        try { chartInstances[k].destroy(); } catch (_e) {}
+      });
+      chartInstances = {};
+
+      // 1. Bar chart: 4 phases
+      const cBar = document.getElementById('chartPhaseBar');
+      if (cBar) {
+        chartInstances.bar = new ChartLib(cBar.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: phases.map((p, i) => 'GĐ ' + (i + 1)),
+            datasets: [
+              { label: 'Hoàn thành', data: phases.map((p) => p.done), backgroundColor: primary, borderRadius: 8 },
+              { label: 'Còn lại', data: phases.map((p) => p.remain), backgroundColor: border, borderRadius: 8 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink } } }, scales: { x: { ticks: { color: muted } }, y: { beginAtZero: true, ticks: { stepSize: 1, color: muted } } } }
+        });
+      }
+
+      // 2. Doughnut chart: Completion ratio
+      const cPie = document.getElementById('chartCompletionDoughnut');
+      if (cPie) {
+        chartInstances.pie = new ChartLib(cPie.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Hoàn thành (' + done + ')', 'Kế tiếp (' + remain + ')'],
+            datasets: [{ data: [done, remain], backgroundColor: [okCol, border], borderWidth: 0 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { color: ink } } } }
+        });
+      }
+
+      // 3. Line chart: Cumulative completed weeks across W01..W15
+      const cLine = document.getElementById('chartProgressLine');
+      if (cLine) {
+        let acc = 0;
+        const cum = weeks.map((w) => { if (w.status === 'Hoàn thành') acc++; return acc; });
+        chartInstances.line = new ChartLib(cLine.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: weeks.map((w) => 'W' + w.num),
+            datasets: [{ label: 'Số tuần tích lũy', data: cum, borderColor: primary, backgroundColor: primary2, tension: 0.3, fill: false, pointRadius: 4 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink } } }, scales: { x: { ticks: { color: muted } }, y: { beginAtZero: true, max: Math.max(15, weeks.length), ticks: { color: muted } } } }
+        });
+      }
+
+      // 4. Radar chart: 5 Skill Pillars (#32)
+      const cRadar = document.getElementById('chartSkillRadar');
+      if (cRadar) {
+        chartInstances.radar = new ChartLib(cRadar.getContext('2d'), {
+          type: 'radar',
+          data: {
+            labels: radarData.map((r) => r.name),
+            datasets: [{ label: 'Mức độ thành thạo (%)', data: radarData.map((r) => r.pct), borderColor: primary, backgroundColor: 'rgba(108, 71, 255, 0.22)', pointBackgroundColor: primary }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: ink } } }, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, color: muted, backdropColor: 'transparent' }, pointLabels: { color: ink, font: { size: 11 } }, grid: { color: border } } } }
+        });
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Lỗi tải Chart.js';
+      showToast('Lỗi Chart.js: ' + (err && err.message ? err.message : err));
+    }
+  };
+
+  // --- #33 Export PDF A4 / A5 (Lazy-load html2pdf.js + window.print) ---
+  async function ensureHtml2Pdf() {
+    if (typeof window.html2pdf !== 'undefined') return window.html2pdf;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Không tải được html2pdf.js từ CDN.'));
+      document.head.appendChild(s);
+    });
+    return window.html2pdf;
+  }
+
+  function buildPrintableHtml(docType) {
+    const weeks = getActiveWeeks();
+    const done = weeks.filter((w) => w.status === 'Hoàn thành').length;
+    if (docType === 'bugs') {
+      let bugsList = [];
+      try { bugsList = JSON.parse(safeLocalGet('pyj_m1b_bugs', '[]') || '[]'); } catch (_e) {}
+      return (
+        '<div style="font-family:Segoe UI,Arial,sans-serif;color:#111;padding:12px">' +
+          '<h2 style="margin:0 0 6px;color:#12314d">NHẬT KÝ SỬA LỖI — PYTHON JOURNEY 2026</h2>' +
+          '<p style="margin:0 0 14px;font-size:12px;color:#475569">Sinh viên: Trần Ngọc Bảo · Tổng số bản ghi: ' + bugsList.length + '</p>' +
+          (bugsList.length ? bugsList.map((b, i) => (
+            '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px">' +
+              '<strong>' + (i + 1) + '. [Week ' + esc(b.week) + '] ' + esc(b.errorName) + ' (' + esc(b.date) + ')</strong><br>' +
+              '<em>Nguyên nhân:</em> ' + esc(b.cause) +
+              (b.after ? '<pre style="background:#f8fafc;padding:6px;border-radius:6px;margin:6px 0 0;white-space:pre-wrap">' + esc(b.after) + '</pre>' : '') +
+            '</div>'
+          )).join('') : '<p>Chưa có bản ghi lỗi nào trong Nhật ký.</p>') +
+        '</div>'
+      );
+    }
+    if (docType === 'quiz') {
+      const qs = (typeof quizState !== 'undefined' && quizState.questions && quizState.questions.length)
+        ? quizState.questions
+        : (typeof buildOfflineQuizQuestions === 'function' ? buildOfflineQuizQuestions('01', 5) : []);
+      const letters = ['A', 'B', 'C', 'D'];
+      return (
+        '<div style="font-family:Segoe UI,Arial,sans-serif;color:#111;padding:12px">' +
+          '<h2 style="margin:0 0 6px;color:#12314d">ĐỀ TRẮC NGHIỆM ÔN TẬP PYTHON JOURNEY 2026</h2>' +
+          '<p style="margin:0 0 14px;font-size:12px;color:#475569">Tổng số câu: ' + qs.length + '</p>' +
+          qs.map((q, i) => (
+            '<div style="margin-bottom:10px;font-size:12px;border-bottom:1px solid #e2e8f0;padding-bottom:8px">' +
+              '<strong>Câu ' + (i + 1) + '. ' + esc(q.q) + '</strong><br>' +
+              q.options.map((o, oi) => '<div>' + letters[oi] + '. ' + esc(o) + '</div>').join('') +
+              '<div style="color:#15803d;margin-top:4px"><em>Đáp án: ' + letters[q.answer] + ' — ' + esc(q.explanation || '') + '</em></div>' +
+            '</div>'
+          )).join('') +
+        '</div>'
+      );
+    }
+    return (
+      '<div style="font-family:Segoe UI,Arial,sans-serif;color:#111;padding:12px">' +
+        '<h2 style="margin:0 0 6px;color:#12314d">BÁO CÁO TIẾN ĐỘ PYTHON JOURNEY 2026</h2>' +
+        '<p style="margin:0 0 12px;font-size:12px;color:#475569">Sinh viên: Trần Ngọc Bảo · Hoàn thành: ' + done + '/' + weeks.length + ' tuần · GitHub: github.com/BariOxit1999/du-an-python-2026</p>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:11px">' +
+          '<thead><tr style="background:#1e293b;color:#fff"><th style="padding:6px;border:1px solid #cbd5e1">Tuần</th><th style="padding:6px;border:1px solid #cbd5e1">Chủ đề</th><th style="padding:6px;border:1px solid #cbd5e1">Trạng thái</th><th style="padding:6px;border:1px solid #cbd5e1">Ghi chú kiểm chứng</th></tr></thead>' +
+          '<tbody>' + weeks.map((w) => (
+            '<tr><td style="padding:5px;border:1px solid #cbd5e1;font-weight:700">Week ' + esc(w.num) + '</td>' +
+            '<td style="padding:5px;border:1px solid #cbd5e1">' + esc(w.title) + '</td>' +
+            '<td style="padding:5px;border:1px solid #cbd5e1">' + esc(w.status) + '</td>' +
+            '<td style="padding:5px;border:1px solid #cbd5e1">' + esc(w.note) + '</td></tr>'
+          )).join('') + '</tbody></table>' +
+      '</div>'
+    );
+  }
+
+  window.exportPdfDocument = async function (docType, paperSize) {
+    const fmt = (paperSize || (document.getElementById('pdfPaperSel') ? document.getElementById('pdfPaperSel').value : 'a4')).toLowerCase();
+    const kind = docType || (document.getElementById('pdfDocSel') ? document.getElementById('pdfDocSel').value : 'progress');
+    showToast('Đang tạo tệp PDF khổ ' + fmt.toUpperCase() + '...');
+    try {
+      const h2p = await ensureHtml2Pdf();
+      const holder = document.createElement('div');
+      holder.innerHTML = buildPrintableHtml(kind);
+      await h2p().set({
+        margin: 10,
+        filename: 'Python_Journey_' + kind + '_' + fmt.toUpperCase() + '.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: fmt, orientation: 'portrait' }
+      }).from(holder).save();
+      showToast('Đã tải xuống file PDF khổ ' + fmt.toUpperCase() + '!');
+    } catch (err) {
+      showToast('Lỗi html2pdf — mở hộp thoại in trình duyệt thay thế');
+      window.print();
+    }
+  };
+
+  // --- #34 Presentation Mode (Fullscreen Slide Deck) ---
+  function buildPresentationSlides() {
+    const weeks = getActiveWeeks();
+    const done = weeks.filter((w) => w.status === 'Hoàn thành').length;
+    const pct = weeks.length ? Math.round((done / weeks.length) * 100) : 0;
+    const slides = [
+      {
+        kicker: 'PYTHON JOURNEY 2026 · TRẦN NGỌC BẢO',
+        title: 'Tổng quan Hành trình 15 tuần Python',
+        body: 'Hoàn thành ' + done + '/' + weeks.length + ' tuần (' + pct + '%). Học qua làm: Learn → Build → Test → Debug → Improve → Commit → Prove.\nKho mã nguồn Public: github.com/BariOxit1999/du-an-python-2026'
+      }
+    ];
+    weeks.forEach((w) => {
+      slides.push({
+        kicker: 'WEEK ' + w.num + ' · ' + w.phase.toUpperCase() + ' · ' + w.status.toUpperCase(),
+        title: w.title,
+        body: 'Quy trình học & kiểm chứng:\n' + w.flow + '\n\nGhi chú:\n' + w.note + '\n\nCập nhật Drive: ' + (w.updatedAt || 'Đã kiểm kê')
+      });
+    });
+    slides.push({
+      kicker: 'KẾT LUẬN & BƯỚC TIẾP THEO',
+      title: 'Sẵn sàng cho Capstone Project (Week 15)',
+      body: 'Toàn bộ nền tảng Python 3.12+, cấu trúc dữ liệu, File I/O, Exceptions, Pytest, CLI/HTTP và OOP đã được kiểm chứng. Cảm ơn thầy/cô và các bạn đã theo dõi!'
+    });
+    return slides;
+  }
+
+  function renderPresentationSlide() {
+    const s = presSlides[presIdx];
+    if (!s) return;
+    document.getElementById('presKicker').textContent = s.kicker;
+    document.getElementById('presTitle').textContent = s.title;
+    document.getElementById('presBody').textContent = s.body;
+    document.getElementById('presCounter').textContent = 'Slide ' + (presIdx + 1) + ' / ' + presSlides.length;
+    document.getElementById('presPrevBtn').disabled = presIdx === 0;
+    document.getElementById('presNextBtn').disabled = presIdx >= presSlides.length - 1;
+  }
+
+  window.openPresentationMode = function () {
+    presSlides = buildPresentationSlides();
+    presIdx = 0;
+    document.getElementById('presOverlay').classList.add('open');
+    renderPresentationSlide();
+  };
+
+  window.closePresentationMode = function () {
+    document.getElementById('presOverlay').classList.remove('open');
+  };
+
+  window.stepPresentation = function (delta) {
+    const next = presIdx + delta;
+    if (next >= 0 && next < presSlides.length) {
+      presIdx = next;
+      renderPresentationSlide();
+    }
+  };
+
+  // --- #35 Planned vs Actual Table ---
+  function parseDriveDateOnly(vnStr) {
+    const m = String(vnStr || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (!m) return null;
+    return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+  }
+
+  window.setWeekPlannedDate = function (weekNum, isoDate) {
+    if (isoDate) plannedDates[weekNum] = isoDate;
+    else delete plannedDates[weekNum];
+    safeLocalSet(PLANNED_KEY, JSON.stringify(plannedDates));
+    renderPlannedVsActual();
+  };
+
+  function renderPlannedVsActual() {
+    const tbody = document.getElementById('plannedTableBody');
+    if (!tbody) return;
+    const weeks = getActiveWeeks();
+    tbody.innerHTML = weeks.map((w) => {
+      const planned = plannedDates[w.num] || '';
+      const actualDt = parseDriveDateOnly(w.updatedAt);
+      let badgeHtml = '<span class="tag tag-next">Chưa đặt kế hoạch</span>';
+      if (planned) {
+        const pDt = new Date(planned + 'T00:00:00');
+        const cmpDt = actualDt || new Date();
+        const diffDays = Math.round((cmpDt.getTime() - pDt.getTime()) / (24 * 3600 * 1000));
+        if (w.status === 'Hoàn thành') {
+          if (diffDays <= 0) badgeHtml = diffDays === 0 ? '<span class="tag tag-done">✓ Đúng hạn</span>' : '<span class="tag tag-done">⚡ Sớm ' + Math.abs(diffDays) + ' ngày</span>';
+          else badgeHtml = '<span class="tag" style="background:rgba(220,38,38,0.14);color:#dc2626">⚠ Trễ ' + diffDays + ' ngày</span>';
+        } else {
+          if (diffDays > 0) badgeHtml = '<span class="tag" style="background:rgba(220,38,38,0.14);color:#dc2626">⚠ Quá hạn ' + diffDays + ' ngày</span>';
+          else badgeHtml = '<span class="tag tag-ready">Còn ' + Math.abs(diffDays) + ' ngày</span>';
+        }
+      }
+      return (
+        '<tr>' +
+          '<td><strong>Week ' + esc(w.num) + '</strong></td>' +
+          '<td>' + esc(w.title) + '</td>' +
+          '<td><input type="date" value="' + esc(planned) + '" onchange="setWeekPlannedDate(\'' + esc(w.num) + '\', this.value)" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);color:var(--ink)"></td>' +
+          '<td style="font-family:var(--mono);font-size:0.78rem">' + esc(w.updatedAt || '-') + '</td>' +
+          '<td>' + badgeHtml + '</td>' +
+        '</tr>'
+      );
+    }).join('');
+  }
+
+  // --- #36 Portfolio View ---
+  function renderPortfolioView() {
+    const box = document.getElementById('portfolioContent');
+    if (!box) return;
+    const weeks = getActiveWeeks();
+    const done = weeks.filter((w) => w.status === 'Hoàn thành').length;
+    const pct = weeks.length ? Math.round((done / weeks.length) * 100) : 0;
+    const radar = computeRadarScores(weeks);
+
+    box.innerHTML =
+      '<div class="portfolio-hero">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
+          '<div>' +
+            '<div style="font-size:0.76rem;font-weight:800;letter-spacing:0.1em;opacity:0.9">PORTFOLIO · PYTHON DEVELOPER LEARNER</div>' +
+            '<h1 style="margin:8px 0 6px;font-size:1.9rem">Trần Ngọc Bảo — Python Journey 2026</h1>' +
+            '<p style="margin:0;opacity:0.92;max-width:700px">Hồ sơ năng lực lập trình Python 3.12+ (15 tuần thực hành có kiểm thử tự động Pytest/AutoGrade) kết hợp Web App Single Control Center trên Google Apps Script.</p>' +
+          '</div>' +
+          '<button type="button" class="hero-cta" onclick="togglePortfolioMode(false)">✕ Thoát Portfolio</button>' +
+        '</div>' +
+        '<div class="btn-bar" style="margin-top:16px">' +
+          '<a class="hero-cta" href="https://github.com/BariOxit1999/du-an-python-2026" target="_blank" rel="noopener">⌘ Xem GitHub Repo ↗</a>' +
+          '<button type="button" class="hero-cta" onclick="togglePortfolioMode(false); switchView(\'contact\', true);">✉ Liên hệ qua Gmail</button>' +
+          '<button type="button" class="hero-cta" onclick="openPresentationMode()">🎞 Trình chiếu Slide</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stat-pills" style="margin-bottom:16px">' +
+        '<div class="stat-pill"><div class="stat-icon">✓</div><div><small>Tiến độ lộ trình</small><strong>' + done + ' / ' + weeks.length + ' tuần (' + pct + '%)</strong></div></div>' +
+        '<div class="stat-pill"><div class="stat-icon">★</div><div><small>Kiểm thử tự động</small><strong>Pytest &amp; AutoGrade PASS</strong></div></div>' +
+        '<div class="stat-pill"><div class="stat-icon">✦</div><div><small>Sản phẩm Web App</small><strong>Single Control Center (40+ tính năng)</strong></div></div>' +
+      '</div>' +
+      '<div class="portfolio-grid">' +
+        '<div class="card-panel">' +
+          '<h3><span>Dự án &amp; Cột mốc tiêu biểu</span></h3>' +
+          '<div class="info-list">' +
+            '<div class="info-row"><strong>Single Control Center Web App (Google Apps Script)</strong><span>Dashboard 3 cột, 26+ themes, Code Studio Pyodide, Gemini AI Studio Chat &amp; Quiz, Export Sheets/Excel/PDF, Admin SHA-256.</span></div>' +
+            '<div class="info-row"><strong>Midterm Project — 2 Tracks (Week 09)</strong><span>Student Manager Console + VuaCóc Bot V1 (Reference &amp; Catalog 20 nguồn / 10 tiêu chí PASS).</span></div>' +
+            '<div class="info-row"><strong>Testing &amp; Architecture Labs (Week 12–14)</strong><span>Mutation Testing Pytest, Ticket Desk CLI/Offline HTTP, OOP Composition Bot Pytest PASS.</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card-panel">' +
+          '<h3><span>5 Trụ cột Kỹ năng Python</span></h3>' +
+          radar.map((r) => (
+            '<div class="goal-bar-wrap">' +
+              '<div class="goal-bar-head"><span>' + esc(r.name) + '</span><span>' + r.pct + '%</span></div>' +
+              '<div class="goal-track"><div class="goal-fill" style="width:' + r.pct + '%"></div></div>' +
+            '</div>'
+          )).join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  window.togglePortfolioMode = function (force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('portfolio-mode');
+    document.body.classList.toggle('portfolio-mode', next);
+    if (next) {
+      renderPortfolioView();
+      switchView('portfolio', true);
+      showToast('Đã bật Chế độ Hồ sơ năng lực (Portfolio View)');
+    } else {
+      switchView('catalog', true);
+    }
+  };
+
+  window.switchAnalyticsSubtab = function (key) {
+    document.querySelectorAll('#viewAnalytics .analytics-subtabs .pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.sub === key));
+    document.querySelectorAll('#viewAnalytics .analytics-pane').forEach((p) => p.classList.toggle('active', p.id === 'anaPane_' + key));
+    if (key === 'charts') renderAllAnalyticsCharts();
+    if (key === 'planned') renderPlannedVsActual();
+    PYJ.emit('analyticsTabChanged', { key: key });
+  };
+
+  function mountStage1D1() {
+    loadPlannedDates();
+
+    // 1. Sidebar nav button
+    const navGroup = document.querySelector('#sidebar .nav-group');
+    if (navGroup && !document.getElementById('navAnalytics')) {
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.id = 'navAnalytics';
+      btn.setAttribute('onclick', "switchView('analytics')");
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Biểu đồ &amp; Trưng bày</span><span class="nav-count">1D</span>';
+      navGroup.appendChild(btn);
+    }
+
+    // 2. Add PDF Export card into #viewReport (Đợt 4) too!
+    const repGrid = document.querySelector('#viewReport .report-grid');
+    if (repGrid && !document.getElementById('pdfReportCard')) {
+      repGrid.insertAdjacentHTML('beforeend',
+        '<div class="report-card" id="pdfReportCard">' +
+          '<div class="report-card-head"><h3>5. Xuất PDF chuẩn in (A4 / A5)</h3><span class="badge-chip ok">html2pdf.js</span></div>' +
+          '<p>Xuất Báo cáo tiến độ, Nhật ký sửa lỗi hoặc Đề trắc nghiệm sang PDF khổ A4/A5 (lazy-load) hoặc dùng hộp thoại in CSS <code>@media print</code> sạch sẽ.</p>' +
+          '<div class="form-grid">' +
+            '<div class="form-field"><label for="pdfDocSel">Nội dung xuất</label><select id="pdfDocSel"><option value="progress">Báo cáo tiến độ 15 tuần</option><option value="bugs">Nhật ký sửa lỗi</option><option value="quiz">Đề trắc nghiệm</option></select></div>' +
+            '<div class="form-field"><label for="pdfPaperSel">Khổ giấy</label><select id="pdfPaperSel"><option value="a4">A4 (Chuẩn nộp bài)</option><option value="a5">A5 (Nhỏ gọn)</option></select></div>' +
+          '</div>' +
+          '<div class="btn-bar">' +
+            '<button type="button" class="btn btn-primary btn-lg" onclick="exportPdfDocument()">⬇ Xuất PDF (A4/A5)</button>' +
+            '<button type="button" class="btn btn-lg" onclick="window.print()">🖨 In trực tiếp</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    // 3. Create #viewAnalytics & #viewPortfolio inside #mainWorkspace
+    const main = document.getElementById('mainWorkspace');
+    if (main && !document.getElementById('viewAnalytics')) {
+      const sec = document.createElement('section');
+      sec.id = 'viewAnalytics';
+      sec.className = 'view';
+      sec.innerHTML =
+        '<div class="sec-head" style="margin-bottom:12px">' +
+          '<h2>Biểu đồ phân tích, Kế hoạch &amp; Chế độ Trưng bày</h2>' +
+          '<div class="btn-bar">' +
+            '<button type="button" class="btn btn-primary" onclick="openPresentationMode()">🎞 Trình chiếu Slide</button>' +
+            '<button type="button" class="btn" onclick="togglePortfolioMode(true)">👤 Chế độ Portfolio</button>' +
+            '<button type="button" class="pill-btn" onclick="switchView(\'catalog\')">← Danh mục</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="analytics-subtabs" id="analyticsSubtabs">' +
+          '<button type="button" class="pill-btn active" data-sub="charts" onclick="switchAnalyticsSubtab(\'charts\')">📊 Biểu đồ &amp; Radar</button>' +
+          '<button type="button" class="pill-btn" data-sub="planned" onclick="switchAnalyticsSubtab(\'planned\')">📅 Kế hoạch vs Thực tế</button>' +
+        '</div>' +
+
+        // Pane 31 & 32: Charts + Radar
+        '<div id="anaPane_charts" class="analytics-pane active">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+            '<span class="badge-chip" id="chartsLoadStatus">Bấm tải biểu đồ (Chart.js lazy-load)</span>' +
+            '<button type="button" class="btn" onclick="renderAllAnalyticsCharts()">↻ Làm mới biểu đồ</button>' +
+          '</div>' +
+          '<div class="charts-grid">' +
+            '<div class="card-panel"><h3><span>1. Phân bổ theo 4 giai đoạn (Bar)</span></h3><div class="chart-canvas-wrap"><canvas id="chartPhaseBar"></canvas></div></div>' +
+            '<div class="card-panel"><h3><span>2. Tỷ lệ hoàn thành toàn khóa (Doughnut)</span></h3><div class="chart-canvas-wrap"><canvas id="chartCompletionDoughnut"></canvas></div></div>' +
+            '<div class="card-panel"><h3><span>3. Đường tiến độ tích lũy 15 tuần (Line)</span></h3><div class="chart-canvas-wrap"><canvas id="chartProgressLine"></canvas></div></div>' +
+            '<div class="card-panel"><h3><span>4. Mạng nhện 5 trụ cột kỹ năng (Radar)</span></h3><div class="chart-canvas-wrap"><canvas id="chartSkillRadar"></canvas></div></div>' +
+          '</div>' +
+        '</div>' +
+
+        // Pane 35: Planned vs Actual
+        '<div id="anaPane_planned" class="analytics-pane">' +
+          '<div class="table-card">' +
+            '<table><thead><tr><th>Tuần</th><th>Chủ đề</th><th>Ngày dự kiến (Planned)</th><th>Cập nhật thực tế (Drive)</th><th>Đánh giá tiến độ</th></tr></thead>' +
+            '<tbody id="plannedTableBody"></tbody></table>' +
+          '</div>' +
+        '</div>';
+      main.appendChild(sec);
+
+      const pf = document.createElement('section');
+      pf.id = 'viewPortfolio';
+      pf.className = 'view';
+      pf.innerHTML = '<div id="portfolioContent"></div>';
+      main.appendChild(pf);
+    }
+
+    // 4. Presentation Fullscreen Overlay
+    if (!document.getElementById('presOverlay')) {
+      const ov = document.createElement('div');
+      ov.id = 'presOverlay';
+      ov.className = 'pres-overlay';
+      ov.innerHTML =
+        '<div class="pres-topbar">' +
+          '<strong style="font-size:0.9rem">🎞 CHẾ ĐỘ TRÌNH CHIẾU — PYTHON JOURNEY 2026</strong>' +
+          '<div class="btn-bar"><span class="badge-chip" id="presCounter">Slide 1/1</span><button type="button" class="btn" onclick="closePresentationMode()">✕ Thoát (ESC)</button></div>' +
+        '</div>' +
+        '<div class="pres-slide-stage">' +
+          '<div class="pres-kicker" id="presKicker"></div>' +
+          '<h1 class="pres-title" id="presTitle"></h1>' +
+          '<div class="pres-body" id="presBody" style="white-space:pre-wrap"></div>' +
+        '</div>' +
+        '<div class="pres-foot">' +
+          '<span style="font-size:0.78rem;color:var(--muted)">Dùng phím mũi tên ← / → để chuyển trang · ESC để thoát</span>' +
+          '<div class="btn-bar">' +
+            '<button type="button" class="btn btn-lg" id="presPrevBtn" onclick="stepPresentation(-1)">← Slide trước</button>' +
+            '<button type="button" class="btn btn-primary btn-lg" id="presNextBtn" onclick="stepPresentation(1)">Slide tiếp →</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(ov);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const ov = document.getElementById('presOverlay');
+      if (!ov || !ov.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stepPresentation(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPresentation(-1); }
+      else if (e.key === 'Escape') { e.preventDefault(); closePresentationMode(); }
+    });
+
+    renderPlannedVsActual();
+  }
+
+  PYJ.registerView('analytics', 'viewAnalytics', 'navAnalytics');
+  PYJ.registerView('portfolio', 'viewPortfolio', null);
+  PYJ.on('viewSwitched', function (ev) {
+    if (ev.name === 'analytics') renderAllAnalyticsCharts();
+    if (ev.name === 'portfolio') renderPortfolioView();
+    if (ev.name !== 'portfolio' && document.body.classList.contains('portfolio-mode')) {
+      document.body.classList.remove('portfolio-mode');
+    }
+  });
+  PYJ.on('dataLoaded', function () {
+    renderPlannedVsActual();
+    const v = document.getElementById('viewAnalytics');
+    if (v && v.classList.contains('active')) renderAllAnalyticsCharts();
+  });
+  PYJ.on('afterBoot', mountStage1D1);
+
+  PYJ.cmdProviders.push(function () {
+    return [
+      { title: 'Mở Biểu đồ trực quan & Radar 5 kỹ năng (Chart.js)', tag: 'CHART', run: () => { switchView('analytics', true); switchAnalyticsSubtab('charts'); } },
+      { title: 'Mở Bảng so sánh Kế hoạch vs Thực tế', tag: 'PLAN', run: () => { switchView('analytics', true); switchAnalyticsSubtab('planned'); } },
+      { title: 'Bật Chế độ Trình chiếu toàn màn hình (Slides)', tag: 'SLIDE', run: () => openPresentationMode() },
+      { title: 'Bật / Tắt Chế độ Hồ sơ năng lực (Portfolio View)', tag: 'PRO', run: () => togglePortfolioMode() },
+      { title: 'Xuất Báo cáo Tiến độ ra PDF (A4)', tag: 'PDF', run: () => exportPdfDocument('progress', 'a4') }
+    ];
+  });
+})();
+  </script>
+  <script id="pyj-mod-m1d2_viz_readers">
+// =============================================================================
+// STAGE 1D (PHẦN 2) — ALGO VISUALIZER, MD/PDF READER, DIFF VIEWER, SPLIT SCREEN (#37-#40)
+// =============================================================================
+(function () {
+  // --- #37 Algorithm Visualizer (Bubble, Selection, Quick Sort + Stack & Queue) ---
+  let vizArr = [38, 15, 72, 24, 56, 12, 85, 44, 63, 29];
+  let vizSteps = [];
+  let vizIdx = 0;
+  let vizTimer = null;
+  let vizSpeed = 240;
+  let dsItems = [10, 20, 30];
+
+  function genBubbleSteps(arr) {
+    const a = arr.slice();
+    const steps = [{ arr: a.slice(), cmp: [], swap: [], sorted: [], msg: 'Bắt đầu Bubble Sort' }];
+    const n = a.length;
+    const done = [];
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n - i - 1; j++) {
+        steps.push({ arr: a.slice(), cmp: [j, j + 1], swap: [], sorted: done.slice(), msg: 'So sánh a[' + j + ']=' + a[j] + ' và a[' + (j + 1) + ']=' + a[j + 1] });
+        if (a[j] > a[j + 1]) {
+          const t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+          steps.push({ arr: a.slice(), cmp: [], swap: [j, j + 1], sorted: done.slice(), msg: 'Hoán đổi vị trí ' + j + ' ↔ ' + (j + 1) });
+        }
+      }
+      done.push(n - 1 - i);
+    }
+    steps.push({ arr: a.slice(), cmp: [], swap: [], sorted: a.map((_, i) => i), msg: 'Hoàn tất Bubble Sort!' });
+    return steps;
+  }
+
+  function genSelectionSteps(arr) {
+    const a = arr.slice();
+    const steps = [{ arr: a.slice(), cmp: [], swap: [], sorted: [], msg: 'Bắt đầu Selection Sort' }];
+    const done = [];
+    for (let i = 0; i < a.length; i++) {
+      let minIdx = i;
+      for (let j = i + 1; j < a.length; j++) {
+        steps.push({ arr: a.slice(), cmp: [minIdx, j], swap: [], sorted: done.slice(), msg: 'Tìm min từ vị trí ' + i + ': so sánh a[' + minIdx + '] và a[' + j + ']' });
+        if (a[j] < a[minIdx]) minIdx = j;
+      }
+      if (minIdx !== i) {
+        const t = a[i]; a[i] = a[minIdx]; a[minIdx] = t;
+        steps.push({ arr: a.slice(), cmp: [], swap: [i, minIdx], sorted: done.slice(), msg: 'Đưa giá trị nhỏ nhất ' + a[i] + ' về vị trí ' + i });
+      }
+      done.push(i);
+    }
+    steps.push({ arr: a.slice(), cmp: [], swap: [], sorted: a.map((_, i) => i), msg: 'Hoàn tất Selection Sort!' });
+    return steps;
+  }
+
+  function genQuickSteps(arr) {
+    const a = arr.slice();
+    const steps = [{ arr: a.slice(), cmp: [], swap: [], sorted: [], pivot: -1, msg: 'Bắt đầu Quick Sort' }];
+    const sorted = [];
+    function qs(lo, hi) {
+      if (lo > hi) return;
+      if (lo === hi) { sorted.push(lo); return; }
+      const pivotVal = a[hi];
+      let i = lo;
+      for (let j = lo; j < hi; j++) {
+        steps.push({ arr: a.slice(), cmp: [j, hi], swap: [], sorted: sorted.slice(), pivot: hi, msg: 'Pivot=' + pivotVal + ', kiểm tra a[' + j + ']=' + a[j] });
+        if (a[j] <= pivotVal) {
+          if (i !== j) {
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+            steps.push({ arr: a.slice(), cmp: [], swap: [i, j], sorted: sorted.slice(), pivot: hi, msg: 'Đổi chỗ a[' + i + '] ↔ a[' + j + ']' });
+          }
+          i++;
+        }
+      }
+      const t = a[i]; a[i] = a[hi]; a[hi] = t;
+      sorted.push(i);
+      steps.push({ arr: a.slice(), cmp: [], swap: [i, hi], sorted: sorted.slice(), pivot: i, msg: 'Chốt pivot ' + pivotVal + ' tại vị trí ' + i });
+      qs(lo, i - 1);
+      qs(i + 1, hi);
+    }
+    qs(0, a.length - 1);
+    steps.push({ arr: a.slice(), cmp: [], swap: [], sorted: a.map((_, i) => i), pivot: -1, msg: 'Hoàn tất Quick Sort!' });
+    return steps;
+  }
+
+  function renderVizFrame() {
+    const stage = document.getElementById('vizBarsStage');
+    const msgEl = document.getElementById('vizStepCaption');
+    if (!stage) return;
+    const frame = vizSteps[vizIdx] || { arr: vizArr, cmp: [], swap: [], sorted: [], pivot: -1, msg: 'Sẵn sàng mô phỏng' };
+    const maxV = Math.max(10, ...frame.arr);
+    stage.innerHTML = frame.arr.map((v, i) => {
+      const cls = ['viz-bar'];
+      if (frame.sorted && frame.sorted.includes(i)) cls.push('sorted');
+      if (frame.pivot === i) cls.push('pivot');
+      if (frame.cmp && frame.cmp.includes(i)) cls.push('cmp');
+      if (frame.swap && frame.swap.includes(i)) cls.push('swap');
+      const h = Math.max(24, Math.round((v / maxV) * 195));
+      return '<div class="' + cls.join(' ') + '" style="height:' + h + 'px">' + v + '</div>';
+    }).join('');
+    if (msgEl) msgEl.textContent = 'Bước ' + Math.min(vizIdx + 1, Math.max(1, vizSteps.length)) + '/' + Math.max(1, vizSteps.length) + ': ' + frame.msg;
+  }
+
+  function rebuildVizSteps() {
+    stopVizPlay();
+    const algo = document.getElementById('vizAlgoSel') ? document.getElementById('vizAlgoSel').value : 'bubble';
+    if (algo === 'selection') vizSteps = genSelectionSteps(vizArr);
+    else if (algo === 'quick') vizSteps = genQuickSteps(vizArr);
+    else vizSteps = genBubbleSteps(vizArr);
+    vizIdx = 0;
+    renderVizFrame();
+  }
+
+  function stopVizPlay() {
+    clearInterval(vizTimer);
+    vizTimer = null;
+    const btn = document.getElementById('vizPlayBtn');
+    if (btn) btn.textContent = '▶ Chạy mô phỏng';
+  }
+
+  window.toggleVizPlay = function () {
+    if (vizTimer) { stopVizPlay(); return; }
+    if (!vizSteps.length || vizIdx >= vizSteps.length - 1) rebuildVizSteps();
+    const btn = document.getElementById('vizPlayBtn');
+    if (btn) btn.textContent = '⏸ Tạm dừng';
+    vizTimer = setInterval(function () {
+      if (vizIdx < vizSteps.length - 1) {
+        vizIdx++;
+        renderVizFrame();
+      } else {
+        stopVizPlay();
+      }
+    }, vizSpeed);
+  };
+
+  window.stepVizOnce = function () {
+    stopVizPlay();
+    if (!vizSteps.length) rebuildVizSteps();
+    if (vizIdx < vizSteps.length - 1) vizIdx++;
+    renderVizFrame();
+  };
+
+  window.randomizeVizArray = function () {
+    vizArr = Array.from({ length: 10 }, () => Math.floor(Math.random() * 88) + 10);
+    rebuildVizSteps();
+  };
+
+  window.changeVizAlgo = rebuildVizSteps;
+  window.setVizSpeed = function (ms) {
+    vizSpeed = Math.max(50, Math.min(800, parseInt(ms, 10) || 240));
+    const lbl = document.getElementById('vizSpeedVal');
+    if (lbl) lbl.textContent = vizSpeed + 'ms';
+    if (vizTimer) { stopVizPlay(); toggleVizPlay(); }
+  };
+
+  function renderDsStage(msg) {
+    const stage = document.getElementById('dsStageBox');
+    const cap = document.getElementById('dsCaption');
+    if (stage) {
+      stage.innerHTML = dsItems.length
+        ? dsItems.map((x, idx) => '<div class="ds-node">' + (idx === 0 ? 'Front/Bot: ' : (idx === dsItems.length - 1 ? 'Top/Rear: ' : '')) + esc(x) + '</div>').join('')
+        : '<span style="color:var(--muted);font-size:0.8rem">(Rỗng)</span>';
+    }
+    if (cap && msg) cap.textContent = msg;
+  }
+
+  window.dsAction = function (op) {
+    const val = (document.getElementById('dsValInp') ? document.getElementById('dsValInp').value : '').trim() || String(Math.floor(Math.random() * 90) + 10);
+    if (op === 'push') { dsItems.push(val); renderDsStage('Stack Push / Queue Enqueue: thêm ' + val + ' vào cuối.'); }
+    else if (op === 'pop') { const p = dsItems.pop(); renderDsStage(p !== undefined ? 'Stack Pop (LIFO): lấy ra ' + p : 'Stack đang rỗng!'); }
+    else if (op === 'dequeue') { const d = dsItems.shift(); renderDsStage(d !== undefined ? 'Queue Dequeue (FIFO): lấy ra ' + d : 'Queue đang rỗng!'); }
+    if (document.getElementById('dsValInp')) document.getElementById('dsValInp').value = '';
+  };
+
+  // --- #38 Embedded Markdown & PDF Reader (Lazy-load Marked.js) ---
+  let activeDocWeekCache = null;
+
+  async function ensureMarkedLib() {
+    if (typeof window.marked !== 'undefined') return window.marked;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('Không tải được Marked.js'));
+      document.head.appendChild(s);
+    });
+    return window.marked;
+  }
+
+  async function renderMarkdownSafe(mdText) {
+    try {
+      const m = await ensureMarkedLib();
+      const rawHtml = typeof m.parse === 'function' ? m.parse(String(mdText || '')) : esc(mdText || '');
+      return rawHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    } catch (_e) {
+      return '<pre>' + esc(mdText || '') + '</pre>';
+    }
+  }
+
+  function buildOfflineWeekMarkdown(weekNum) {
+    const w = getActiveWeeks().find((x) => x.num === weekNum);
+    if (!w) return '# Week ' + weekNum + '\nChưa có dữ liệu nội dung.';
+    return [
+      '# Week ' + w.num + ' — ' + w.title,
+      '',
+      '- **Giai đoạn:** ' + w.phase,
+      '- **Trạng thái:** ' + w.status,
+      '- **Quy trình / Flow:** `' + w.flow + '`',
+      '- **Kiểm chứng:** ' + w.note,
+      '',
+      '> Đang xem bản tóm tắt Markdown cục bộ. Khi mở trên Google Apps Script Web App, hệ thống tự đọc `README.md`, `notes.md` và file `.pdf` trực tiếp từ Google Drive của tuần này!'
+    ].join('\n');
+  }
+
+  window.openDocReaderModal = async function (weekNum) {
+    const pad = String(weekNum || '01').padStart(2, '0');
+    const bd = document.getElementById('docReaderBackdrop');
+    if (bd) bd.classList.add('open');
+    document.getElementById('docReaderTitle').textContent = 'Trình đọc Tài liệu — Week ' + pad;
+    document.getElementById('docReaderBody').innerHTML = '<div class="state-box" style="padding:24px">Đang tải danh sách tài liệu Markdown / PDF...</div>';
+    document.getElementById('docFileSel').innerHTML = '<option value="">Đang quét...</option>';
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      document.getElementById('docFileSel').innerHTML = '<option value="__offline__">README.md (Bản tóm tắt Offline)</option>';
+      document.getElementById('docReaderBody').innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(buildOfflineWeekMarkdown(pad))) + '</div>';
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(async (res) => {
+        activeDocWeekCache = res;
+        const files = (res && res.files) || [];
+        const sel = document.getElementById('docFileSel');
+        if (!files.length) {
+          sel.innerHTML = '<option value="__offline__">Tóm tắt tuần (chưa có .md/.pdf trên Drive)</option>';
+          document.getElementById('docReaderBody').innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(buildOfflineWeekMarkdown(pad))) + '</div>';
+          return;
+        }
+        sel.innerHTML = files.map((f) => '<option value="' + esc(f.id) + '">' + esc(f.folder) + ' / ' + esc(f.name) + ' [' + esc(f.ext.toUpperCase()) + ']</option>').join('');
+        if (res.readme && res.readme.content) {
+          sel.value = res.readme.id;
+          document.getElementById('docReaderBody').innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(res.readme.content)) + '</div>';
+        } else {
+          loadSelectedDocFile();
+        }
+      })
+      .withFailureHandler(async (err) => {
+        document.getElementById('docReaderBody').innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(buildOfflineWeekMarkdown(pad) + '\n\n> Lưu ý Drive: ' + (err && err.message ? err.message : err))) + '</div>';
+      })
+      .getWeekDocs(pad);
+  };
+
+  window.loadSelectedDocFile = async function () {
+    const id = document.getElementById('docFileSel').value;
+    const body = document.getElementById('docReaderBody');
+    if (!id || id === '__offline__' || !activeDocWeekCache) return;
+    const meta = (activeDocWeekCache.files || []).find((f) => f.id === id);
+    if (!meta) return;
+    if (meta.ext === 'pdf' && meta.previewUrl) {
+      body.innerHTML = '<iframe class="pdf-embed-frame" src="' + esc(meta.previewUrl) + '" allow="autoplay"></iframe>';
+      return;
+    }
+    if (activeDocWeekCache.readme && activeDocWeekCache.readme.id === id) {
+      body.innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(activeDocWeekCache.readme.content)) + '</div>';
+      return;
+    }
+    if (activeDocWeekCache.notes && activeDocWeekCache.notes.id === id) {
+      body.innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(activeDocWeekCache.notes.content)) + '</div>';
+      return;
+    }
+    body.innerHTML = '<div class="state-box" style="padding:20px">Đang đọc ' + esc(meta.name) + ' từ Drive...</div>';
+    google.script.run
+      .withSuccessHandler(async (res) => {
+        body.innerHTML = '<div class="md-render-box">' + (await renderMarkdownSafe(res.content || '')) + '</div>';
+      })
+      .withFailureHandler((err) => {
+        body.innerHTML = '<div class="state-box error">Lỗi đọc file: ' + esc(err && err.message ? err.message : err) + '</div>';
+      })
+      .readDriveFileContent(id);
+  };
+
+  window.closeDocReaderModal = function () {
+    const bd = document.getElementById('docReaderBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  // --- #39 Side-by-Side / Unified Code Diff Viewer ---
+  function computeLineDiff(oldText, newText) {
+    const a = String(oldText || '').split(/\r?\n/);
+    const b = String(newText || '').split(/\r?\n/);
+    const m = a.length;
+    const n = b.length;
+    if (m * n > 250000) {
+      // Fallback simple line comparison for huge files
+      const out = [];
+      const maxL = Math.max(m, n);
+      for (let i = 0; i < maxL; i++) {
+        if (a[i] === b[i]) out.push({ type: 'eq', text: a[i], oldLn: i + 1, newLn: i + 1 });
+        else {
+          if (i < m) out.push({ type: 'del', text: a[i], oldLn: i + 1, newLn: '' });
+          if (i < n) out.push({ type: 'add', text: b[i], oldLn: '', newLn: i + 1 });
+        }
+      }
+      return out;
+    }
+    const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    const res = [];
+    let i = 0, j = 0;
+    while (i < m && j < n) {
+      if (a[i] === b[j]) {
+        res.push({ type: 'eq', text: a[i], oldLn: i + 1, newLn: j + 1 });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        res.push({ type: 'del', text: a[i], oldLn: i + 1, newLn: '' });
+        i++;
+      } else {
+        res.push({ type: 'add', text: b[j], oldLn: '', newLn: j + 1 });
+        j++;
+      }
+    }
+    while (i < m) { res.push({ type: 'del', text: a[i], oldLn: i + 1, newLn: '' }); i++; }
+    while (j < n) { res.push({ type: 'add', text: b[j], oldLn: '', newLn: j + 1 }); j++; }
+    return res;
+  }
+
+  window.runCodeDiffViewer = function () {
+    const left = document.getElementById('diffOldArea') ? document.getElementById('diffOldArea').value : '';
+    const right = document.getElementById('diffNewArea') ? document.getElementById('diffNewArea').value : '';
+    const mode = document.getElementById('diffModeSel') ? document.getElementById('diffModeSel').value : 'unified';
+    const out = document.getElementById('diffResultOut');
+    const stat = document.getElementById('diffStatBadge');
+    if (!out) return;
+
+    const ops = computeLineDiff(left, right);
+    const added = ops.filter((o) => o.type === 'add').length;
+    const removed = ops.filter((o) => o.type === 'del').length;
+    if (stat) stat.textContent = '+' + added + ' thêm · -' + removed + ' xóa';
+
+    if (mode === 'sbs') {
+      const leftLines = ops.filter((o) => o.type !== 'add').map((o) => '<div class="diff-line ' + o.type + '"><span class="diff-ln">' + o.oldLn + '</span><span>' + (o.type === 'del' ? '- ' : '  ') + esc(o.text) + '</span></div>').join('');
+      const rightLines = ops.filter((o) => o.type !== 'del').map((o) => '<div class="diff-line ' + o.type + '"><span class="diff-ln">' + o.newLn + '</span><span>' + (o.type === 'add' ? '+ ' : '  ') + esc(o.text) + '</span></div>').join('');
+      out.innerHTML = '<div class="diff-sbs"><div>' + leftLines + '</div><div>' + rightLines + '</div></div>';
+    } else {
+      out.innerHTML = ops.map((o) => {
+        const sign = o.type === 'add' ? '+' : (o.type === 'del' ? '-' : ' ');
+        return '<div class="diff-line ' + o.type + '"><span class="diff-ln">' + (o.oldLn || '') + '</span><span class="diff-ln">' + (o.newLn || '') + '</span><span>' + sign + ' ' + esc(o.text) + '</span></div>';
+      }).join('');
+    }
+  };
+
+  window.openDiffFromCodeStudio = function () {
+    const oldEl = document.getElementById('diffOldArea');
+    const newEl = document.getElementById('diffNewArea');
+    if (oldEl) oldEl.value = PYJ_LAST_DRIVE_CODE || '# Chưa đọc file gốc từ Drive — hãy dán bản gốc vào đây để so sánh';
+    if (newEl) newEl.value = document.getElementById('codeEditor') ? document.getElementById('codeEditor').value : '';
+    switchView('analytics', true);
+    switchAnalyticsSubtab('diff');
+    runCodeDiffViewer();
+  };
+
+  // --- #40 Split Screen (README + Code Studio) ---
+  let splitScreenOn = false;
+
+  async function loadSplitReadmeForSelectedWeek() {
+    const box = document.getElementById('splitReadmeContent');
+    if (!box) return;
+    const wk = document.getElementById('csWeek') ? document.getElementById('csWeek').value : '01';
+    document.getElementById('splitReadmeTitle').textContent = '📖 Đề bài / README — Week ' + wk;
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      box.innerHTML = await renderMarkdownSafe(buildOfflineWeekMarkdown(wk));
+      return;
+    }
+    box.innerHTML = '<div style="color:var(--muted);font-size:0.8rem">Đang tải README.md của Week ' + esc(wk) + ' từ Drive...</div>';
+    google.script.run
+      .withSuccessHandler(async (res) => {
+        const md = (res && res.readme && res.readme.content) ? res.readme.content : buildOfflineWeekMarkdown(wk);
+        box.innerHTML = await renderMarkdownSafe(md);
+      })
+      .withFailureHandler(async () => {
+        box.innerHTML = await renderMarkdownSafe(buildOfflineWeekMarkdown(wk));
+      })
+      .getWeekDocs(wk);
+  }
+
+  window.toggleCodeSplitView = function () {
+    splitScreenOn = !splitScreenOn;
+    const wrap = document.getElementById('codeSplitWrap');
+    const btn = document.getElementById('btnToggleSplit');
+    if (wrap) wrap.classList.toggle('split-on', splitScreenOn);
+    if (btn) btn.classList.toggle('active', splitScreenOn);
+    if (splitScreenOn) loadSplitReadmeForSelectedWeek();
+    showToast(splitScreenOn ? 'Đã bật Chế độ chia đôi Đề bài & Code Studio' : 'Đã tắt Chế độ chia đôi');
+  };
+
+  function mountStage1D2() {
+    // 1. Add AlgoViz & Diff Viewer subtabs to #viewAnalytics
+    const tabs = document.getElementById('analyticsSubtabs');
+    const viewAna = document.getElementById('viewAnalytics');
+    if (tabs && viewAna && !document.getElementById('anaPane_algoviz')) {
+      tabs.insertAdjacentHTML('beforeend',
+        '<button type="button" class="pill-btn" data-sub="algoviz" onclick="switchAnalyticsSubtab(\'algoviz\')">🧮 Trực quan hóa Thuật toán</button>' +
+        '<button type="button" class="pill-btn" data-sub="diff" onclick="switchAnalyticsSubtab(\'diff\')">⚖ So sánh Code (Diff)</button>'
+      );
+
+      viewAna.insertAdjacentHTML('beforeend',
+        // Pane 37: Algorithm Visualizer
+        '<div id="anaPane_algoviz" class="analytics-pane"><div class="study-grid">' +
+          '<div class="card-panel">' +
+            '<h3><span>🧮 Sorting Visualizer (Bubble · Selection · Quick)</span></h3>' +
+            '<div class="btn-bar">' +
+              '<select id="vizAlgoSel" class="mf-sort" onchange="changeVizAlgo()"><option value="bubble">Bubble Sort</option><option value="selection">Selection Sort</option><option value="quick">Quick Sort</option></select>' +
+              '<button type="button" class="btn btn-primary" id="vizPlayBtn" onclick="toggleVizPlay()">▶ Chạy mô phỏng</button>' +
+              '<button type="button" class="btn" onclick="stepVizOnce()">⏭ 1 bước</button>' +
+              '<button type="button" class="btn" onclick="randomizeVizArray()">↻ Mảng ngẫu nhiên</button>' +
+            '</div>' +
+            '<div class="form-field"><label>Tốc độ: <strong id="vizSpeedVal">240ms</strong></label><input type="range" min="50" max="600" step="30" value="240" oninput="setVizSpeed(this.value)"></div>' +
+            '<div id="vizBarsStage" class="viz-bars-stage"></div>' +
+            '<div id="vizStepCaption" style="font-size:0.8rem;font-family:var(--mono);color:var(--muted)"></div>' +
+          '</div>' +
+          '<div class="card-panel">' +
+            '<h3><span>📚 Mô phỏng Stack (LIFO) &amp; Queue (FIFO)</span></h3>' +
+            '<div class="btn-bar">' +
+              '<input id="dsValInp" type="text" placeholder="Giá trị (vd: 42)" style="width:120px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-soft);color:var(--ink)">' +
+              '<button type="button" class="btn btn-primary" onclick="dsAction(\'push\')">+ Push / Enqueue</button>' +
+              '<button type="button" class="btn" onclick="dsAction(\'pop\')">↑ Pop (Stack)</button>' +
+              '<button type="button" class="btn" onclick="dsAction(\'dequeue\')">← Dequeue (Queue)</button>' +
+            '</div>' +
+            '<div id="dsStageBox" class="ds-stage"></div>' +
+            '<div id="dsCaption" style="font-size:0.8rem;color:var(--muted)">Thử Push / Pop (LIFO) hoặc Dequeue (FIFO) để thấy sự khác biệt trực quan!</div>' +
+          '</div>' +
+        '</div></div>' +
+
+        // Pane 39: Code Diff Viewer
+        '<div id="anaPane_diff" class="analytics-pane"><div class="card-panel">' +
+          '<h3><span>⚖ So sánh hai phiên bản Code (Diff Viewer)</span><div class="btn-bar"><span class="badge-chip" id="diffStatBadge">+0 · -0</span>' +
+          '<select id="diffModeSel" class="mf-sort" onchange="runCodeDiffViewer()"><option value="unified">Chế độ Unified</option><option value="sbs">Song song (Side-by-Side)</option></select>' +
+          '<button type="button" class="btn btn-primary" onclick="runCodeDiffViewer()">So sánh ngay</button></div></h3>' +
+          '<div class="study-grid">' +
+            '<div class="form-field"><label for="diffOldArea">Bản gốc (Drive / Code A)</label><textarea id="diffOldArea" style="min-height:130px">def greet(name):\n    print("Hello", name)</textarea></div>' +
+            '<div class="form-field"><label for="diffNewArea">Bản mới (Editor / Code B)</label><textarea id="diffNewArea" style="min-height:130px">def greet(name: str) -> str:\n    msg = f"Xin chào {name}!"\n    print(msg)\n    return msg</textarea></div>' +
+          '</div>' +
+          '<div id="diffResultOut" class="diff-out"></div>' +
+        '</div></div>'
+      );
+    }
+
+    // 2. Wrap .studio-split inside #viewCode with Split-Screen README pane (#40) + Diff button
+    const studioSplit = document.querySelector('#viewCode .studio-split');
+    const codePills = document.querySelector('#viewCode .sec-head .filter-pills');
+    if (codePills && !document.getElementById('btnToggleSplit')) {
+      codePills.insertAdjacentHTML('afterbegin',
+        '<button type="button" class="pill-btn" id="btnToggleSplit" onclick="toggleCodeSplitView()">◫ Chia đôi Đề bài</button>' +
+        '<button type="button" class="pill-btn" onclick="openDiffFromCodeStudio()">⚖ So sánh Diff</button>'
+      );
+    }
+    if (studioSplit && !document.getElementById('codeSplitWrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'codeSplitWrap';
+      wrap.className = 'code-split-wrap';
+      const readmePane = document.createElement('div');
+      readmePane.className = 'code-readme-pane';
+      readmePane.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+          '<strong id="splitReadmeTitle" style="font-size:0.86rem">📖 Đề bài tuần</strong>' +
+          '<button type="button" class="btn" onclick="toggleCodeSplitView()">✕</button>' +
+        '</div>' +
+        '<div id="splitReadmeContent" class="md-render-box" style="max-height:none"></div>';
+      studioSplit.parentNode.insertBefore(wrap, studioSplit);
+      wrap.appendChild(readmePane);
+      wrap.appendChild(studioSplit);
+
+      const csWeek = document.getElementById('csWeek');
+      if (csWeek) csWeek.addEventListener('change', () => { if (splitScreenOn) loadSplitReadmeForSelectedWeek(); });
+    }
+
+    // 3. Markdown & PDF Reader Modal (#38)
+    if (!document.getElementById('docReaderBackdrop')) {
+      const m = document.createElement('div');
+      m.innerHTML =
+        '<div class="modal-backdrop" id="docReaderBackdrop" onclick="if(event.target===this) closeDocReaderModal()">' +
+          '<div class="modal-box quiz-box" role="dialog" aria-label="Trình đọc Markdown và PDF">' +
+            '<div class="modal-head"><div><h3 id="docReaderTitle">Trình đọc Tài liệu</h3><small>Đọc Markdown (Marked.js) &amp; xem trước PDF trực tiếp từ Google Drive</small></div>' +
+            '<button type="button" class="chat-icon-btn" onclick="closeDocReaderModal()">✕</button></div>' +
+            '<div class="modal-body">' +
+              '<div style="display:flex;gap:8px;align-items:center"><select id="docFileSel" class="mf-sort" style="flex:1" onchange="loadSelectedDocFile()"></select></div>' +
+              '<div id="docReaderBody"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(m);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDocReaderModal();
+    });
+
+    rebuildVizSteps();
+    renderDsStage();
+    runCodeDiffViewer();
+  }
+
+  PYJ.cardActions.push(function (w) {
+    return '<button type="button" class="btn" onclick="openDocReaderModal(\'' + esc(w.num) + '\')" title="Đọc nhanh README/Notes/PDF ngay trên trang">📖 Đọc</button>';
+  });
+
+  PYJ.on('analyticsTabChanged', function (ev) {
+    if (ev.key === 'algoviz') { renderVizFrame(); renderDsStage(); }
+    if (ev.key === 'diff') runCodeDiffViewer();
+  });
+  PYJ.on('afterBoot', mountStage1D2);
+
+  PYJ.cmdProviders.push(function () {
+    return [
+      { title: 'Mở Trực quan hóa Thuật toán (Bubble/Selection/Quick/Stack/Queue)', tag: 'ALGO', run: () => { switchView('analytics', true); switchAnalyticsSubtab('algoviz'); } },
+      { title: 'Mở So sánh hai phiên bản Code (Diff Viewer)', tag: 'DIFF', run: () => openDiffFromCodeStudio() },
+      { title: 'Bật / Tắt Chia đôi Đề bài & Code Studio (Split Screen)', tag: 'SPLIT', run: () => { switchView('code', true); toggleCodeSplitView(); } },
+      { title: 'Mở Trình đọc Markdown & PDF nhúng (Week 01)', tag: 'DOC', run: () => openDocReaderModal('01') }
     ];
   });
 })();
