@@ -368,6 +368,74 @@ function readDriveFileContent(fileId) {
   };
 }
 
+function getWeekDocs(weekNum) {
+  const pad = String(weekNum || '01').padStart(2, '0');
+  const weekFolder = _findWeekFolder_(pad);
+  const files = [];
+  let readme = null;
+  let notes = null;
+
+  function scanDocs(folder, relPrefix, depth) {
+    if (depth > 1) return;
+    const it = folder.getFiles();
+    while (it.hasNext()) {
+      const f = it.next();
+      const name = f.getName();
+      const lower = name.toLowerCase();
+      const isMd = /\.md$/i.test(name);
+      const isPdf = /\.pdf$/i.test(name);
+      if (!isMd && !isPdf) continue;
+      const id = f.getId();
+      const item = {
+        id: id,
+        name: name,
+        ext: isPdf ? 'pdf' : 'md',
+        folder: relPrefix || '(gốc tuần)',
+        url: f.getUrl(),
+        previewUrl: isPdf ? ('https://drive.google.com/file/d/' + id + '/preview') : ''
+      };
+      files.push(item);
+      if (!relPrefix && lower === 'readme.md' && !readme) {
+        readme = {
+          id: id,
+          name: name,
+          url: f.getUrl(),
+          content: f.getBlob().getDataAsString('UTF-8').slice(0, 60000)
+        };
+      }
+      if (!relPrefix && lower === 'notes.md' && !notes) {
+        notes = {
+          id: id,
+          name: name,
+          url: f.getUrl(),
+          content: f.getBlob().getDataAsString('UTF-8').slice(0, 60000)
+        };
+      }
+    }
+    const subs = folder.getFolders();
+    while (subs.hasNext()) {
+      const s = subs.next();
+      if (/^(__pycache__|\.pytest_cache|solutions)$/i.test(s.getName())) continue;
+      scanDocs(s, relPrefix ? relPrefix + '/' + s.getName() : s.getName(), depth + 1);
+    }
+  }
+
+  scanDocs(weekFolder, '', 0);
+  files.sort(function (a, b) {
+    return (a.folder + '/' + a.name).localeCompare(b.folder + '/' + b.name);
+  });
+
+  return {
+    ok: true,
+    weekNum: pad,
+    folderName: weekFolder.getName(),
+    folderUrl: weekFolder.getUrl(),
+    readme: readme,
+    notes: notes,
+    files: files
+  };
+}
+
 function saveCodeToDrive(weekNum, subFolderName, fileName, content, adminToken) {
   requireAdmin_(adminToken);
 

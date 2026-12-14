@@ -1184,6 +1184,7 @@
       .chat-window { right: 16px; bottom: 76px; }
     }
   </style>
+  <!-- {{MODULES_CSS}} -->
 </head>
 <body>
   <div class="app">
@@ -1891,13 +1892,43 @@
       try { window.sessionStorage.removeItem(key); } catch (_e) {}
     }
 
-    // Trạng thái dùng chung giữa các khối <script>
+    // Trạng thái dùng chung giữa các khối script và hệ thống module mở rộng (Gói 1)
     var STATE = null;
     var statusFilter = 'all';
     var adminSession = { authenticated: false, token: '', user: '', expiresAt: '' };
     var chatMode = 'gemini';
     var chatHistory = [];
     var chatBusy = false;
+    var PYJ_LAST_DRIVE_CODE = '';
+    var PYJ_LAST_DRIVE_FILE = '';
+
+    var PYJ = {
+      views: {},
+      navs: {},
+      hooks: {},
+      weekFilters: [],
+      weekSorter: null,
+      cardBadges: [],
+      cardActions: [],
+      cmdProviders: [],
+      registerView: function (key, viewId, navId) {
+        this.views[key] = viewId;
+        if (navId) this.navs[key] = navId;
+      },
+      on: function (name, fn) {
+        if (!this.hooks[name]) this.hooks[name] = [];
+        this.hooks[name].push(fn);
+      },
+      emit: function (name, payload) {
+        const list = this.hooks[name] || [];
+        for (let i = 0; i < list.length; i++) {
+          try { list[i](payload); } catch (err) { reportRuntimeError('hook:' + name, err); }
+        }
+      },
+      runSafe: function (label, fn) {
+        try { fn(); } catch (err) { reportRuntimeError(label, err); }
+      }
+    };
 
     const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -2207,22 +2238,22 @@
     }
 
     function switchView(name, scrollInto = false) {
-      const views = {
+      const views = Object.assign({
         catalog: 'viewCatalog',
         evidence: 'viewEvidence',
         code: 'viewCode',
         prompt: 'viewPrompt',
         report: 'viewReport',
         contact: 'viewContact'
-      };
-      const navs = {
+      }, PYJ.views);
+      const navs = Object.assign({
         catalog: 'navCatalog',
         evidence: 'navEvidence',
         code: 'navCode',
         prompt: 'navPrompt',
         report: 'navReport',
         contact: 'navContact'
-      };
+      }, PYJ.navs);
       Object.entries(views).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('active', k === name);
@@ -2232,6 +2263,7 @@
         if (el) el.classList.toggle('active', k === name);
       });
       document.getElementById('sidebar').classList.remove('open');
+      PYJ.emit('viewSwitched', { name: name });
       if (scrollInto && views[name]) {
         smoothScrollToEl(document.getElementById(views[name]), 20);
       }
@@ -2247,14 +2279,21 @@
     }
 
     function loadData() {
-      document.getElementById('pillSync').textContent = 'Đang đồng bộ...';
-      document.getElementById('weekGrid').innerHTML = '<div class="state-box">Đang quét thư mục Google Drive qua Apps Script...</div>';
+      const hadCache = Boolean(STATE && STATE._fromCache);
+      document.getElementById('pillSync').textContent = hadCache ? 'Đang cập nhật nền...' : 'Đang đồng bộ...';
+      if (!hadCache) {
+        document.getElementById('weekGrid').innerHTML = '<div class="state-box">Đang quét thư mục Google Drive qua Apps Script...</div>';
+      }
 
       if (typeof google === 'undefined' || !google.script || !google.script.run) {
-        document.getElementById('pillSync').textContent = 'Chế độ xem trước';
-        document.getElementById('weekGrid').innerHTML =
-          '<div class="state-box">Trang này cần chạy qua Google Apps Script Web App để đọc dữ liệu trực tiếp từ <code>Code.gs</code>.</div>';
-        populateWeekSelectors([]);
+        if (!hadCache) {
+          document.getElementById('pillSync').textContent = 'Chế độ xem trước';
+          document.getElementById('weekGrid').innerHTML =
+            '<div class="state-box">Trang này cần chạy qua Google Apps Script Web App để đọc dữ liệu trực tiếp từ <code>Code.gs</code>.</div>';
+          populateWeekSelectors([]);
+        } else {
+          document.getElementById('pillSync').textContent = 'Snapshot Offline';
+        }
         return;
       }
 
@@ -2310,6 +2349,7 @@
       populateWeekSelectors(data.weeks);
       updateChatHeaderSub();
       updateScrollProgress();
+      PYJ.emit('dataLoaded', data);
     }
 
     function onError(err) {
@@ -2386,13 +2426,20 @@
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const phase = document.getElementById('phaseSelect').value;
 
-      const list = STATE.weeks.filter((w) => {
+      let list = STATE.weeks.filter((w) => {
         if (statusFilter === 'done' && w.status !== 'Hoàn thành') return false;
         if (statusFilter === 'other' && w.status === 'Hoàn thành') return false;
         if (phase !== 'all' && w.phase !== phase) return false;
+        for (let i = 0; i < PYJ.weekFilters.length; i++) {
+          if (!PYJ.weekFilters[i](w)) return false;
+        }
         if (!q) return true;
         return `${w.num} week ${w.num} tuần ${w.num} ${w.folderName} ${w.title} ${w.phase} ${w.flow} ${w.note}`.toLowerCase().includes(q);
       });
+
+      if (typeof PYJ.weekSorter === 'function') {
+        list = PYJ.weekSorter(list.slice());
+      }
 
       document.getElementById('catalogHeading').textContent = `Danh sách tuần học (${list.length}/${STATE.weeks.length})`;
 
@@ -2408,6 +2455,13 @@
         const cardCls = `week-card ${isDone ? 'is-done' : (isNext ? 'is-next' : '')}`;
         const tagCls = isDone ? 'tag-done' : (isNext ? 'tag-next' : 'tag-ready');
 
+        const extraBtns = PYJ.cardActions.map((fn) => {
+          try { return fn(w) || ''; } catch (_e) { return ''; }
+        });
+        const extraBadges = PYJ.cardBadges.map((fn) => {
+          try { return fn(w) || ''; } catch (_e) { return ''; }
+        }).filter(Boolean).join('');
+
         const btns = [
           `<a class="btn btn-primary" href="${esc(w.links.folder)}">Mở nguồn ↗</a>`,
           w.links.readme ? `<a class="btn" href="${esc(w.links.readme)}">README</a>` : '',
@@ -2416,13 +2470,14 @@
           w.links.checks ? `<a class="btn" href="${esc(w.links.checks)}">Checks</a>` : '',
           `<button type="button" class="btn" onclick="openCodeForWeek('${esc(w.num)}')">Code ▶</button>`,
           `<button type="button" class="btn" onclick="openPromptForWeek('${esc(w.num)}')">Hỏi AI ✦</button>`,
-          `<button type="button" class="btn" onclick="openQuizModal('${esc(w.num)}')">Trắc nghiệm ✓</button>`
+          `<button type="button" class="btn" onclick="openQuizModal('${esc(w.num)}')">Trắc nghiệm ✓</button>`,
+          ...extraBtns
         ].filter(Boolean).join('');
 
         return `
-          <article class="${cardCls}">
+          <article class="${cardCls}" data-week="${esc(w.num)}">
             <div class="card-thumb">
-              <div class="thumb-top"><span>WEEK ${esc(w.num)}</span><span>✦</span></div>
+              <div class="thumb-top"><span>WEEK ${esc(w.num)}</span><span class="thumb-extra">${extraBadges || '✦'}</span></div>
               <div class="thumb-phase">${esc(w.phase)}</div>
             </div>
             <div class="tag-row">
@@ -2436,6 +2491,7 @@
           </article>
         `;
       }).join('');
+      PYJ.emit('gridRendered', list);
     }
 
     function renderEvidence() {
@@ -2563,6 +2619,13 @@
           tag: 'SOCIAL ↗',
           run: () => window.open(s.url, '_blank')
         });
+      });
+
+      PYJ.cmdProviders.forEach((prov) => {
+        try {
+          const extra = prov();
+          if (Array.isArray(extra)) extra.forEach((it) => items.push(it));
+        } catch (_e) {}
       });
 
       return items;
@@ -2814,6 +2877,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         await py.runPythonAsync('import builtins\nbuiltins.input = lambda prompt="": _js_prompt(str(prompt))');
         await py.runPythonAsync(code);
         if (!out.textContent.trim()) out.textContent = '(Chạy xong — không có output in ra màn hình)';
+        PYJ.emit('codeRun', { mode: 'python' });
       } catch (err) {
         out.textContent += '\n[LỖI] ' + (err && err.message ? err.message : String(err));
       } finally {
@@ -2856,8 +2920,10 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       showToast('Đang tải nội dung file từ Drive...');
       google.script.run
         .withSuccessHandler((res) => {
-          document.getElementById('codeEditor').value = res.content || '';
-          document.getElementById('csFileName').value = res.name || 'demo.py';
+          PYJ_LAST_DRIVE_CODE = res.content || '';
+          PYJ_LAST_DRIVE_FILE = res.name || 'demo.py';
+          document.getElementById('codeEditor').value = PYJ_LAST_DRIVE_CODE;
+          document.getElementById('csFileName').value = PYJ_LAST_DRIVE_FILE;
           const meta = driveFileCache.find((f) => f.id === fileId);
           if (meta) {
             const subSel = document.getElementById('csSubFolder');
@@ -3842,6 +3908,15 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       });
       const score10 = Math.round((correct / total) * 100) / 10;
       saveQuizBestScore(quizState.weekNum, score10);
+      PYJ.emit('quizSubmitted', {
+        weekNum: quizState.weekNum,
+        topic: quizState.topic,
+        score10: score10,
+        correct: correct,
+        total: total,
+        questions: quizState.questions,
+        answers: quizState.answers
+      });
       showToast(`Kết quả Week ${quizState.weekNum}: ${score10}/10 (${correct}/${total} câu đúng)`);
       renderQuiz();
     }
@@ -3992,7 +4067,9 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         ['initEventListeners', initEventListeners],
         ['initAdminSession', initAdminSession],
         ['updateScrollProgress', updateScrollProgress],
-        ['loadData', loadData]
+        ['beforeLoadData', () => PYJ.emit('beforeLoadData')],
+        ['loadData', loadData],
+        ['afterBoot', () => PYJ.emit('afterBoot')]
       ];
       steps.forEach(([name, fn]) => {
         try {
@@ -4002,7 +4079,9 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         }
       });
     }
-
+  </script>
+  <!-- {{MODULES_JS}} -->
+  <script id="pyj-boot">
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootControlCenter);
     } else {
