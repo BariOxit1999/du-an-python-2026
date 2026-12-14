@@ -1,0 +1,160 @@
+/* ===== STAGE 1B: POMODORO, NOTES, PIN, DEADLINES, AUDIO, FILTERS, GOALS, BUGS, QR ===== */
+.multi-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.mf-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mf-sort {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mf-sort option { background: var(--surface); color: var(--ink); }
+
+.note-dot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  margin-left: 4px;
+}
+.btn.pin-active { background: #f59e0b; border-color: #f59e0b; color: #111111; }
+.btn.note-has { border-color: var(--primary); color: var(--primary); }
+
+/* Right Panel Mini Widgets */
+.mini-widget-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mini-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.pomo-display {
+  font-family: var(--mono);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.pomo-mini-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+
+/* Study Hub Tab Layout */
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.study-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.study-pane { display: none; }
+.study-pane.active { display: block; animation: viewReveal 0.24s var(--ease-smooth); }
+
+.goal-bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+.goal-bar-head { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+.goal-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  transition: width 0.35s var(--ease-smooth);
+}
+
+.deadline-item, .bug-item {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.deadline-top, .bug-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.deadline-countdown {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.deadline-countdown.overdue { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
+.bug-code-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.bug-code-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.qr-stage {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.lofi-frame {
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  .study-grid, .bug-code-pair { grid-template-columns: 1fr; }
+}
