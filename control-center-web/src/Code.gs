@@ -1571,3 +1571,386 @@ function deleteAiChatSession(sessionId) {
   }
   return { ok: true, deleted: false };
 }
+
+
+// =============================================================================
+// CHẶNG 2C — GOOGLE WORKSPACE & TỰ ĐỘNG HÓA (#62 - #70)
+// =============================================================================
+const KANBAN_HEADERS = ['TaskId', 'Title', 'Status', 'Week', 'Note', 'UpdatedAt'];
+const RESOURCE_HEADERS = ['Id', 'Title', 'Url', 'Tag', 'Week', 'Note', 'UpdatedAt'];
+
+// --- #62 Kanban Tasks (Sheet Kanban_Tasks) ---
+function getKanbanTasks() {
+  const sh = _getDbSheet_('Kanban_Tasks', KANBAN_HEADERS);
+  if (sh.getLastRow() < 2) {
+    const now = _nowVn_();
+    sh.getRange(2, 1, 3, 6).setValues([
+      ['kb-1', 'Hoàn thiện bài tập & pytest Week 14 OOP', 'done', '14', 'Đã PASS toàn bộ test_bot.py', now],
+      ['kb-2', 'Lập kế hoạch & kiến trúc Capstone Project', 'doing', '15', 'Bám sát FINAL_PROJECT.md', now],
+      ['kb-3', 'Viết AI_USAGE.md & chuẩn bị demo 5–8 phút', 'todo', '15', 'Chuẩn bị slide trình chiếu', now]
+    ]);
+  }
+  return { ok: true, tasks: _readDbObjects_('Kanban_Tasks', KANBAN_HEADERS) };
+}
+
+function saveKanbanTask(taskObj, adminToken) {
+  requireAdmin_(adminToken);
+  const t = taskObj || {};
+  const id = String(t.TaskId || t.id || ('kb-' + Date.now())).trim();
+  const title = String(t.Title || t.title || '').trim();
+  if (!title) throw new Error('Tiêu đề thẻ Kanban không được trống.');
+  const status = ['todo', 'doing', 'done'].indexOf(String(t.Status || t.status)) !== -1 ? String(t.Status || t.status) : 'todo';
+  const week = String(t.Week || t.week || '15').padStart(2, '0');
+  const note = String(t.Note || t.note || '').trim().slice(0, 500);
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Kanban_Tasks', KANBAN_HEADERS);
+  const rows = _readDbObjects_('Kanban_Tasks', KANBAN_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].TaskId) === id) {
+      sh.getRange(rows[i]._rowIndex, 1, 1, 6).setValues([[id, title, status, week, note, now]]);
+      return { ok: true, id: id, action: 'updated' };
+    }
+  }
+  sh.appendRow([id, title, status, week, note, now]);
+  return { ok: true, id: id, action: 'created' };
+}
+
+function deleteKanbanTask(taskId, adminToken) {
+  requireAdmin_(adminToken);
+  const id = String(taskId || '').trim();
+  const sh = _getDbSheet_('Kanban_Tasks', KANBAN_HEADERS);
+  const rows = _readDbObjects_('Kanban_Tasks', KANBAN_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].TaskId) === id) {
+      sh.deleteRow(rows[i]._rowIndex);
+      return { ok: true, deleted: true };
+    }
+  }
+  return { ok: true, deleted: false };
+}
+
+// --- #63 Google Calendar Study Event ---
+function createStudyCalendarEvent(title, startIso, durationMin, note, adminToken) {
+  requireAdmin_(adminToken);
+  const cleanTitle = String(title || '').trim();
+  if (!cleanTitle) throw new Error('Tiêu đề lịch học không được trống.');
+  const start = new Date(String(startIso || ''));
+  if (isNaN(start.getTime())) throw new Error('Thời gian bắt đầu không hợp lệ.');
+  const mins = Math.max(15, Math.min(480, parseInt(durationMin, 10) || 60));
+  const end = new Date(start.getTime() + mins * 60000);
+
+  const cal = CalendarApp.getDefaultCalendar();
+  const ev = cal.createEvent(cleanTitle, start, end, {
+    description: String(note || 'Lịch ôn bài tạo từ Python Journey Control Center') + '\nGitHub: ' + GITHUB_REPO_URL
+  });
+  _writeAuditLog_('CALENDAR_EVENT', 'admin', cleanTitle + ' (' + mins + 'p)');
+  return {
+    ok: true,
+    id: ev.getId(),
+    title: cleanTitle,
+    startStr: Utilities.formatDate(start, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
+    calendarUrl: 'https://calendar.google.com/calendar/u/0/r'
+  };
+}
+
+// --- #64 Drag & Drop File Upload to Drive (< 8MB) ---
+function uploadFileToWeekDrive(weekNum, subFolder, fileName, mimeType, base64Data, adminToken) {
+  requireAdmin_(adminToken);
+  const cleanName = String(fileName || '').trim().replace(/[\\/:*?"<>|]/g, '');
+  if (!cleanName) throw new Error('Tên tệp không hợp lệ.');
+  if (!base64Data) throw new Error('Dữ liệu tệp trống.');
+
+  const bytes = Utilities.base64Decode(String(base64Data));
+  if (bytes.length > 8.5 * 1024 * 1024) {
+    throw new Error('Tệp vượt quá giới hạn 8MB.');
+  }
+
+  const weekFolder = _findWeekFolder_(weekNum);
+  let targetFolder = weekFolder;
+  const subClean = String(subFolder || '').trim();
+  if (subClean && subClean !== '(gốc tuần)') {
+    const parts = subClean.split('/').filter(Boolean);
+    for (let i = 0; i < parts.length; i++) {
+      const it = targetFolder.getFoldersByName(parts[i]);
+      targetFolder = it.hasNext() ? it.next() : targetFolder.createFolder(parts[i]);
+    }
+  }
+
+  const blob = Utilities.newBlob(bytes, String(mimeType || 'application/octet-stream'), cleanName);
+  const file = targetFolder.createFile(blob);
+  _writeAuditLog_('UPLOAD_FILE', 'admin', 'Week ' + String(weekNum).padStart(2, '0') + '/' + (subClean || '(gốc)') + '/' + cleanName + ' (' + bytes.length + 'B)');
+
+  return {
+    ok: true,
+    id: file.getId(),
+    name: file.getName(),
+    size: bytes.length,
+    url: file.getUrl()
+  };
+}
+
+// --- #65 Admin Drive File Operations (Rename / Create SubFolder / Trash) ---
+function renameDriveFile(fileId, newName, adminToken) {
+  requireAdmin_(adminToken);
+  const clean = String(newName || '').trim().replace(/[\\/:*?"<>|]/g, '');
+  if (!fileId || !clean) throw new Error('Thiếu fileId hoặc tên mới.');
+  const file = DriveApp.getFileById(fileId);
+  const oldName = file.getName();
+  file.setName(clean);
+  _writeAuditLog_('RENAME_FILE', 'admin', oldName + ' → ' + clean);
+  return { ok: true, id: file.getId(), oldName: oldName, name: clean };
+}
+
+function createWeekSubFolder(weekNum, folderName, adminToken) {
+  requireAdmin_(adminToken);
+  const clean = String(folderName || '').trim().replace(/[\\/:*?"<>|]/g, '');
+  if (!clean) throw new Error('Tên thư mục mới không hợp lệ.');
+  const weekFolder = _findWeekFolder_(weekNum);
+  const exist = weekFolder.getFoldersByName(clean);
+  const sub = exist.hasNext() ? exist.next() : weekFolder.createFolder(clean);
+  _writeAuditLog_('CREATE_FOLDER', 'admin', 'Week ' + String(weekNum).padStart(2, '0') + '/' + clean);
+  return { ok: true, id: sub.getId(), name: sub.getName(), url: sub.getUrl() };
+}
+
+function trashDriveFile(fileId, adminToken) {
+  requireAdmin_(adminToken);
+  if (!fileId) throw new Error('Thiếu fileId.');
+  const file = DriveApp.getFileById(fileId);
+  const name = file.getName();
+  file.setTrashed(true);
+  _writeAuditLog_('TRASH_FILE', 'admin', 'Chuyển vào thùng rác: ' + name);
+  return { ok: true, name: name };
+}
+
+// --- #66 Formal Google Docs Progress Report ---
+function exportGoogleDocsReport(adminToken) {
+  requireAdmin_(adminToken);
+  const data = getControlCenterData();
+  const title = 'Python_Journey_2026_Report_' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd_HHmm');
+  const doc = DocumentApp.create(title);
+  const body = doc.getBody();
+
+  body.appendParagraph('BÁO CÁO TIẾN ĐỘ HỌC TẬP PYTHON JOURNEY 2026')
+    .setHeading(DocumentApp.ParagraphHeading.HEADING1)
+    .setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+
+  body.appendParagraph(
+    'Sinh viên: Trần Ngọc Bảo | Kho nguồn: ' + data.rootName +
+    ' | Hoàn thành: ' + data.doneCount + '/' + data.totalWeeks + ' tuần | Đồng bộ lúc: ' + data.checkedAt
+  ).setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+  body.appendParagraph('GitHub Repository: ' + GITHUB_REPO_URL);
+  body.appendParagraph('');
+
+  const tableData = [['Tuần', 'Giai đoạn', 'Chủ đề', 'Trạng thái', 'Ghi chú kiểm chứng']];
+  data.weeks.forEach(function (w) {
+    tableData.push(['Week ' + w.num, w.phase, w.title, w.status, w.note]);
+  });
+  const table = body.appendTable(tableData);
+  const hdrRow = table.getRow(0);
+  for (let c = 0; c < hdrRow.getNumCells(); c++) {
+    hdrRow.getCell(c).setBackgroundColor('#1e293b').editAsText().setForegroundColor('#ffffff').setBold(true);
+  }
+
+  doc.saveAndClose();
+  _writeAuditLog_('EXPORT_DOCS', 'admin', title);
+  return { ok: true, name: title, url: doc.getUrl(), updatedAt: data.checkedAt };
+}
+
+// --- #67 Discord / Telegram Webhook Notifications ---
+function _sendWebhookNotice_(title, message) {
+  const results = { discord: 'not_configured', telegram: 'not_configured' };
+  const discordUrl = _getScriptProp_('DISCORD_WEBHOOK_URL', '');
+  if (discordUrl) {
+    try {
+      const r = UrlFetchApp.fetch(discordUrl, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify({ content: '**' + String(title) + '**\n' + String(message) }),
+        muteHttpExceptions: true
+      });
+      results.discord = r.getResponseCode() < 300 ? 'sent' : ('http_' + r.getResponseCode());
+    } catch (e) {
+      results.discord = 'error';
+    }
+  }
+
+  const tgToken = _getScriptProp_('TELEGRAM_BOT_TOKEN', '');
+  const tgChat = _getScriptProp_('TELEGRAM_CHAT_ID', '');
+  if (tgToken && tgChat) {
+    try {
+      const r2 = UrlFetchApp.fetch('https://api.telegram.org/bot' + tgToken + '/sendMessage', {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify({ chat_id: tgChat, text: String(title) + '\n' + String(message) }),
+        muteHttpExceptions: true
+      });
+      results.telegram = r2.getResponseCode() < 300 ? 'sent' : ('http_' + r2.getResponseCode());
+    } catch (e) {
+      results.telegram = 'error';
+    }
+  }
+  return results;
+}
+
+function testWebhookNotice(adminToken) {
+  requireAdmin_(adminToken);
+  const res = _sendWebhookNotice_(
+    '🔔 Test Webhook — Python Journey 2026',
+    'Kết nối thông báo tức thì từ Single Control Center hoạt động tốt lúc ' + _nowVn_()
+  );
+  _writeAuditLog_('WEBHOOK_TEST', 'admin', JSON.stringify(res));
+  return { ok: true, results: res };
+}
+
+// --- #68 Weekly Digest Email + Time-driven Sunday Trigger ---
+function sendWeeklyDigestEmail() {
+  const recipient = _getContactRecipient_();
+  if (!recipient) throw new Error('Chưa cấu hình CONTACT_EMAIL hoặc email chủ dự án.');
+  const data = getControlCenterData();
+  const pct = data.totalWeeks ? Math.round((data.doneCount / data.totalWeeks) * 100) : 0;
+  const lines = [
+    'BÁO CÁO TIẾN ĐỘ ĐỊNH KỲ — PYTHON JOURNEY 2026',
+    'Thời gian: ' + data.checkedAt,
+    'Tiến độ: ' + data.doneCount + '/' + data.totalWeeks + ' tuần (' + pct + '%)',
+    'GitHub: ' + GITHUB_REPO_URL,
+    '------------------------------------------------------------'
+  ];
+  data.weeks.forEach(function (w) {
+    lines.push('- Week ' + w.num + ' [' + w.status + ']: ' + w.title + ' — ' + w.note);
+  });
+
+  MailApp.sendEmail({
+    to: recipient,
+    subject: '[Python Journey 2026] Báo cáo tiến độ định kỳ (' + data.doneCount + '/' + data.totalWeeks + ' tuần)',
+    body: lines.join('\n'),
+    name: 'Python Journey Weekly Digest'
+  });
+  _writeAuditLog_('WEEKLY_DIGEST', 'trigger', 'Gửi báo cáo định kỳ (' + data.doneCount + '/' + data.totalWeeks + ')');
+  return { ok: true, sentAt: data.checkedAt, toMasked: _maskEmail_(recipient) };
+}
+
+function getWeeklyTriggerStatus(adminToken) {
+  requireAdmin_(adminToken);
+  const triggers = ScriptApp.getProjectTriggers();
+  const active = triggers.some(function (t) { return t.getHandlerFunction() === 'sendWeeklyDigestEmail'; });
+  return { ok: true, enabled: active };
+}
+
+function toggleWeeklyEmailTrigger(enable, adminToken) {
+  requireAdmin_(adminToken);
+  const triggers = ScriptApp.getProjectTriggers();
+  triggers.forEach(function (t) {
+    if (t.getHandlerFunction() === 'sendWeeklyDigestEmail') {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+  if (enable) {
+    ScriptApp.newTrigger('sendWeeklyDigestEmail')
+      .timeBased()
+      .onWeekDay(ScriptApp.WeekDay.SUNDAY)
+      .atHour(20)
+      .create();
+  }
+  _writeAuditLog_('TOGGLE_TRIGGER', 'admin', enable ? 'Bật báo cáo định kỳ Chủ nhật 20:00' : 'Tắt báo cáo định kỳ');
+  return { ok: true, enabled: Boolean(enable), message: enable ? 'Đã bật Trigger gửi báo cáo mỗi Chủ nhật lúc 20:00.' : 'Đã tắt Trigger báo cáo định kỳ.' };
+}
+
+function runWeeklyDigestNow(adminToken) {
+  requireAdmin_(adminToken);
+  return sendWeeklyDigestEmail();
+}
+
+// --- #69 Resource Hub (Sheet Resource_Hub) ---
+function getResources() {
+  const sh = _getDbSheet_('Resource_Hub', RESOURCE_HEADERS);
+  if (sh.getLastRow() < 2) {
+    const now = _nowVn_();
+    sh.getRange(2, 1, 4, 7).setValues([
+      ['res-1', 'Tài liệu Python 3.12 chính thức', 'https://docs.python.org/3/', 'Docs', '01', 'Tra cứu chuẩn thư viện chuẩn Python', now],
+      ['res-2', 'Pytest Documentation', 'https://docs.pytest.org/', 'Testing', '12', 'Viết unit test, fixtures và pytest.raises', now],
+      ['res-3', 'Regex101 — Học & thử Regex', 'https://regex101.com/', 'Regex', '04', 'Giải thích trực quan từng token biểu thức chính quy', now],
+      ['res-4', 'Google AI Studio (Gemini API)', 'https://aistudio.google.com/', 'AI', '15', 'Lấy khóa API và thử prompt miễn phí', now]
+    ]);
+  }
+  return { ok: true, items: _readDbObjects_('Resource_Hub', RESOURCE_HEADERS) };
+}
+
+function saveResourceItem(item, adminToken) {
+  requireAdmin_(adminToken);
+  const r = item || {};
+  const id = String(r.Id || r.id || ('res-' + Date.now())).trim();
+  const title = String(r.Title || r.title || '').trim();
+  const url = String(r.Url || r.url || '').trim();
+  if (!title || !/^https?:\/\//i.test(url)) throw new Error('Cần nhập Tiêu đề và URL bắt đầu bằng http:// hoặc https://');
+  const tag = String(r.Tag || r.tag || 'Tài liệu').trim();
+  const week = String(r.Week || r.week || '01').padStart(2, '0');
+  const note = String(r.Note || r.note || '').trim().slice(0, 400);
+  const now = _nowVn_();
+
+  const sh = _getDbSheet_('Resource_Hub', RESOURCE_HEADERS);
+  const rows = _readDbObjects_('Resource_Hub', RESOURCE_HEADERS);
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i].Id) === id) {
+      sh.getRange(rows[i]._rowIndex, 1, 1, 7).setValues([[id, title, url, tag, week, note, now]]);
+      return { ok: true, id: id, action: 'updated' };
+    }
+  }
+  sh.appendRow([id, title, url, tag, week, note, now]);
+  return { ok: true, id: id, action: 'created' };
+}
+
+function deleteResourceItem(id, adminToken) {
+  requireAdmin_(adminToken);
+  const cleanId = String(id || '').trim();
+  const sh = _getDbSheet_('Resource_Hub', RESOURCE_HEADERS);
+  const rows = _readDbObjects_('Resource_Hub', RESOURCE_HEADERS);
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i].Id) === cleanId) {
+      sh.deleteRow(rows[i]._rowIndex);
+      return { ok: true, deleted: true };
+    }
+  }
+  return { ok: true, deleted: false };
+}
+
+// --- #70 Auto Snapshot Backup to Drive (_backups/backup_YYYYMMDD_HHmm.json) ---
+function backupSnapshotToDrive(adminToken) {
+  requireAdmin_(adminToken);
+  const root = DriveApp.getFolderById(_getRootFolderId_());
+  const exist = root.getFoldersByName('_backups');
+  const backupFolder = exist.hasNext() ? exist.next() : root.createFolder('_backups');
+
+  const data = getControlCenterData();
+  const dbDump = {};
+  try {
+    const ss = _getAppDatabaseSpreadsheet_();
+    ss.getSheets().forEach(function (sh) {
+      const name = sh.getName();
+      const lastR = sh.getLastRow();
+      const lastC = sh.getLastColumn();
+      if (lastR > 0 && lastC > 0) {
+        dbDump[name] = sh.getRange(1, 1, Math.min(lastR, 500), lastC).getValues();
+      }
+    });
+  } catch (e) {}
+
+  const payload = {
+    app: 'Python Journey Control Center',
+    backedUpAt: _nowVn_(),
+    controlCenter: data,
+    databaseSheets: dbDump
+  };
+  const fileName = 'backup_' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd_HHmm') + '.json';
+  const jsonText = JSON.stringify(payload, null, 2);
+  const file = backupFolder.createFile(fileName, jsonText, MimeType.PLAIN_TEXT);
+  _writeAuditLog_('BACKUP_DRIVE', 'admin', '_backups/' + fileName + ' (' + jsonText.length + 'B)');
+
+  return {
+    ok: true,
+    name: fileName,
+    url: file.getUrl(),
+    folderUrl: backupFolder.getUrl(),
+    sizeBytes: jsonText.length
+  };
+}

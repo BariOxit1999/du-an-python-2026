@@ -1,0 +1,88 @@
+/* ===== STAGE 2C: AI CONFIG, KANBAN DRAG-DROP, UPLOAD DROPZONE, RESOURCE HUB ===== */
+.ws-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ws-pane { display: none; }
+.ws-pane.active { display: block; animation: viewReveal 0.24s var(--ease-smooth); }
+
+.ai-cfg-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 0.78rem;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.kanban-col {
+  background: var(--surface-soft);
+  border: 2px dashed var(--border);
+  border-radius: 18px;
+  padding: 12px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.kanban-col.drag-over { border-color: var(--primary); background: var(--primary-soft); }
+.kanban-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.kanban-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+}
+.kanban-card:active { cursor: grabbing; opacity: 0.75; }
+
+.upload-dropzone {
+  border: 2px dashed var(--primary);
+  background: var(--primary-soft);
+  border-radius: 18px;
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.upload-dropzone.drag-over { transform: scale(1.01); opacity: 0.9; }
+
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.res-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 980px) {
+  .kanban-board { grid-template-columns: 1fr; }
+}
