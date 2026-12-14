@@ -31,7 +31,7 @@
     const totalQty = cart.reduce((s, x) => s + (parseInt(x.qty, 10) || 1), 0);
     const navCnt = document.getElementById('navShopCartCnt');
     const tabCnt = document.getElementById('shopCartTabCnt');
-    if (navCnt) navCnt.textContent = totalQty > 0 ? ('🛒' + totalQty) : '2D';
+    if (navCnt) navCnt.textContent = totalQty > 0 ? String(totalQty) : '';
     if (tabCnt) tabCnt.textContent = String(totalQty);
   }
 
@@ -425,7 +425,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navShop';
       btn.setAttribute('onclick', "switchView('shop')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Tài nguyên &amp; Shop</span><span class="nav-count" id="navShopCartCnt">2D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Tài nguyên &amp; Shop</span><span class="nav-count" id="navShopCartCnt"></span>';
       navGroup.appendChild(btn);
     }
 

@@ -589,7 +589,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navDevOps';
       btn.setAttribute('onclick', "switchView('devops')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>GitHub &amp; Hệ thống</span><span class="nav-count">2A</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>GitHub &amp; Hệ thống</span>';
       navGroup.appendChild(btn);
     }
 

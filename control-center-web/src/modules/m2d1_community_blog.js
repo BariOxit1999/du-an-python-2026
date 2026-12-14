@@ -651,7 +651,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navCommunity';
       btn.setAttribute('onclick', "switchView('community')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Cộng đồng &amp; Blog</span><span class="nav-count">2D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Cộng đồng &amp; Blog</span>';
       navGroup.appendChild(btn);
     }
 

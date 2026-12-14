@@ -2498,172 +2498,985 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   .cart-row { grid-template-columns: 1fr auto; }
 }
   </style>
+  <style id="pyj-css-z_workspace_shell">
+/* ==========================================================================
+   VS CODE + NOTION + LINEAR WORKSPACE SHELL REDESIGN
+   100% tương thích 26+ bộ Theme thông qua biến CSS cốt lõi
+   ========================================================================== */
+
+:root {
+  --ws-topbar-h: 52px;
+  --ws-ab-w: 54px;
+  --ws-sb-w: 220px;
+  --ws-rp-w: 320px;
+}
+
+/* Reset old 3-column boxed .app into clean full-viewport workbench */
+.app {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: var(--bg);
+}
+
+/* ========== A. SINGLE-LINE TOP BAR (52px, flex-wrap: nowrap) ========== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 140;
+  height: var(--ws-topbar-h);
+  min-height: var(--ws-topbar-h);
+  max-height: var(--ws-topbar-h);
+  width: 100%;
+  padding: 0 14px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.tb-left, .tb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.tb-left { min-width: 0; flex-shrink: 1; }
+.tb-center {
+  flex: 1 1 260px;
+  max-width: 440px;
+  min-width: 120px;
+  display: flex;
+  justify-content: center;
+}
+
+.tb-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-breadcrumb .bc-ws { color: var(--muted); font-weight: 600; }
+.tb-breadcrumb .bc-sep { color: var(--muted); opacity: 0.55; }
+.tb-breadcrumb .bc-view {
+  color: var(--ink);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-trigger-bar {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.cmd-trigger-bar span {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-trigger-bar:hover {
+  border-color: var(--primary);
+  color: var(--ink);
+  background: var(--surface);
+}
+.cmd-trigger-bar .cmd-kbd {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.tb-icon-btn, .tb-btn {
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.tb-icon-btn { width: 34px; padding: 0; }
+.tb-btn { padding: 0 11px; }
+.tb-icon-btn:hover, .tb-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface);
+}
+.tb-btn.active, .tb-icon-btn.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.tb-btn.admin-pill {
+  padding: 0 11px;
+  font-weight: 700;
+}
+.tb-btn.admin-pill.is-admin {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.tb-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+.tb-sync-dot.synced { background: #22c55e; }
+.tb-sync-dot.err { background: #ef4444; }
+
+/* ========== B. WORKBENCH (ACTIVITY BAR + SIDEBAR + MAIN + RIGHT PANEL) ========== */
+.workbench {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - var(--ws-topbar-h));
+  width: 100%;
+  position: relative;
+  align-items: stretch;
+}
+
+/* Activity Bar (54px fixed-width left rail) */
+.activity-bar {
+  width: var(--ws-ab-w);
+  flex: 0 0 var(--ws-ab-w);
+  position: sticky;
+  top: var(--ws-topbar-h);
+  height: calc(100vh - var(--ws-topbar-h));
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 6px;
+  z-index: 120;
+}
+.ab-brand {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.ab-main, .ab-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.ab-bottom { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
+
+.ab-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.ab-btn:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.ab-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--border);
+}
+.ab-btn.active::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--primary);
+}
+/* Clean hover tooltip on Activity Bar */
+.ab-btn[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 260;
+  box-shadow: var(--shadow);
+}
+
+/* Collapsible Left Secondary Sidebar (220px) */
+.sidebar {
+  width: var(--ws-sb-w) !important;
+  flex: 0 0 var(--ws-sb-w);
+  position: sticky !important;
+  top: var(--ws-topbar-h) !important;
+  height: calc(100vh - var(--ws-topbar-h)) !important;
+  background: var(--surface) !important;
+  border: none !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden;
+  transition: width 0.2s var(--ease-smooth), flex-basis 0.2s var(--ease-smooth), opacity 0.16s;
+  z-index: 110;
+}
+body.sb-collapsed .sidebar {
+  width: 0 !important;
+  flex-basis: 0 !important;
+  border-right-width: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sb-header {
+  height: 42px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sb-ws-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-collapse-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.sb-collapse-btn:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.sb-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sb-dynamic-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sb-group-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 2px 10px 4px;
+}
+.sb-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar .nav-btn {
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  gap: 8px;
+  transform: none !important;
+}
+.sidebar .nav-btn:hover {
+  background: var(--surface-soft) !important;
+}
+.sidebar .nav-btn.active {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-weight: 700 !important;
+}
+.sidebar .nav-section-title {
+  font-size: 0.68rem !important;
+  padding: 2px 10px 4px !important;
+  margin-bottom: 2px !important;
+}
+
+/* ========== C. MAIN CANVAS (GENEROUS BREATHING ROOM + CONTEXTUAL HERO) ========== */
+.main-col {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 22px 28px 56px !important;
+  gap: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--bg);
+}
+
+/* Readable measure max-width 1280px for standard views; 100% full width for Code Studio & Evidence Desk */
+.main-col > .catalog-hero-zone,
+.main-col > .view {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.main-col > #viewCode,
+.main-col > #viewEvidence {
+  max-width: 100% !important;
+}
+
+/* Contextual Hero: ONLY visible on Danh mục tuần (data-view="catalog") */
+.catalog-hero-zone {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+body[data-view="catalog"] .catalog-hero-zone {
+  display: flex;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero-collapse-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--primary-fg);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-collapse-btn:hover { background: rgba(0, 0, 0, 0.3); }
+
+.hero-collapsed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.catalog-hero-zone.hero-minimized #catalogHeroBanner { display: none; }
+.catalog-hero-zone.hero-minimized #heroCollapsedBar { display: flex !important; }
+
+/* Catalog inline toolbar (Search + Phase Filter moved off Top Bar) */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.catalog-toolbar .search-wrap {
+  flex: 1 1 260px;
+  min-width: 200px;
+  padding: 3px 14px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.catalog-toolbar .phase-select {
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ========== D. RIGHT SECONDARY SIDE BAR (VS CODE STYLE, 320px, 3 TABS) ========== */
+.right-panel {
+  width: var(--ws-rp-w) !important;
+  flex: 0 0 var(--ws-rp-w);
+  position: sticky !important;
+  top: var(--ws-topbar-h) !important;
+  height: calc(100vh - var(--ws-topbar-h)) !important;
+  background: var(--surface) !important;
+  border: none !important;
+  border-left: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden;
+  transition: width 0.22s var(--ease-smooth), flex-basis 0.22s var(--ease-smooth), opacity 0.16s;
+  z-index: 110;
+}
+body.rp-collapsed .right-panel {
+  width: 0 !important;
+  flex-basis: 0 !important;
+  border-left-width: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rp-header {
+  height: 42px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.rp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.rp-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.rp-tab:hover { background: var(--surface-soft); color: var(--ink); }
+.rp-tab.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.rp-pane {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  flex-direction: column;
+  gap: 14px;
+}
+.rp-pane.active { display: flex; }
+.rp-pane-copilot {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Docked AI Copilot inside Right Panel — NEVER overlaps page content */
+.chat-window.docked-copilot {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  z-index: 1 !important;
+}
+.chat-window.docked-copilot .chat-header {
+  padding: 10px 12px;
+  border-radius: 0;
+}
+.chat-window.docked-copilot .chat-messages {
+  padding: 12px;
+}
+.chat-window.docked-copilot .chat-input-bar {
+  padding: 9px 10px;
+  gap: 6px;
+}
+.chat-window.docked-copilot .chat-input-bar input {
+  min-width: 0;
+  padding: 7px 11px;
+  font-size: 0.8rem;
+}
+.chat-window.docked-copilot .chat-chips {
+  padding: 7px 10px;
+  gap: 5px;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+}
+.chat-window.docked-copilot .chat-chip {
+  padding: 3px 8px;
+  font-size: 0.7rem;
+}
+
+.rp-quick-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 8px 10px;
+  resize: vertical;
+  min-height: 84px;
+}
+.rp-quick-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.rp-rail-slot { display: flex; flex-direction: column; gap: 8px; }
+
+/* ========== E. UNIFIED SETTINGS MODAL & CLEAN ZEN MODE ========== */
+.settings-modal-box {
+  max-width: 560px !important;
+  color: var(--ink);
+}
+.settings-modal-body {
+  max-height: 76vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ink);
+}
+.settings-section {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+}
+.settings-section strong,
+.settings-section summary {
+  color: var(--ink);
+}
+
+/* Zen / Focus Mode: hide Activity Bar, Left Sidebar, and Right Panel */
+body.zen-mode .activity-bar,
+body.zen-mode .sidebar,
+body.zen-mode .right-panel {
+  display: none !important;
+}
+body.zen-mode .app {
+  max-width: none !important;
+}
+body.zen-mode .main-col {
+  padding: 24px 32px 60px !important;
+}
+
+/* ========== F. REMOVE FLOATING CLUTTER & SUBTLE BACK-TO-TOP ========== */
+#floatingContactDock,
+.contact-dock {
+  display: none !important;
+}
+
+.elevator-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 105;
+  pointer-events: none;
+}
+.back-to-top-btn {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 0.88rem !important;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.22s var(--ease-smooth), background 0.18s, color 0.18s;
+}
+.back-to-top-btn.visible {
+  opacity: 0.9;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top-btn.visible:hover { opacity: 1; }
+/* Offset back-to-top left of Right Panel when Right Panel is open on desktop */
+body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
+  right: calc(var(--ws-rp-w) + 16px);
+}
+
+/* Notification Panel sits crisply below 52px top-bar */
+.notif-panel {
+  top: calc(var(--ws-topbar-h) + 8px) !important;
+  right: 14px !important;
+}
+
+/* Mobile Drawer Backdrop */
+.ws-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: var(--ws-topbar-h) 0 0 0;
+  background: rgba(8, 10, 18, 0.45);
+  z-index: 125;
+}
+.ws-drawer-backdrop.open { display: block; }
+
+/* ========== RESPONSIVE BREAKPOINTS (1440px · 1280px · 768px) ========== */
+@media (max-width: 1365px) {
+  .main-col { padding: 18px 20px 52px !important; }
+  /* Right panel overlays cleanly when opened on medium/small viewports so center isn't squished */
+  .right-panel {
+    position: fixed !important;
+    right: 0 !important;
+    top: var(--ws-topbar-h) !important;
+    height: calc(100vh - var(--ws-topbar-h)) !important;
+    z-index: 135 !important;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22) !important;
+  }
+  body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
+    right: 16px;
+  }
+}
+
+@media (max-width: 960px) {
+  .top-bar { padding: 0 10px; gap: 6px; }
+  .tb-breadcrumb .bc-ws,
+  .tb-breadcrumb .bc-sep { display: none; }
+  .tb-label-md { display: none; }
+  .tb-btn { padding: 0 9px; font-size: 0.75rem; }
+  .cmd-trigger-bar .cmd-kbd { display: none; }
+  .tb-center { max-width: 240px; min-width: 100px; }
+
+  /* Left Sidebar slides over canvas cleanly on tablet/mobile */
+  .sidebar {
+    position: fixed !important;
+    left: var(--ws-ab-w) !important;
+    top: var(--ws-topbar-h) !important;
+    height: calc(100vh - var(--ws-topbar-h)) !important;
+    z-index: 135 !important;
+    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.22) !important;
+  }
+  body.sb-collapsed .sidebar {
+    left: calc(var(--ws-ab-w) - 240px) !important;
+  }
+  .main-col { padding: 14px 14px 56px !important; }
+  .week-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; }
+  .stat-pills { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .stat-pill { padding: 11px 12px !important; }
+}
+
+@media (max-width: 640px) {
+  .stat-pills { grid-template-columns: 1fr !important; }
+  .tb-breadcrumb { display: none; }
+  #syncBtnLabel { display: none; }
+  .tb-sync-btn { width: 34px; padding: 0; }
+  .activity-bar { width: 46px; flex-basis: 46px; }
+  :root { --ws-ab-w: 46px; --ws-rp-w: min(320px, 92vw); }
+}
+  </style>
 </head>
-<body>
-  <div class="app">
-    <!-- ========== LEFT SIDEBAR ========== -->
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" id="brandDriveLink" href="https://drive.google.com/">
-        <div class="brand-icon">✦</div>
-        <div>
-          <div class="brand-name">PYTHON JOURNEY</div>
-          <div class="brand-sub">Single Control Center</div>
-        </div>
-      </a>
-
-      <div>
-        <div class="nav-section-title">Điều hành</div>
-        <div class="nav-group">
-          <button class="nav-btn active" id="navCatalog" onclick="switchView('catalog')">
-            <span class="nav-left"><span class="nav-dot"></span>Danh mục tuần</span>
-          </button>
-          <button class="nav-btn" id="navEvidence" onclick="switchView('evidence')">
-            <span class="nav-left"><span class="nav-dot"></span>Evidence Desk</span>
-          </button>
-          <button class="nav-btn" id="navCode" onclick="switchView('code')">
-            <span class="nav-left"><span class="nav-dot"></span>Code Studio</span>
-            <span class="nav-count">Run</span>
-          </button>
-          <button class="nav-btn" id="navPrompt" onclick="switchView('prompt')">
-            <span class="nav-left"><span class="nav-dot"></span>Tạo Prompt AI</span>
-            <span class="nav-count">Copy</span>
-          </button>
-          <button class="nav-btn" id="navReport" onclick="switchView('report')">
-            <span class="nav-left"><span class="nav-dot"></span>Báo cáo &amp; Xuất</span>
-            <span class="nav-count">XLSX</span>
-          </button>
-          <button class="nav-btn" id="navContact" onclick="switchView('contact')">
-            <span class="nav-left"><span class="nav-dot"></span>Liên hệ Gmail</span>
-            <span class="nav-count">Mail</span>
-          </button>
+<body data-view="catalog">
+  <div class="app" id="appShell">
+    <!-- ========== FULL-WIDTH SINGLE-LINE TOP BAR (52px) ========== -->
+    <header class="top-bar" id="wsTopBar" role="banner">
+      <div class="tb-left">
+        <button type="button" class="tb-icon-btn" id="btnToggleLeftSidebar" onclick="toggleLeftSidebar()" title="Đóng / mở Sidebar trái (Ctrl + B)" aria-label="Đóng mở Sidebar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="tb-breadcrumb" id="wsBreadcrumb" aria-label="Vị trí hiện tại">
+          <span class="bc-ws" id="bcWorkspace">Lộ trình</span>
+          <span class="bc-sep">/</span>
+          <strong class="bc-view" id="bcView">Danh mục tuần</strong>
         </div>
       </div>
 
-      <div>
-        <div class="nav-section-title">Trạng thái</div>
-        <div class="nav-group">
-          <button class="nav-btn active" data-filter="all" onclick="setStatusFilter('all')">
-            <span class="nav-left"><span class="nav-dot"></span>Tất cả tuần</span>
-            <span class="nav-count" id="cntAll">0</span>
-          </button>
-          <button class="nav-btn" data-filter="done" onclick="setStatusFilter('done')">
-            <span class="nav-left"><span class="nav-dot"></span>Đã hoàn thành</span>
-            <span class="nav-count" id="cntDone">0</span>
-          </button>
-          <button class="nav-btn" data-filter="other" onclick="setStatusFilter('other')">
-            <span class="nav-left"><span class="nav-dot"></span>Sẵn sàng / Kế tiếp</span>
-            <span class="nav-count" id="cntOther">0</span>
-          </button>
-        </div>
+      <div class="tb-center">
+        <button type="button" class="cmd-trigger-bar" id="cmdTriggerBar" onclick="openCmdPalette()" title="Mở Command Palette (Ctrl + K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span id="cmdTriggerText">Tìm tuần, tính năng hoặc lệnh...</span>
+          <kbd class="cmd-kbd">Ctrl + K</kbd>
+        </button>
       </div>
 
-      <div>
-        <div class="nav-section-title">Nguồn Google Drive</div>
-        <div class="nav-group">
-          <a class="nav-btn" id="sideDriveRoot" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Drive điều hành</span><span>↗</span></a>
-          <a class="nav-btn" id="sideWeeksRoot" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Thư mục Weeks</span><span>↗</span></a>
-          <a class="nav-btn" id="sideReadme" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>README gốc</span><span>↗</span></a>
-          <a class="nav-btn" id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026"><span class="nav-left"><span class="nav-dot"></span>GitHub Repo</span><span>↗</span></a>
-        </div>
+      <div class="tb-right">
+        <button type="button" class="tb-btn tb-sync-btn" id="btnTopSync" onclick="loadData()" title="Đồng bộ dữ liệu Google Drive">
+          <span class="tb-sync-dot" id="syncStatusDot"></span>
+          <span id="syncBtnLabel">Đồng bộ</span>
+        </button>
+        <button type="button" class="tb-icon-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Trung tâm thông báo" aria-label="Thông báo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge hidden" id="notifBadge">0</span>
+        </button>
+        <button type="button" class="tb-btn tb-copilot-btn" id="btnToggleRightPanel" onclick="toggleRightPanel()" title="Đóng / mở Panel phải & AI Copilot (Alt + R)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          <span class="tb-label-md">AI Copilot</span>
+        </button>
+        <button type="button" class="tb-icon-btn" id="btnOpenSettings" onclick="openSettingsModal()" title="Cài đặt hiển thị: 26+ Theme, Custom, Auto Theme, Cỡ chữ, VI/EN, Zen Mode" aria-label="Cài đặt hiển thị">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="tb-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập Admin để mở khóa Lưu Drive & Xuất Google Sheets">🔒 Khách</button>
       </div>
+    </header>
 
-      <!-- THEME SELECTOR (26+ THEMES: SÁNG/PASTEL + 19 TỐI + MY CUSTOM) -->
-      <div class="sidebar-bottom">
-        <div class="theme-head">
-          <div class="nav-section-title" style="padding:0;margin:0">Chọn Theme (26+)</div>
-          <div class="theme-swatches" id="themeSwatches"></div>
-        </div>
-        <select id="themeSelect" class="theme-select" aria-label="Chọn giao diện màu"></select>
+    <!-- ========== WORKBENCH BODY (ACTIVITY BAR + SIDEBAR + MAIN + RIGHT PANEL) ========== -->
+    <div class="workbench" id="workbench">
+      <!-- VS CODE ACTIVITY BAR (54px) -->
+      <nav class="activity-bar" id="activityBar" aria-label="Không gian làm việc chính">
+        <a class="ab-brand" id="brandDriveLink" href="https://drive.google.com/" title="Python Journey 2026 — Mở thư mục gốc Google Drive">PY</a>
 
-        <div id="customThemeBox" class="custom-theme-box">
-          <div class="custom-grid">
-            <label class="color-item">Nền <input type="color" id="ctBg"></label>
-            <label class="color-item">Thẻ <input type="color" id="ctSurface"></label>
-            <label class="color-item">Nhấn <input type="color" id="ctAccent"></label>
-            <label class="color-item">Chữ <input type="color" id="ctText"></label>
-          </div>
-          <button type="button" class="reset-custom-btn" onclick="resetCustomTheme()">Khôi phục màu Custom</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ========== CENTER WORKSPACE ========== -->
-    <main class="main-col" id="mainWorkspace">
-      <div class="top-bar">
-        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Mở menu">☰</button>
-        <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input type="search" id="searchInput" placeholder="Tìm tuần học, chủ đề (vd: 04, strings, loops, OOP, pytest...)" oninput="renderGrid()">
-        </div>
-        <select id="phaseSelect" class="phase-select" onchange="renderGrid()">
-          <option value="all">Tất cả giai đoạn</option>
-          <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
-          <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
-          <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
-          <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
-        </select>
-        <button class="sync-btn" onclick="loadData()">↻ Đồng bộ</button>
-        <button type="button" class="sync-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập Admin để mở khóa Lưu Drive & Xuất Google Sheets">🔒 Khách</button>
-      </div>
-
-      <section class="hero">
-        <div class="hero-kicker">Python Journey · Apps Script + Google Drive</div>
-        <h1 id="heroTitle">Single Control Center — Lộ trình 15 tuần</h1>
-        <p id="heroDesc">Đang kết nối Google Drive qua DriveApp để kiểm kê toàn bộ thư mục tuần học, bài tập, thực hành và kiểm thử...</p>
-        <div class="hero-actions">
-          <a class="hero-cta" id="heroDriveBtn" href="https://drive.google.com/">
-            <span>Mở Drive điều hành</span>
-            <span class="hero-cta-dot">↗</span>
-          </a>
-          <button class="hero-cta" onclick="switchView('code', true)">
-            <span>Mở Code Studio</span>
-            <span class="hero-cta-dot">▶</span>
+        <div class="ab-main">
+          <button type="button" class="ab-btn active" id="ab_roadmap" data-ws="roadmap" data-tip="Lộ trình (Roadmap)" onclick="selectActivityWorkspace('roadmap')" aria-label="Lộ trình">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           </button>
-          <button class="hero-cta" onclick="switchView('prompt', true)">
-            <span>Tạo Prompt hỏi AI</span>
-            <span class="hero-cta-dot">✦</span>
+          <button type="button" class="ab-btn" id="ab_ide" data-ws="ide" data-tip="Code Studio (IDE)" onclick="selectActivityWorkspace('ide')" aria-label="Code Studio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_study" data-ws="study" data-tip="Ôn luyện (Study)" onclick="selectActivityWorkspace('study')" aria-label="Ôn luyện">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_ai" data-ws="ai" data-tip="Trợ lý AI (AI Hub)" onclick="selectActivityWorkspace('ai')" aria-label="Trợ lý AI">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_workspace" data-ws="workspace" data-tip="Năng suất & Báo cáo" onclick="selectActivityWorkspace('workspace')" aria-label="Năng suất và Báo cáo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </button>
         </div>
-      </section>
 
-      <section class="stat-pills" aria-label="Thống kê nhanh">
-        <div class="stat-pill">
-          <div class="stat-icon">✓</div>
-          <div>
-            <small>Đã hoàn thành</small>
-            <strong id="pillDone">0 / 0 tuần</strong>
-          </div>
+        <div class="ab-bottom">
+          <button type="button" class="ab-btn" data-tip="Cài đặt hiển thị & Theme" onclick="openSettingsModal()" aria-label="Cài đặt">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="abToggleSbBtn" data-tip="Thu gọn / Mở rộng Sidebar (Ctrl + B)" onclick="toggleLeftSidebar()" aria-label="Thu gọn Sidebar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+          </button>
         </div>
-        <div class="stat-pill">
-          <div class="stat-icon">▣</div>
-          <div>
-            <small>Thư mục gốc Drive</small>
-            <strong id="pillFolders">0 thư mục</strong>
-          </div>
-        </div>
-        <div class="stat-pill">
-          <div class="stat-icon">◷</div>
-          <div>
-            <small>Đồng bộ gần nhất</small>
-            <strong id="pillSync">Đang tải...</strong>
-          </div>
-        </div>
-      </section>
+      </nav>
 
-      <!-- VIEW 1: DANH MỤC TUẦN -->
-      <section id="viewCatalog" class="view active">
-        <div class="sec-head" style="margin-bottom:14px">
-          <h2 id="catalogHeading">Danh sách tuần học</h2>
-          <div class="filter-pills">
-            <button class="pill-btn active" data-filter="all" onclick="setStatusFilter('all')">Tất cả</button>
-            <button class="pill-btn" data-filter="done" onclick="setStatusFilter('done')">Hoàn thành</button>
-            <button class="pill-btn" data-filter="other" onclick="setStatusFilter('other')">Khác</button>
+      <!-- COLLAPSIBLE LEFT SIDEBAR (220px) -->
+      <aside class="sidebar" id="sidebar" aria-label="Danh mục không gian làm việc">
+        <div class="sb-header">
+          <div class="sb-title-wrap">
+            <span class="sb-ws-title" id="sbWorkspaceTitle">Lộ trình</span>
+          </div>
+          <button type="button" class="sb-collapse-btn" onclick="toggleLeftSidebar(false)" title="Thu gọn Sidebar (Ctrl + B)" aria-label="Thu gọn Sidebar">«</button>
+        </div>
+
+        <div class="sb-scroll">
+          <div id="sbDynamicNav" class="sb-dynamic-nav"></div>
+
+          <div class="sb-section" id="sbStatusSection">
+            <div class="nav-section-title">Trạng thái tuần</div>
+            <div class="sb-link-list">
+              <button type="button" class="nav-btn active" data-filter="all" onclick="setStatusFilter('all')">
+                <span class="nav-left"><span class="nav-dot"></span>Tất cả tuần</span>
+                <span class="nav-count" id="cntAll">0</span>
+              </button>
+              <button type="button" class="nav-btn" data-filter="done" onclick="setStatusFilter('done')">
+                <span class="nav-left"><span class="nav-dot"></span>Đã hoàn thành</span>
+                <span class="nav-count" id="cntDone">0</span>
+              </button>
+              <button type="button" class="nav-btn" data-filter="other" onclick="setStatusFilter('other')">
+                <span class="nav-left"><span class="nav-dot"></span>Kế tiếp</span>
+                <span class="nav-count" id="cntOther">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sb-section" id="sbSourceLinks">
+            <div class="nav-section-title">Nguồn Drive &amp; GitHub</div>
+            <div class="sb-link-list">
+              <a class="nav-btn" id="sideDriveRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Drive điều hành</span><span>↗</span></a>
+              <a class="nav-btn" id="sideWeeksRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Thư mục Weeks</span><span>↗</span></a>
+              <a class="nav-btn" id="sideReadme" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>README gốc</span><span>↗</span></a>
+              <a class="nav-btn" id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026" target="_blank" rel="noopener"><span class="nav-left"><span class="nav-dot"></span>GitHub Repo</span><span>↗</span></a>
+            </div>
           </div>
         </div>
-        <div class="week-grid" id="weekGrid">
-          <div class="state-box">Đang đọc dữ liệu trực tiếp từ Google Drive...</div>
+
+        <!-- Hidden compatibility mount so legacy module append calls remain 100% safe -->
+        <div id="legacyNavMount" class="nav-group" style="display:none" aria-hidden="true">
+          <button class="nav-btn active" id="navCatalog" onclick="switchView('catalog')"><span class="nav-left"><span class="nav-dot"></span>Danh mục tuần</span></button>
+          <button class="nav-btn" id="navEvidence" onclick="switchView('evidence')"><span class="nav-left"><span class="nav-dot"></span>Evidence Desk</span></button>
+          <button class="nav-btn" id="navCode" onclick="switchView('code')"><span class="nav-left"><span class="nav-dot"></span>Code Studio</span></button>
+          <button class="nav-btn" id="navPrompt" onclick="switchView('prompt')"><span class="nav-left"><span class="nav-dot"></span>Tạo Prompt AI</span></button>
+          <button class="nav-btn" id="navReport" onclick="switchView('report')"><span class="nav-left"><span class="nav-dot"></span>Báo cáo &amp; Xuất</span></button>
+          <button class="nav-btn" id="navContact" onclick="switchView('contact')"><span class="nav-left"><span class="nav-dot"></span>Liên hệ Gmail</span></button>
         </div>
-      </section>
+      </aside>
+
+      <!-- MOBILE DRAWER BACKDROP -->
+      <div class="ws-drawer-backdrop" id="wsDrawerBackdrop" onclick="closeMobileDrawers()"></div>
+
+      <!-- ========== CENTER WORKSPACE ========== -->
+      <main class="main-col" id="mainWorkspace">
+        <!-- CONTEXTUAL HERO & 3 STAT PILLS (CHỈ HIỆN Ở TAB DANH MỤC TUẦN) -->
+        <div class="catalog-hero-zone" id="catalogHeroZone">
+          <div class="hero-collapsed-bar" id="heroCollapsedBar" style="display:none">
+            <span><strong>Python Journey 2026</strong> · Single Control Center</span>
+            <button type="button" class="pill-btn" onclick="toggleHeroBanner(false)">Hiện banner giới thiệu ↓</button>
+          </div>
+
+          <section class="hero" id="catalogHeroBanner">
+            <div class="hero-top-row">
+              <h1 id="heroTitle">Single Control Center — Lộ trình 15 tuần</h1>
+              <button type="button" class="hero-collapse-btn" id="btnCollapseHero" onclick="toggleHeroBanner(true)" title="Thu gọn banner để không gian thoáng hơn">Thu gọn banner ↑</button>
+            </div>
+            <p id="heroDesc">Đang kết nối Google Drive qua DriveApp để kiểm kê toàn bộ thư mục tuần học, bài tập, thực hành và kiểm thử...</p>
+            <div class="hero-actions">
+              <a class="hero-cta" id="heroDriveBtn" href="https://drive.google.com/" target="_blank" rel="noopener">
+                <span>Mở Drive điều hành</span>
+                <span class="hero-cta-dot">↗</span>
+              </a>
+              <button type="button" class="hero-cta" onclick="switchView('code', true)">
+                <span>Mở Code Studio</span>
+                <span class="hero-cta-dot">▶</span>
+              </button>
+              <button type="button" class="hero-cta" onclick="switchView('prompt', true)">
+                <span>Tạo Prompt hỏi AI</span>
+                <span class="hero-cta-dot">✦</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="stat-pills" aria-label="Thống kê nhanh">
+            <div class="stat-pill">
+              <div class="stat-icon">✓</div>
+              <div>
+                <small>Đã hoàn thành</small>
+                <strong id="pillDone">0 / 0 tuần</strong>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon">▣</div>
+              <div>
+                <small>Thư mục gốc Drive</small>
+                <strong id="pillFolders">0 thư mục</strong>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon">◷</div>
+              <div>
+                <small>Đồng bộ gần nhất</small>
+                <strong id="pillSync">Đang tải...</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 1: DANH MỤC TUẦN -->
+        <section id="viewCatalog" class="view active">
+          <div class="sec-head" style="margin-bottom:12px">
+            <h2 id="catalogHeading">Danh sách tuần học</h2>
+            <div class="filter-pills">
+              <button type="button" class="pill-btn active" data-filter="all" onclick="setStatusFilter('all')">Tất cả</button>
+              <button type="button" class="pill-btn" data-filter="done" onclick="setStatusFilter('done')">Hoàn thành</button>
+              <button type="button" class="pill-btn" data-filter="other" onclick="setStatusFilter('other')">Khác</button>
+            </div>
+          </div>
+          <!-- Thanh tìm kiếm & lọc giai đoạn gọn ngay trong Danh mục tuần -->
+          <div class="catalog-toolbar" id="catalogToolbar">
+            <div class="search-wrap">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="searchInput" placeholder="Tìm tuần học, chủ đề (vd: 04, strings, loops, OOP, pytest...)" oninput="renderGrid()">
+            </div>
+            <select id="phaseSelect" class="phase-select" onchange="renderGrid()" aria-label="Lọc theo giai đoạn">
+              <option value="all">Tất cả giai đoạn</option>
+              <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
+              <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
+              <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
+              <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
+            </select>
+          </div>
+          <div class="week-grid" id="weekGrid">
+            <div class="state-box">Đang đọc dữ liệu trực tiếp từ Google Drive...</div>
+          </div>
+        </section>
 
       <!-- VIEW 2: EVIDENCE DESK -->
       <section id="viewEvidence" class="view">
@@ -2946,6 +3759,10 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
                 <a href="https://github.com/BariOxit1999" target="_blank" rel="noopener">github.com/BariOxit1999 ↗</a>
               </div>
               <div class="info-row">
+                <strong>Kênh liên hệ nhanh</strong>
+                <div id="contactSocialLinks" class="social-hub" style="justify-content:flex-start;margin-top:6px"></div>
+              </div>
+              <div class="info-row">
                 <strong>Cơ chế gửi thư</strong>
                 <span>Sử dụng <code>MailApp.sendEmail()</code> của Google Apps Script (gửi thẳng tới chủ dự án hoặc biến <code>CONTACT_EMAIL</code> trong Script Properties, không lộ địa chỉ email cá nhân ra mã nguồn công khai).</span>
               </div>
@@ -2953,94 +3770,241 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
           </div>
         </div>
       </section>
-    </main>
+      </main>
 
-    <!-- ========== RIGHT PROFILE & PROGRESS ========== -->
-    <aside class="right-panel">
-      <div class="right-head">
-        <span>Tiến độ học tập</span>
-        <span id="rightTotalLabel" style="color:var(--muted);font-size:0.78rem">0 tuần</span>
-      </div>
-
-      <div class="profile-box">
-        <div class="progress-ring" id="progressRing">
-          <div class="ring-inner">
-            <strong id="ringPct">0%</strong>
-            <span id="ringSub">0/0</span>
+      <!-- ========== RIGHT SECONDARY SIDE BAR (VS CODE STYLE, 320px, 3 TABS) ========== -->
+      <aside class="right-panel" id="rightPanel" aria-label="Panel phải — Tiến độ, AI Copilot & Tiện ích nhanh">
+        <div class="rp-header">
+          <div class="rp-tabs" role="tablist" aria-label="Tab Panel phải">
+            <button type="button" class="rp-tab active" data-rptab="progress" onclick="openRightPanelTab('progress', true)" role="tab">Tiến độ</button>
+            <button type="button" class="rp-tab" data-rptab="copilot" onclick="openRightPanelTab('copilot', true)" role="tab">✦ AI Copilot</button>
+            <button type="button" class="rp-tab" data-rptab="quick" onclick="openRightPanelTab('quick', true)" role="tab">Nhanh</button>
           </div>
+          <button type="button" class="sb-collapse-btn" onclick="toggleRightPanel(false)" title="Đóng Panel phải (Alt + R)" aria-label="Đóng Panel phải">✕</button>
         </div>
-        <h3>Trần Ngọc Bảo</h3>
-        <p id="profileSub">Đồng bộ trực tiếp từ Google Drive</p>
-      </div>
 
-      <div class="chart-card">
-        <div class="chart-title">
-          <span>Tiến độ 4 giai đoạn</span>
-          <span id="chartSummary">0/0</span>
-        </div>
-        <div class="bars" id="phaseBars"></div>
-      </div>
+        <!-- TAB 1: TIẾN ĐỘ & PROFILE -->
+        <div class="rp-pane active" id="rpPane_progress">
+          <div class="right-head">
+            <span>Tiến độ học tập</span>
+            <span id="rightTotalLabel" style="color:var(--muted);font-size:0.78rem">0 tuần</span>
+          </div>
 
-      <div>
-        <div class="right-head" style="margin-bottom:12px">
-          <span>Truy cập nhanh Drive</span>
+          <div class="profile-box">
+            <div class="progress-ring" id="progressRing">
+              <div class="ring-inner">
+                <strong id="ringPct">0%</strong>
+                <span id="ringSub">0/0</span>
+              </div>
+            </div>
+            <h3>Trần Ngọc Bảo</h3>
+            <p id="profileSub">Đồng bộ trực tiếp từ Google Drive</p>
+            <div id="profileContactLinks" class="social-hub"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Tiến độ 4 giai đoạn</span>
+              <span id="chartSummary">0/0</span>
+            </div>
+            <div class="bars" id="phaseBars"></div>
+          </div>
+
+          <div>
+            <div class="right-head" style="margin-bottom:10px">
+              <span>Cập nhật gần nhất</span>
+            </div>
+            <div class="shortcut-list" id="shortcutList"></div>
+          </div>
+
+          <div id="rightRail" class="rp-rail-slot"></div>
         </div>
-        <div class="shortcut-list" id="shortcutList"></div>
-      </div>
-    </aside>
+
+        <!-- TAB 2: AI COPILOT (DOCKED — KHÔNG ĐÈ NỘI DUNG) -->
+        <div class="rp-pane rp-pane-copilot" id="rpPane_copilot">
+          <section class="chat-window docked-copilot" id="chatWindow" aria-label="AI Copilot Trợ lý Python Journey">
+            <div class="chat-header">
+              <div class="chat-title-wrap">
+                <div class="chat-avatar">✦</div>
+                <div style="min-width:0">
+                  <strong>AI Copilot · Python</strong>
+                  <small id="chatHeaderSub">Gemini AI Studio · Nhớ 8 lượt</small>
+                </div>
+              </div>
+              <div class="chat-head-actions">
+                <button type="button" class="chat-icon-btn" onclick="clearChatBot()" title="Xóa hội thoại">↺</button>
+              </div>
+            </div>
+
+            <div class="chat-mode-bar">
+              <div class="mode-seg" role="tablist" aria-label="Chế độ AI Copilot">
+                <button type="button" class="mode-seg-btn active" id="chatModeGemini" onclick="setChatMode('gemini')">✦ AI Studio</button>
+                <button type="button" class="mode-seg-btn" id="chatModeOffline" onclick="setChatMode('offline')">⚡ Offline</button>
+              </div>
+              <select id="chatWeekCtx" class="chat-ctx-select" title="Chọn tuần làm ngữ cảnh cho AI">
+                <option value="all">Toàn khóa (15 tuần)</option>
+              </select>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-chips">
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Tiến độ hiện tại')">Tiến độ Drive</button>
+              <button type="button" class="chat-chip" onclick="openQuizModal()">Trắc nghiệm tuần</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Mở Code Studio')">Code Studio</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Lệnh chạy pytest')">Lệnh pytest</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Lỗi UTF-8 trên Windows')">Lỗi UTF-8</button>
+            </div>
+
+            <form class="chat-input-bar" onsubmit="event.preventDefault(); sendChatFromInput();">
+              <input id="chatInput" type="text" placeholder="Hỏi Python, debug tuần 01–15, pytest..." autocomplete="off">
+              <button type="submit" class="chat-send-btn" id="chatSendBtn">Gửi</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 3: TIỆN ÍCH NHANH (POMODORO + GHI CHÚ TUẦN + ÂM THANH TẬP TRUNG) -->
+        <div class="rp-pane" id="rpPane_quick">
+          <div id="rpQuickPomoSlot"></div>
+
+          <div class="mini-widget-card" id="rpQuickNoteBox">
+            <div class="mini-widget-head">
+              <span>📝 Ghi chú nhanh tuần</span>
+              <span id="rpQuickNoteSaved" style="font-size:0.68rem;color:var(--muted)">Tự lưu</span>
+            </div>
+            <select id="rpQuickNoteWeek" class="theme-select" style="padding:6px 10px;font-size:0.78rem" onchange="loadQuickPanelNote()" aria-label="Chọn tuần ghi chú"></select>
+            <textarea id="rpQuickNoteArea" class="rp-quick-textarea" rows="4" placeholder="Ghi nhanh ý chính, bài tập còn dở hoặc lỗi cần nhớ của tuần này..." oninput="onQuickPanelNoteInput()"></textarea>
+          </div>
+
+          <div class="mini-widget-card" id="rpQuickSoundBox">
+            <div class="mini-widget-head">
+              <span>🎧 Âm thanh tập trung</span>
+              <span id="rpSoundLbl" style="font-size:0.68rem;color:var(--muted)">Tắt</span>
+            </div>
+            <div class="btn-bar" style="gap:5px">
+              <button type="button" class="btn" data-sound="white" onclick="playAmbientSound('white')">Trắng</button>
+              <button type="button" class="btn" data-sound="pink" onclick="playAmbientSound('pink')">Hồng</button>
+              <button type="button" class="btn" data-sound="rain" onclick="playAmbientSound('rain')">Mưa</button>
+              <button type="button" class="btn" data-sound="off" onclick="playAmbientSound('off')">Tắt</button>
+            </div>
+            <input type="range" min="0" max="1" step="0.05" value="0.25" oninput="setAmbientVolume(this.value)" style="width:100%" aria-label="Âm lượng tập trung">
+          </div>
+
+          <div id="rpQuickDlSlot"></div>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <!-- ===== THANG MÁY + CHAT BOT + CTRL+K + TOAST ===== -->
+  <!-- ===== THANH TIẾN ĐỘ ĐỌC + NÚT VỀ ĐẦU TRANG DUY NHẤT ===== -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <div class="elevator-dock" aria-label="Điều hướng nhanh">
-    <button type="button" class="elev-btn chat-trigger" onclick="toggleChatBot()" title="Mở Chat Bot trợ lý">💬</button>
-    <button type="button" class="elev-btn cmd-trigger" onclick="openCmdPalette()" title="Tìm lệnh nhanh (Ctrl + K)">⌘K</button>
-    <button type="button" class="elev-btn" onclick="scrollToEdge('top')" title="Cuộn mượt về đầu trang">↑</button>
-    <button type="button" class="elev-btn" onclick="scrollToEdge('bottom')" title="Cuộn mượt xuống cuối trang">↓</button>
+  <div class="elevator-dock" aria-label="Về đầu trang">
+    <button type="button" class="elev-btn back-to-top-btn" id="btnBackToTop" onclick="scrollToEdge('top')" title="Cuộn mượt về đầu trang" aria-label="Về đầu trang">↑</button>
   </div>
 
-  <section class="chat-window" id="chatWindow" aria-label="Chat Bot Trợ lý Python Journey">
-    <div class="chat-header">
-      <div class="chat-title-wrap">
-        <div class="chat-avatar">✦</div>
+  <!-- ===== MODAL CÀI ĐẶT HIỂN THỊ TẬP TRUNG (26+ THEME, CUSTOM, AUTO, CỠ CHỮ, VI/EN, ZEN) ===== -->
+  <div class="modal-backdrop" id="settingsModalBackdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-box settings-modal-box" role="dialog" aria-label="Cài đặt hiển thị & Giao diện">
+      <div class="modal-head">
         <div>
-          <strong>Trợ lý Python Journey</strong>
-          <small id="chatHeaderSub">AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt</small>
+          <h3>Cài đặt hiển thị &amp; Giao diện</h3>
+          <small>26+ bộ Theme · Custom Theme · Auto Theme · Phông chữ · VI/EN · Zen Mode</small>
         </div>
+        <button type="button" class="chat-icon-btn" onclick="closeSettingsModal()" title="Đóng">✕</button>
       </div>
-      <div class="chat-head-actions">
-        <button type="button" class="chat-icon-btn" onclick="clearChatBot()" title="Xóa hội thoại">↺</button>
-        <button type="button" class="chat-icon-btn" onclick="toggleChatBot(false)" title="Đóng">✕</button>
+      <div class="modal-body settings-modal-body">
+        <!-- Nhóm 1: 26+ Theme & Auto Theme & Custom Share -->
+        <div class="settings-section">
+          <div class="theme-head">
+            <strong style="font-size:0.84rem">Bộ giao diện màu (26+ Themes)</strong>
+            <div class="theme-swatches" id="themeSwatches"></div>
+          </div>
+          <select id="themeSelect" class="theme-select" aria-label="Chọn giao diện màu"></select>
+
+          <div class="auto-theme-row">
+            <span>Tự động đổi Theme (Auto Theme)</span>
+            <select id="autoThemeSelect" onchange="setAutoThemeMode(this.value)">
+              <option value="off">Thủ công</option>
+              <option value="time">Theo giờ (6h–18h Sáng / Tối)</option>
+              <option value="os">Theo Hệ điều hành</option>
+            </select>
+          </div>
+
+          <div id="customThemeBox" class="custom-theme-box">
+            <div class="custom-grid">
+              <label class="color-item">Nền <input type="color" id="ctBg"></label>
+              <label class="color-item">Thẻ <input type="color" id="ctSurface"></label>
+              <label class="color-item">Nhấn <input type="color" id="ctAccent"></label>
+              <label class="color-item">Chữ <input type="color" id="ctText"></label>
+            </div>
+            <div class="custom-share-box">
+              <input id="customThemeShareInput" type="text" placeholder="Mã màu PYJ-THEME:... hoặc JSON để chia sẻ">
+              <div class="custom-share-btns">
+                <button type="button" class="reset-custom-btn" onclick="exportCustomThemeCode()">Xuất mã màu</button>
+                <button type="button" class="reset-custom-btn" onclick="importCustomThemeCode()">Áp dụng mã</button>
+                <button type="button" class="reset-custom-btn" onclick="resetCustomTheme()">Khôi phục</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 2: Cỡ chữ & Phông chữ Code -->
+        <div class="settings-section">
+          <strong style="font-size:0.84rem">Kiểu chữ &amp; Cỡ chữ (Aa)</strong>
+          <div class="form-field">
+            <label>Cỡ chữ toàn trang: <strong id="typoFontSizeVal">15px</strong></label>
+            <input id="typoFontSize" type="range" min="13" max="18" step="1" value="15" oninput="updateTypographySetting()">
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="typoLineHeight">Giãn dòng</label>
+              <select id="typoLineHeight" onchange="updateTypographySetting()">
+                <option value="1.4">Gọn (1.4)</option>
+                <option value="1.55">Chuẩn (1.55)</option>
+                <option value="1.7">Thoáng (1.7)</option>
+                <option value="1.85">Rộng (1.85)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="typoMonoFont">Font Code Studio</label>
+              <select id="typoMonoFont" onchange="updateTypographySetting()">
+                <option value="'Cascadia Code', Consolas, ui-monospace, monospace">Cascadia / Consolas</option>
+                <option value="'JetBrains Mono', Consolas, monospace">JetBrains Mono</option>
+                <option value="'Fira Code', Consolas, monospace">Fira Code</option>
+                <option value="'Courier New', Courier, monospace">Courier New</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 3: Ngôn ngữ, Zen Mode, Phím tắt & Hướng dẫn -->
+        <div class="settings-section">
+          <strong style="font-size:0.84rem">Không gian làm việc &amp; Trợ giúp</strong>
+          <div class="btn-bar">
+            <button type="button" class="btn btn-lg" id="langToggleBtn" onclick="toggleLanguage()">Ngôn ngữ: VI</button>
+            <button type="button" class="btn btn-lg" id="zenModeBtn" onclick="toggleZenMode()">⛶ Zen Mode (Alt+Z)</button>
+            <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); openShortcutsModal();">⌨ Phím tắt (?)</button>
+            <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); startOnboardingTour();">🧭 Hướng dẫn lại</button>
+            <button type="button" class="btn btn-lg" onclick="resetTypography()">↺ Đặt lại cỡ chữ</button>
+          </div>
+        </div>
+
+        <!-- Nhóm 4: Liên kết mạng xã hội (hiện trong Profile Panel phải & tab Liên hệ Gmail) -->
+        <details class="settings-section">
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700">Liên kết cá nhân tùy chọn (hiện trong Profile &amp; Liên hệ)</summary>
+          <div class="form-grid" style="margin-top:8px">
+            <div class="form-field"><label for="dockZaloInp">Link Zalo</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>
+            <div class="form-field"><label for="dockMsgInp">Link Messenger</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>
+          </div>
+          <div class="form-field" style="margin-top:8px"><label for="dockFbInp">Link Facebook</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>
+          <div class="btn-bar" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">Lưu liên kết cá nhân</button>
+          </div>
+        </details>
       </div>
     </div>
-
-    <div class="chat-mode-bar">
-      <div class="mode-seg" role="tablist" aria-label="Chế độ Chat Bot">
-        <button type="button" class="mode-seg-btn active" id="chatModeGemini" onclick="setChatMode('gemini')">✦ AI Studio</button>
-        <button type="button" class="mode-seg-btn" id="chatModeOffline" onclick="setChatMode('offline')">⚡ Nhanh (Offline)</button>
-      </div>
-      <select id="chatWeekCtx" class="chat-ctx-select" title="Chọn tuần làm ngữ cảnh cho AI">
-        <option value="all">Toàn khóa (15 tuần)</option>
-      </select>
-    </div>
-
-    <div class="chat-messages" id="chatMessages"></div>
-
-    <div class="chat-chips">
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Tiến độ hiện tại')">Tiến độ Drive</button>
-      <button type="button" class="chat-chip" onclick="openQuizModal()">Trắc nghiệm tuần</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Mở Code Studio')">Code Studio</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Lệnh chạy pytest')">Lệnh pytest</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Lỗi UTF-8 trên Windows')">Lỗi UTF-8</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Mở tạo prompt')">Tạo Prompt</button>
-    </div>
-
-    <form class="chat-input-bar" onsubmit="event.preventDefault(); sendChatFromInput();">
-      <input id="chatInput" type="text" placeholder="Hỏi Python, giải thích bài tuần 01–15, pytest, git..." autocomplete="off">
-      <button type="submit" class="chat-send-btn" id="chatSendBtn">Gửi</button>
-    </form>
-  </section>
+  </div>
 
   <div class="cmd-backdrop" id="cmdBackdrop" onclick="if(event.target===this) closeCmdPalette()">
     <div class="cmd-modal" role="dialog" aria-label="Tìm nhanh">
@@ -3456,6 +4420,8 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
         .map((c) => `<span class="swatch-dot" style="background:${c}"></span>`)
         .join('');
 
+      const themeSelEl = document.getElementById('themeSelect');
+      if (themeSelEl && themeSelEl.value !== name) themeSelEl.value = name;
       document.getElementById('customThemeBox').classList.toggle('show', name === 'My Custom Theme');
       safeLocalSet('pyj_cc_theme', name);
     }
@@ -3575,10 +4541,14 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
         const el = document.getElementById(id);
         if (el) el.classList.toggle('active', k === name);
       });
-      document.getElementById('sidebar').classList.remove('open');
+      document.body.dataset.view = name;
+      const sb = document.getElementById('sidebar');
+      if (sb) sb.classList.remove('open');
+      const db = document.getElementById('wsDrawerBackdrop');
+      if (db) db.classList.remove('open');
       PYJ.emit('viewSwitched', { name: name });
       if (scrollInto && views[name]) {
-        smoothScrollToEl(document.getElementById(views[name]), 20);
+        smoothScrollToEl(document.getElementById(views[name]), 68);
       }
     }
 
@@ -3634,6 +4604,10 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
       document.getElementById('pillDone').textContent = `${done} / ${total} tuần`;
       document.getElementById('pillFolders').textContent = `${data.totalRootSubfolders} thư mục`;
       document.getElementById('pillSync').textContent = data.checkedAt;
+      const syncDot = document.getElementById('syncStatusDot');
+      if (syncDot) syncDot.className = 'tb-sync-dot synced';
+      const syncBtn = document.getElementById('btnTopSync');
+      if (syncBtn) syncBtn.title = 'Đồng bộ gần nhất: ' + data.checkedAt;
 
       document.getElementById('rightTotalLabel').textContent = `${total} tuần`;
       document.getElementById('ringPct').textContent = `${pct}%`;
@@ -3844,28 +4818,27 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
     ];
 
     function mountSocialHub() {
-      const profileBox = document.querySelector('.profile-box');
-      if (!profileBox || document.getElementById('socialHub')) return;
+      const host = document.getElementById('profileContactLinks') || document.querySelector('.profile-box');
+      if (!host) return;
       const activeLinks = SOCIAL_LINKS.filter((item) => item.url && item.url.trim());
-      if (!activeLinks.length) return;
-
-      const wrap = document.createElement('div');
-      wrap.id = 'socialHub';
-      wrap.className = 'social-hub';
-      wrap.innerHTML = activeLinks.map((item) => {
+      const chips = activeLinks.map((item) => {
         const target = item.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"';
         return `<a class="social-chip" href="${esc(item.url)}"${target}><span>${esc(item.icon)}</span><span>${esc(item.label)}</span></a>`;
-      }).join('');
-      profileBox.appendChild(wrap);
+      });
+      chips.push('<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>');
+      host.innerHTML = chips.join('');
     }
 
     function updateScrollProgress() {
       const bar = document.getElementById('scrollProgress');
-      if (!bar) return;
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      bar.style.width = pct + '%';
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      if (bar) {
+        const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }
+      const btt = document.getElementById('btnBackToTop');
+      if (btt) btt.classList.toggle('visible', scrollTop > 300);
     }
 
     let currentCmdActions = [];
@@ -4300,13 +5273,14 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     function updateChatHeaderSub() {
       const sub = document.getElementById('chatHeaderSub');
       if (!sub) return;
+      const liveModel = (window.PYJ_AI_CONFIG && window.PYJ_AI_CONFIG.model) || (STATE && STATE.geminiModel) || 'gemini-3.5-flash-lite';
       if (chatMode === 'gemini') {
         const hasKey = STATE ? STATE.geminiConfigured : null;
         sub.textContent = hasKey === false
-          ? 'AI Studio (chưa đặt GEMINI_API_KEY) · Có fallback Offline'
-          : 'AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt gần nhất';
+          ? 'Gemini AI Studio (chưa đặt khóa) · Dùng Offline'
+          : ('AI Studio (' + liveModel + ') · Nhớ 8 lượt');
       } else {
-        sub.textContent = 'Chế độ Nhanh (Offline) · Tra cứu Drive · Mẹo Python';
+        sub.textContent = 'Chế độ Nhanh (Offline) · Tra cứu Drive & Python';
       }
     }
 
@@ -4324,14 +5298,24 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     }
 
     function toggleChatBot(forceState) {
+      if (typeof window.openRightPanelTab === 'function') {
+        const isPanelOpen = !document.body.classList.contains('rp-collapsed');
+        const copilotActive = document.getElementById('rpPane_copilot') && document.getElementById('rpPane_copilot').classList.contains('active');
+        const next = typeof forceState === 'boolean' ? forceState : !(isPanelOpen && copilotActive);
+        if (next) {
+          window.openRightPanelTab('copilot', true);
+          const box = document.getElementById('chatMessages');
+          if (box && !box.children.length) initChatGreeting();
+          setTimeout(() => { const inp = document.getElementById('chatInput'); if (inp) inp.focus(); }, 120);
+        } else if (typeof window.toggleRightPanel === 'function') {
+          window.toggleRightPanel(false);
+        }
+        return;
+      }
       const win = document.getElementById('chatWindow');
+      if (!win) return;
       const next = typeof forceState === 'boolean' ? forceState : !win.classList.contains('open');
       win.classList.toggle('open', next);
-      if (next) {
-        const box = document.getElementById('chatMessages');
-        if (!box.children.length) initChatGreeting();
-        setTimeout(() => document.getElementById('chatInput').focus(), 120);
-      }
     }
 
     function appendChatMsg(role, text, extraClass = '') {
@@ -5359,7 +6343,8 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
           closeCmdPalette();
           closeAdminModal();
           closeQuizModal();
-          toggleChatBot(false);
+          if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
+          if (typeof window.closeMobileDrawers === 'function') window.closeMobileDrawers();
         } else if (e.key === 'Enter') {
           const bd = document.getElementById('cmdBackdrop');
           if (bd && bd.classList.contains('open')) {
@@ -5601,10 +6586,15 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
   window.openDisplayModal = function () {
     applyTypography();
-    const bd = document.getElementById('displayModalBackdrop');
+    if (typeof window.openSettingsModal === 'function') {
+      window.openSettingsModal();
+      return;
+    }
+    const bd = document.getElementById('settingsModalBackdrop') || document.getElementById('displayModalBackdrop');
     if (bd) bd.classList.add('open');
   };
   window.closeDisplayModal = function () {
+    if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
     const bd = document.getElementById('displayModalBackdrop');
     if (bd) bd.classList.remove('open');
   };
@@ -5732,13 +6722,15 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
     const srch = document.getElementById('searchInput');
     if (srch) srch.placeholder = d.searchPh;
+    const cmdTxt = document.getElementById('cmdTriggerText');
+    if (cmdTxt) cmdTxt.textContent = currentLang === 'en' ? 'Search weeks, tools, or commands...' : 'Tìm tuần, tính năng hoặc lệnh...';
     const langBtn = document.getElementById('langToggleBtn');
-    if (langBtn) langBtn.textContent = currentLang === 'vi' ? 'VI' : 'EN';
+    if (langBtn) langBtn.textContent = currentLang === 'vi' ? 'Ngôn ngữ: VI' : 'Language: EN';
     const zenBtn = document.getElementById('zenModeBtn');
-    if (zenBtn) zenBtn.textContent = document.body.classList.contains('zen-mode') ? d.zenExit : d.zenBtn;
+    if (zenBtn) zenBtn.textContent = document.body.classList.contains('zen-mode') ? d.zenExit : (d.zenBtn + ' (Alt+Z)');
 
-    const syncBtns = document.querySelectorAll('.top-bar .sync-btn');
-    if (syncBtns[0]) syncBtns[0].textContent = d.syncBtn;
+    const syncLbl = document.getElementById('syncBtnLabel');
+    if (syncLbl) syncLbl.textContent = currentLang === 'en' ? 'Sync' : 'Đồng bộ';
 
     const heroBtns = document.querySelectorAll('.hero-actions .hero-cta span:first-child');
     if (heroBtns[0]) heroBtns[0].textContent = d.heroCtaDrive;
@@ -5763,13 +6755,13 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     applyLanguage(currentLang === 'vi' ? 'en' : 'vi', false);
   };
 
-  // --- #7 Interactive Onboarding Tour (5 steps) ---
+  // --- #7 Interactive Onboarding Tour (5 steps — VS Code Workspace Shell) ---
   const TOUR_STEPS = [
-    { selector: '#sidebar', title: '1. Thanh điều hướng & 26+ Theme', text: 'Chuyển nhanh giữa các phân hệ học tập, lọc trạng thái, chọn 26+ bộ Theme, Auto Theme và chia sẻ mã màu Custom.' },
-    { selector: '.top-bar', title: '2. Tìm kiếm, Zen Mode, VI/EN & Thông báo', text: 'Tìm kiếm tức thì 15 tuần, bật Chế độ Tập trung (Alt+Z), đổi song ngữ VI/EN, chỉnh phông chữ (Aa), xem thông báo và đăng nhập Admin.' },
-    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Mỗi thẻ tuần cho phép mở Drive, nhảy vào Code Studio, Tạo Prompt AI, làm Trắc nghiệm, Ghim yêu thích, Ghi chú nhanh và tạo mã QR.' },
-    { selector: '.right-panel', title: '4. Hồ sơ & Tiến độ 4 giai đoạn', text: 'Theo dõi vòng tròn tiến độ tổng thể, biểu đồ 4 giai đoạn, Pomodoro, đếm ngược hạn nộp bài và truy cập nhanh Drive.' },
-    { selector: '.elevator-dock', title: '5. Trợ lý AI Studio, Ctrl + K & Thang máy', text: 'Mở Chat Bot 2 chế độ (Gemini AI Studio / Offline), nhấn Ctrl+K tìm mọi lệnh, nhấn ? xem bảng phím tắt, hoặc cuộn mượt đầu/cuối trang.' }
+    { selector: '#activityBar', title: '1. Thanh không gian làm việc (Activity Bar)', text: 'Chọn nhanh 5 khu vực: Lộ trình, Code Studio, Ôn luyện, Trợ lý AI và Năng suất & Báo cáo. Nhấn Ctrl+B để thu gọn/mở rộng Sidebar.' },
+    { selector: '#wsTopBar', title: '2. Thanh Top Bar 1 dòng gọn gàng', text: 'Hiển thị vị trí hiện tại, ô tìm lệnh nhanh Ctrl+K, đồng bộ Drive, Thông báo, nút mở Panel phải / AI Copilot (Alt+R) và Cài đặt (⚙).' },
+    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Tìm kiếm & lọc ngay trong danh mục. Mỗi thẻ tuần hỗ trợ mở Drive, Code Studio, Tạo Prompt, Trắc nghiệm, Ghim, Ghi chú và mã QR.' },
+    { selector: '#rightPanel', title: '4. Panel phải 3 tab (Tiến độ · AI Copilot · Nhanh)', text: 'Theo dõi tiến độ 4 giai đoạn, trò chuyện trực tiếp với AI Copilot không che nội dung, hoặc dùng nhanh Pomodoro, Ghi chú tuần và Âm thanh tập trung.' },
+    { selector: '#btnOpenSettings', title: '5. Cài đặt tập trung (26+ Theme · Cỡ chữ · VI/EN · Zen)', text: 'Mọi tùy chỉnh giao diện (26+ bộ Theme, Custom Theme, Auto Theme, cỡ chữ Aa, ngôn ngữ VI/EN, Zen Mode Alt+Z và Phím tắt ?) được gom gọn tại đây.' }
   ];
 
   function clearTourHighlight() {
@@ -5856,136 +6848,44 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
   }
 
   function renderContactDock() {
-    const dock = document.getElementById('floatingContactDock');
-    const items = document.getElementById('contactDockItems');
-    if (!dock || !items) return;
-    dock.classList.toggle('hidden-dock', !dockCfg.visible);
-    dock.classList.toggle('collapsed', Boolean(dockCfg.collapsed));
+    // Đã gỡ bỏ nút nổi góc dưới trái — gắn liên kết gọn vào Profile Panel phải & tab Liên hệ Gmail
+    const linksHtml = [
+      dockCfg.github ? '<a class="social-chip" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener"><span>⌘</span><span>GitHub</span></a>' : '',
+      dockCfg.repo ? '<a class="social-chip" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener"><span>★</span><span>Repo 2026</span></a>' : '',
+      '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
+      dockCfg.zalo ? '<a class="social-chip" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener"><span>Z</span><span>Zalo</span></a>' : '',
+      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : '',
+      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : ''
+    ].filter(Boolean).join('');
 
-    const links = [
-      dockCfg.github ? '<a class="contact-fab" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener">⌘ GitHub</a>' : '',
-      dockCfg.repo ? '<a class="contact-fab" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener">★ Repo 2026</a>' : '',
-      '<button type="button" class="contact-fab" onclick="switchView(\'contact\', true)">✉ Gửi Gmail</button>',
-      dockCfg.zalo ? '<a class="contact-fab" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener">Z Zalo</a>' : '',
-      dockCfg.messenger ? '<a class="contact-fab" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener">⚡ Messenger</a>' : '',
-      dockCfg.facebook ? '<a class="contact-fab" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener">f Facebook</a>' : ''
-    ].filter(Boolean);
-    items.innerHTML = links.join('');
-    const tog = document.getElementById('contactDockToggle');
-    if (tog) tog.textContent = dockCfg.collapsed ? '☎ Liên hệ' : '✕ Thu gọn';
+    const prof = document.getElementById('profileContactLinks');
+    if (prof) prof.innerHTML = linksHtml;
+    const ct = document.getElementById('contactSocialLinks');
+    if (ct) ct.innerHTML = linksHtml;
   }
 
   window.toggleContactDockCollapse = function () {
-    dockCfg.collapsed = !dockCfg.collapsed;
-    safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
-    renderContactDock();
+    switchView('contact', true);
   };
 
   window.saveContactDockSettings = function () {
-    const vis = document.getElementById('dockVisibleChk');
     const zalo = document.getElementById('dockZaloInp');
     const msg = document.getElementById('dockMsgInp');
     const fb = document.getElementById('dockFbInp');
-    if (vis) dockCfg.visible = vis.checked;
     if (zalo) dockCfg.zalo = zalo.value.trim();
     if (msg) dockCfg.messenger = msg.value.trim();
     if (fb) dockCfg.facebook = fb.value.trim();
     safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
     renderContactDock();
-    showToast('Đã lưu cấu hình thanh liên hệ nổi');
+    showToast('Đã lưu liên kết cá nhân (hiển thị trong Profile & Liên hệ)');
   };
 
   // --- Mount Stage 1A UI into existing DOM ---
   function mountStage1A() {
-    // 1. Top-bar buttons: Aa (Display), Zen, VI/EN, Bell (Notifications)
-    const topBar = document.querySelector('.top-bar');
-    const adminBtn = document.getElementById('adminStatusBtn');
-    if (topBar && !document.getElementById('zenModeBtn')) {
-      const frag = document.createElement('span');
-      frag.style.display = 'inline-flex';
-      frag.style.gap = '6px';
-      frag.style.flexWrap = 'wrap';
-      frag.innerHTML =
-        '<button type="button" class="top-tool-btn" id="zenModeBtn" onclick="toggleZenMode()" title="Chế độ Tập trung (Alt + Z)">⛶ Zen</button>' +
-        '<button type="button" class="top-tool-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Chuyển đổi song ngữ VI / EN">VI</button>' +
-        '<button type="button" class="top-tool-btn" id="typoBtn" onclick="openDisplayModal()" title="Phông chữ, cỡ chữ, thanh liên hệ & Hướng dẫn">Aa</button>' +
-        '<button type="button" class="top-tool-btn" id="shortcutsBtn" onclick="openShortcutsModal()" title="Bảng tra cứu phím tắt (?)">?</button>' +
-        '<button type="button" class="top-tool-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Trung tâm thông báo">🔔<span class="notif-badge hidden" id="notifBadge">0</span></button>';
-      if (adminBtn && adminBtn.parentNode === topBar) {
-        topBar.insertBefore(frag, adminBtn);
-      } else {
-        topBar.appendChild(frag);
-      }
-    }
-
-    // 2. Auto Theme + Custom Share inside sidebar-bottom
-    const sbBottom = document.querySelector('.sidebar-bottom');
-    if (sbBottom && !document.getElementById('autoThemeSelect')) {
-      const autoRow = document.createElement('div');
-      autoRow.className = 'auto-theme-row';
-      autoRow.innerHTML =
-        '<span>Auto Theme</span>' +
-        '<select id="autoThemeSelect" onchange="setAutoThemeMode(this.value)">' +
-          '<option value="off">Thủ công</option>' +
-          '<option value="time">Theo giờ (6h–18h)</option>' +
-          '<option value="os">Theo Hệ điều hành</option>' +
-        '</select>';
-      sbBottom.insertBefore(autoRow, document.getElementById('customThemeBox'));
-    }
-
-    const ctBox = document.getElementById('customThemeBox');
-    if (ctBox && !document.getElementById('customThemeShareInput')) {
-      const shareDiv = document.createElement('div');
-      shareDiv.className = 'custom-share-box';
-      shareDiv.innerHTML =
-        '<input id="customThemeShareInput" type="text" placeholder="Mã màu PYJ-THEME:... hoặc JSON">' +
-        '<div class="custom-share-btns">' +
-          '<button type="button" class="reset-custom-btn" onclick="exportCustomThemeCode()">Xuất mã</button>' +
-          '<button type="button" class="reset-custom-btn" onclick="importCustomThemeCode()">Áp dụng</button>' +
-        '</div>';
-      ctBox.appendChild(shareDiv);
-    }
-
-    // 3. Modals & Panels (Display/Typo, Shortcuts, Notifications, Onboarding Tour, Contact Dock)
-    if (!document.getElementById('displayModalBackdrop')) {
+    // 1. Shortcuts Modal, Notification Center Drawer & Onboarding Tour (Top-bar & Settings Modal đã có sẵn trong Index.html)
+    if (!document.getElementById('shortcutsBackdrop')) {
       const wrap = document.createElement('div');
       wrap.innerHTML =
-        // Display & Typography + Contact Dock config modal
-        '<div class="modal-backdrop" id="displayModalBackdrop" onclick="if(event.target===this) closeDisplayModal()">' +
-          '<div class="modal-box" role="dialog" aria-label="Hiển thị & Phông chữ">' +
-            '<div class="modal-head"><div><h3>Hiển thị, Phông chữ &amp; Tiện ích</h3><small>Tùy chỉnh cỡ chữ 13–18px, giãn dòng, font Code &amp; Thanh liên hệ</small></div>' +
-            '<button type="button" class="chat-icon-btn" onclick="closeDisplayModal()">✕</button></div>' +
-            '<div class="modal-body">' +
-              '<div class="form-field"><label>Cỡ chữ toàn trang: <strong id="typoFontSizeVal">15px</strong></label>' +
-              '<input id="typoFontSize" type="range" min="13" max="18" step="1" value="15" oninput="updateTypographySetting()"></div>' +
-              '<div class="form-grid">' +
-                '<div class="form-field"><label for="typoLineHeight">Giãn dòng</label><select id="typoLineHeight" onchange="updateTypographySetting()">' +
-                  '<option value="1.4">Gọn (1.4)</option><option value="1.55">Chuẩn (1.55)</option><option value="1.7">Thoáng (1.7)</option><option value="1.85">Rộng (1.85)</option>' +
-                '</select></div>' +
-                '<div class="form-field"><label for="typoMonoFont">Font Code Studio</label><select id="typoMonoFont" onchange="updateTypographySetting()">' +
-                  '<option value="\'Cascadia Code\', Consolas, ui-monospace, monospace">Cascadia / Consolas</option>' +
-                  '<option value="\'JetBrains Mono\', Consolas, monospace">JetBrains Mono</option>' +
-                  '<option value="\'Fira Code\', Consolas, monospace">Fira Code</option>' +
-                  '<option value="\'Courier New\', Courier, monospace">Courier New</option>' +
-                '</select></div>' +
-              '</div>' +
-              '<div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">' +
-                '<label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:700"><input type="checkbox" id="dockVisibleChk"> Hiện thanh liên hệ nổi góc trái dưới</label>' +
-                '<div class="form-grid">' +
-                  '<div class="form-field"><label for="dockZaloInp">Link Zalo (tùy chọn)</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>' +
-                  '<div class="form-field"><label for="dockMsgInp">Link Messenger (tùy chọn)</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>' +
-                '</div>' +
-                '<div class="form-field"><label for="dockFbInp">Link Facebook (tùy chọn)</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>' +
-                '<div class="btn-bar">' +
-                  '<button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">Lưu thanh liên hệ</button>' +
-                  '<button type="button" class="btn" onclick="resetTypography()">Khôi phục cỡ chữ</button>' +
-                  '<button type="button" class="btn" onclick="closeDisplayModal(); startOnboardingTour();">Xem lại hướng dẫn</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
         // Shortcuts Modal (?)
         '<div class="modal-backdrop" id="shortcutsBackdrop" onclick="if(event.target===this) closeShortcutsModal()">' +
           '<div class="modal-box" role="dialog" aria-label="Bảng tra cứu phím tắt">' +
@@ -5999,7 +6899,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
               '<div class="kbd-row"><span>Lưu code lên Google Drive (Code Studio)</span><span class="kbd-keys"><span class="kbd-cap">Ctrl</span>+<span class="kbd-cap">S</span></span></div>' +
               '<div class="kbd-row"><span>Thụt lề 4 dấu cách trong Editor</span><span class="kbd-keys"><span class="kbd-cap">Tab</span></span></div>' +
               '<div class="kbd-row"><span>Chuyển Slide trong Chế độ Trình chiếu</span><span class="kbd-keys"><span class="kbd-cap">←</span><span class="kbd-cap">→</span></span></div>' +
-              '<div class="kbd-row"><span>Đóng mọi hộp thoại / Chat / Slide</span><span class="kbd-keys"><span class="kbd-cap">ESC</span></span></div>' +
+              '<div class="kbd-row"><span>Đóng mọi hộp thoại / Menu</span><span class="kbd-keys"><span class="kbd-cap">ESC</span></span></div>' +
             '</div></div>' +
           '</div>' +
         '</div>' +
@@ -6028,12 +6928,6 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
               '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-
-        // Floating Contact Dock
-        '<div class="contact-dock collapsed" id="floatingContactDock" aria-label="Thanh liên hệ đa kênh nổi">' +
-          '<button type="button" class="contact-fab toggle-fab" id="contactDockToggle" onclick="toggleContactDockCollapse()">☎ Liên hệ</button>' +
-          '<div class="contact-dock-items" id="contactDockItems"></div>' +
         '</div>';
       document.body.appendChild(wrap);
     }
@@ -6777,7 +7671,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navStudy';
       btn.setAttribute('onclick', "switchView('study')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Quản lý học tập</span><span class="nav-count">1B</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Quản lý học tập</span>';
       navGroup.appendChild(btn);
     }
 
@@ -6824,13 +7718,20 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         '<div class="mini-widget-head"><span>⏳ Hạn nộp gần nhất</span><button type="button" class="btn" onclick="switchView(\'study\', true); switchStudySubtab(\'deadlines\')">Quản lý</button></div>' +
         '<div id="miniDeadlineBox"></div>';
 
-      const chartCard = rightPanel.querySelector('.chart-card');
-      if (chartCard && chartCard.nextSibling) {
-        rightPanel.insertBefore(pomoCard, chartCard.nextSibling);
-        rightPanel.insertBefore(dlCard, pomoCard.nextSibling);
+      const pomoSlot = document.getElementById('rpQuickPomoSlot');
+      const dlSlot = document.getElementById('rpQuickDlSlot');
+      if (pomoSlot && dlSlot) {
+        pomoSlot.appendChild(pomoCard);
+        dlSlot.appendChild(dlCard);
       } else {
-        rightPanel.appendChild(pomoCard);
-        rightPanel.appendChild(dlCard);
+        const chartCard = rightPanel.querySelector('.chart-card');
+        if (chartCard && chartCard.nextSibling) {
+          rightPanel.insertBefore(pomoCard, chartCard.nextSibling);
+          rightPanel.insertBefore(dlCard, pomoCard.nextSibling);
+        } else {
+          rightPanel.appendChild(pomoCard);
+          rightPanel.appendChild(dlCard);
+        }
       }
     }
 
@@ -7568,7 +8469,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navPractice';
       btn.setAttribute('onclick', "switchView('practice')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Ôn luyện &amp; Công cụ</span><span class="nav-count">1C</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Ôn luyện &amp; Công cụ</span>';
       navGroup.appendChild(btn);
     }
 
@@ -8579,7 +9480,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navAnalytics';
       btn.setAttribute('onclick', "switchView('analytics')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Biểu đồ &amp; Trưng bày</span><span class="nav-count">1D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Biểu đồ &amp; Trưng bày</span>';
       navGroup.appendChild(btn);
     }
 
@@ -9830,7 +10731,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navDevOps';
       btn.setAttribute('onclick', "switchView('devops')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>GitHub &amp; Hệ thống</span><span class="nav-count">2A</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>GitHub &amp; Hệ thống</span>';
       navGroup.appendChild(btn);
     }
 
@@ -10451,7 +11352,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navAiLab';
       btn.setAttribute('onclick', "switchView('ailab')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>AI Studio Nâng cao</span><span class="nav-count">2B</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>AI Studio Nâng cao</span>';
       navGroup.appendChild(btn);
     }
 
@@ -11078,7 +11979,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navWorkspace';
       btn.setAttribute('onclick', "switchView('workspace')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Workspace &amp; Tự động</span><span class="nav-count">2C</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Workspace &amp; Tự động</span>';
       navGroup.appendChild(btn);
     }
 
@@ -11859,7 +12760,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navCommunity';
       btn.setAttribute('onclick', "switchView('community')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Cộng đồng &amp; Blog</span><span class="nav-count">2D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Cộng đồng &amp; Blog</span>';
       navGroup.appendChild(btn);
     }
 
@@ -12029,7 +12930,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     const totalQty = cart.reduce((s, x) => s + (parseInt(x.qty, 10) || 1), 0);
     const navCnt = document.getElementById('navShopCartCnt');
     const tabCnt = document.getElementById('shopCartTabCnt');
-    if (navCnt) navCnt.textContent = totalQty > 0 ? ('🛒' + totalQty) : '2D';
+    if (navCnt) navCnt.textContent = totalQty > 0 ? String(totalQty) : '';
     if (tabCnt) tabCnt.textContent = String(totalQty);
   }
 
@@ -12423,7 +13324,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       btn.className = 'nav-btn';
       btn.id = 'navShop';
       btn.setAttribute('onclick', "switchView('shop')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Tài nguyên &amp; Shop</span><span class="nav-count" id="navShopCartCnt">2D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Tài nguyên &amp; Shop</span><span class="nav-count" id="navShopCartCnt"></span>';
       navGroup.appendChild(btn);
     }
 
@@ -12543,6 +13444,478 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       { title: 'Mở Giỏ hàng, Mã giảm giá & Thanh toán VietQR', tag: 'CART', run: () => { switchView('shop', true); switchShopSubtab('cart'); } },
       { title: 'Tra cứu trạng thái đơn hàng / bài nộp (ORD-...)', tag: 'TRACK', run: () => { switchView('shop', true); switchShopSubtab('track'); } },
       { title: 'Đăng ký nhận Bộ tài liệu Python qua Gmail (Lead Capture)', tag: 'LEAD', run: () => { switchView('shop', true); switchShopSubtab('lead'); } }
+    ];
+  });
+})();
+  </script>
+  <script id="pyj-mod-z_workspace_shell">
+// =============================================================================
+// VS CODE + NOTION + LINEAR WORKSPACE SHELL CONTROLLER
+// Điều phối Activity Bar 5 không gian, Sidebar thu gọn, Breadcrumb,
+// Panel phải 3 tab (Tiến độ / AI Copilot / Nhanh) & Modal Cài đặt tập trung
+// =============================================================================
+(function () {
+  const SB_OPEN_KEY = 'pyj_ws_sb_open';
+  const RP_PREF_KEY = 'pyj_ws_rp_pref';
+  const HERO_MIN_KEY = 'pyj_ws_hero_min';
+  const NOTE_KEY = 'pyj_m1b_notes';
+
+  let activeWorkspace = 'roadmap';
+  let activeRightTab = 'progress';
+  let activeNavItemKey = 'catalog';
+  let quickNoteTimer = null;
+
+  // 5 Không gian làm việc chính (KHÔNG hiển thị mã nội bộ 1B/1C/1D/2A-2D)
+  const WORKSPACES = {
+    roadmap: {
+      title: 'Lộ trình',
+      showStatus: true,
+      showSources: true,
+      groups: [
+        {
+          label: 'Lộ trình 15 tuần',
+          items: [
+            { key: 'catalog', label: 'Danh mục 15 tuần', run: () => switchView('catalog') },
+            { key: 'evidence', label: 'Evidence Desk', run: () => switchView('evidence') },
+            { key: 'skilltree', label: 'Cây kỹ năng (Skill Tree)', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('skilltree'); } },
+            { key: 'planned', label: 'Kế hoạch vs Thực tế', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('planned'); } }
+          ]
+        },
+        {
+          label: 'Cộng đồng & Tài nguyên',
+          items: [
+            { key: 'community', label: 'Cộng đồng & Blog', run: () => switchView('community') },
+            { key: 'shop', label: 'Tài nguyên & Sản phẩm', run: () => switchView('shop') }
+          ]
+        }
+      ]
+    },
+    ide: {
+      title: 'Code Studio',
+      showStatus: false,
+      showSources: false,
+      groups: [
+        {
+          label: 'Môi trường lập trình',
+          items: [
+            { key: 'code', label: 'Python & HTML Studio', run: () => switchView('code') },
+            { key: 'split', label: 'Chia đôi Đề bài & Code', run: () => { switchView('code'); if (typeof toggleStudioSplitView === 'function') toggleStudioSplitView(true); } },
+            { key: 'diff', label: 'So sánh phiên bản (Diff)', run: () => { if (typeof openDiffViewerModal === 'function') openDiffViewerModal(); else switchView('code'); } }
+          ]
+        },
+        {
+          label: 'Công cụ & GitHub',
+          items: [
+            { key: 'regex', label: 'Phòng test Regex', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('regex'); } },
+            { key: 'snippets', label: 'Kho đoạn mã mẫu', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('snippets'); } },
+            { key: 'devops', label: 'GitHub Live & Drive Audit', run: () => switchView('devops') }
+          ]
+        }
+      ]
+    },
+    study: {
+      title: 'Ôn luyện',
+      showStatus: false,
+      showSources: false,
+      groups: [
+        {
+          label: 'Kiểm tra & Luyện tập',
+          items: [
+            { key: 'quiz_modal', label: 'Trắc nghiệm từng tuần', run: () => openQuizModal() },
+            { key: 'exam', label: 'Phòng thi bấm giờ', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('exam'); } },
+            { key: 'flashcards', label: 'Flashcards (SM-2)', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('flashcards'); } },
+            { key: 'vault', label: 'Kho câu làm sai', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('vault'); } },
+            { key: 'cheat', label: 'Tra cứu Cheat Sheet', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat'); } },
+            { key: 'azota', label: 'Xuất đề chuẩn Azota', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('azota'); } }
+          ]
+        }
+      ]
+    },
+    ai: {
+      title: 'Trợ lý AI',
+      showStatus: false,
+      showSources: false,
+      groups: [
+        {
+          label: 'Không gian AI',
+          items: [
+            { key: 'copilot_open', label: 'Mở AI Copilot (Panel phải)', run: () => openRightPanelTab('copilot', true) },
+            { key: 'prompt', label: 'Tạo Prompt AI (Copy 1 chạm)', run: () => switchView('prompt') },
+            { key: 'ailab', label: 'AI Studio nâng cao', run: () => switchView('ailab') },
+            { key: 'socratic', label: 'Gia sư Socratic 3 cấp độ', run: () => { switchView('ailab'); if (typeof switchAiLabSubtab === 'function') switchAiLabSubtab('socratic'); } },
+            { key: 'ai_history', label: 'Lịch sử phiên Chat AI', run: () => { switchView('ailab'); if (typeof switchAiLabSubtab === 'function') switchAiLabSubtab('history'); } }
+          ]
+        }
+      ]
+    },
+    workspace: {
+      title: 'Năng suất & Báo cáo',
+      showStatus: false,
+      showSources: false,
+      groups: [
+        {
+          label: 'Học tập & Tự động',
+          items: [
+            { key: 'study_focus', label: 'Pomodoro & Âm thanh', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('focus'); } },
+            { key: 'study_deadlines', label: 'Hạn nộp & Mục tiêu', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('deadlines'); } },
+            { key: 'study_bugs', label: 'Nhật ký sửa lỗi', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('bugs'); } },
+            { key: 'workspace', label: 'Kanban · Calendar · Docs', run: () => switchView('workspace') }
+          ]
+        },
+        {
+          label: 'Thống kê & Xuất',
+          items: [
+            { key: 'analytics', label: 'Biểu đồ & Radar kỹ năng', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('charts'); } },
+            { key: 'heatmap', label: 'Chuỗi ngày & Heatmap', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('heatmap'); } },
+            { key: 'report', label: 'Báo cáo & Xuất (XLSX/PDF)', run: () => switchView('report') },
+            { key: 'progressmd', label: 'Tạo mã QR & PROGRESS.md', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('progressmd'); } },
+            { key: 'visualizer', label: 'Trực quan hóa thuật toán', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('visualizer'); } },
+            { key: 'slides', label: 'Chế độ Trình chiếu', run: () => { if (typeof startPresentationMode === 'function') startPresentationMode(); } },
+            { key: 'portfolio', label: 'Hồ sơ năng lực (Portfolio)', run: () => { if (typeof openPortfolioView === 'function') openPortfolioView(); else switchView('portfolio'); } },
+            { key: 'contact', label: 'Liên hệ Gmail', run: () => switchView('contact') }
+          ]
+        }
+      ]
+    }
+  };
+
+  const VIEW_META = {
+    catalog:   { ws: 'roadmap',   label: 'Danh mục tuần', key: 'catalog' },
+    evidence:  { ws: 'roadmap',   label: 'Evidence Desk', key: 'evidence' },
+    community: { ws: 'roadmap',   label: 'Cộng đồng & Blog', key: 'community' },
+    shop:      { ws: 'roadmap',   label: 'Tài nguyên & Sản phẩm', key: 'shop' },
+    code:      { ws: 'ide',       label: 'Code Studio', key: 'code' },
+    devops:    { ws: 'ide',       label: 'GitHub Live & Drive Audit', key: 'devops' },
+    practice:  { ws: 'study',     label: 'Ôn luyện & Công cụ', key: 'cheat' },
+    prompt:    { ws: 'ai',        label: 'Tạo Prompt AI', key: 'prompt' },
+    ailab:     { ws: 'ai',        label: 'AI Studio nâng cao', key: 'ailab' },
+    study:     { ws: 'workspace', label: 'Quản lý học tập', key: 'study_focus' },
+    workspace: { ws: 'workspace', label: 'Kanban & Google Workspace', key: 'workspace' },
+    analytics: { ws: 'workspace', label: 'Biểu đồ & Trưng bày', key: 'analytics' },
+    report:    { ws: 'workspace', label: 'Báo cáo & Xuất dữ liệu', key: 'report' },
+    portfolio: { ws: 'workspace', label: 'Hồ sơ năng lực', key: 'portfolio' },
+    contact:   { ws: 'workspace', label: 'Liên hệ Gmail', key: 'contact' }
+  };
+
+  function isNarrowScreen() {
+    return (window.innerWidth || 1440) < 1366;
+  }
+  function isMobileScreen() {
+    return (window.innerWidth || 1440) <= 960;
+  }
+
+  function updateBackdrop() {
+    const bd = document.getElementById('wsDrawerBackdrop');
+    if (!bd) return;
+    const sbOpen = !document.body.classList.contains('sb-collapsed');
+    const rpOpen = !document.body.classList.contains('rp-collapsed');
+    const show = (isMobileScreen() && sbOpen) || (isNarrowScreen() && rpOpen);
+    bd.classList.toggle('open', show);
+  }
+
+  window.closeMobileDrawers = function () {
+    if (isMobileScreen()) toggleLeftSidebar(false, true);
+    if (isNarrowScreen()) toggleRightPanel(false, true);
+  };
+
+  // --- Left Sidebar Collapse / Expand (Ctrl + B) ---
+  window.toggleLeftSidebar = function (force, silent) {
+    const currentlyOpen = !document.body.classList.contains('sb-collapsed');
+    const nextOpen = typeof force === 'boolean' ? force : !currentlyOpen;
+    document.body.classList.toggle('sb-collapsed', !nextOpen);
+    if (!isMobileScreen()) {
+      safeLocalSet(SB_OPEN_KEY, nextOpen ? '1' : '0');
+    }
+    const topBtn = document.getElementById('btnToggleLeftSidebar');
+    if (topBtn) topBtn.classList.toggle('active', nextOpen);
+    updateBackdrop();
+    if (!silent) {
+      // Smoothly notify CodeMirror / charts if visible
+      try { window.dispatchEvent(new Event('resize')); } catch (_e) {}
+    }
+  };
+
+  // --- Right Secondary Side Bar (Alt + R) + 3 Tabs ---
+  window.toggleRightPanel = function (force, skipSave) {
+    const currentlyOpen = !document.body.classList.contains('rp-collapsed');
+    const nextOpen = typeof force === 'boolean' ? force : !currentlyOpen;
+    document.body.classList.toggle('rp-collapsed', !nextOpen);
+    if (!skipSave && !isNarrowScreen()) {
+      safeLocalSet(RP_PREF_KEY, nextOpen ? 'open' : 'closed');
+    }
+    const btn = document.getElementById('btnToggleRightPanel');
+    if (btn) btn.classList.toggle('active', nextOpen);
+    updateBackdrop();
+    try { window.dispatchEvent(new Event('resize')); } catch (_e) {}
+  };
+
+  window.openRightPanelTab = function (tabKey, ensureOpen) {
+    activeRightTab = (tabKey === 'copilot' || tabKey === 'quick') ? tabKey : 'progress';
+    document.querySelectorAll('#rightPanel .rp-tab').forEach((t) => {
+      t.classList.toggle('active', t.dataset.rptab === activeRightTab);
+    });
+    document.querySelectorAll('#rightPanel .rp-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'rpPane_' + activeRightTab);
+    });
+    if (ensureOpen) {
+      toggleRightPanel(true, false);
+    }
+    if (activeRightTab === 'copilot') {
+      const box = document.getElementById('chatMessages');
+      if (box && !box.children.length && typeof initChatGreeting === 'function') initChatGreeting();
+    }
+    if (activeRightTab === 'quick') {
+      loadQuickPanelNote();
+    }
+  };
+
+  // --- Activity Bar Workspace Selector ---
+  window.selectActivityWorkspace = function (wsKey, skipNavigate) {
+    if (!WORKSPACES[wsKey]) return;
+    const changed = activeWorkspace !== wsKey;
+    activeWorkspace = wsKey;
+
+    document.querySelectorAll('#activityBar .ab-btn[data-ws]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ws === wsKey);
+    });
+    renderWorkspaceSidebar();
+
+    // Open sidebar if collapsed when user clicks an Activity Bar icon
+    if (!skipNavigate && document.body.classList.contains('sb-collapsed')) {
+      toggleLeftSidebar(true, true);
+    }
+
+    // Navigate to default primary view of that workspace when switching via icon click
+    if (!skipNavigate && changed) {
+      if (wsKey === 'roadmap') switchView('catalog');
+      else if (wsKey === 'ide') switchView('code');
+      else if (wsKey === 'study') { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat'); }
+      else if (wsKey === 'ai') { switchView('prompt'); openRightPanelTab('copilot', !isNarrowScreen()); }
+      else if (wsKey === 'workspace') { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('focus'); }
+    }
+  };
+
+  function renderWorkspaceSidebar() {
+    const ws = WORKSPACES[activeWorkspace] || WORKSPACES.roadmap;
+    const titleEl = document.getElementById('sbWorkspaceTitle');
+    const navEl = document.getElementById('sbDynamicNav');
+    const stSec = document.getElementById('sbStatusSection');
+    const srcSec = document.getElementById('sbSourceLinks');
+    if (titleEl) titleEl.textContent = ws.title;
+    if (stSec) stSec.style.display = ws.showStatus ? 'block' : 'none';
+    if (srcSec) srcSec.style.display = ws.showSources ? 'block' : 'none';
+    if (!navEl) return;
+
+    navEl.innerHTML = ws.groups.map((grp) => (
+      '<div class="sb-section">' +
+        '<div class="sb-group-label">' + esc(grp.label) + '</div>' +
+        '<div class="sb-link-list">' +
+          grp.items.map((it) => (
+            '<button type="button" class="nav-btn' + (activeNavItemKey === it.key ? ' active' : '') + '" data-wsitem="' + esc(it.key) + '" onclick="runWorkspaceItem(\'' + esc(activeWorkspace) + '\',\'' + esc(it.key) + '\')">' +
+              '<span class="nav-left"><span class="nav-dot"></span>' + esc(it.label) + '</span>' +
+            '</button>'
+          )).join('') +
+        '</div>' +
+      '</div>'
+    )).join('');
+  }
+
+  window.runWorkspaceItem = function (wsKey, itemKey) {
+    const ws = WORKSPACES[wsKey];
+    if (!ws) return;
+    let found = null;
+    ws.groups.forEach((g) => {
+      g.items.forEach((it) => { if (it.key === itemKey) found = it; });
+    });
+    if (!found) return;
+    activeNavItemKey = itemKey;
+    updateBreadcrumb(ws.title, found.label);
+    renderWorkspaceSidebar();
+    if (isMobileScreen()) toggleLeftSidebar(false, true);
+    try { found.run(); } catch (e) { reportRuntimeError('workspaceItem', e); }
+  };
+
+  function updateBreadcrumb(wsLabel, viewLabel) {
+    const wsEl = document.getElementById('bcWorkspace');
+    const vwEl = document.getElementById('bcView');
+    if (wsEl && wsLabel) wsEl.textContent = wsLabel;
+    if (vwEl && viewLabel) vwEl.textContent = viewLabel;
+  }
+
+  // --- Contextual Hero Banner Collapse Toggle ---
+  window.toggleHeroBanner = function (minimize) {
+    const zone = document.getElementById('catalogHeroZone');
+    if (!zone) return;
+    const next = typeof minimize === 'boolean' ? minimize : !zone.classList.contains('hero-minimized');
+    zone.classList.toggle('hero-minimized', next);
+    safeLocalSet(HERO_MIN_KEY, next ? '1' : '0');
+  };
+
+  // --- Unified Settings Modal ---
+  window.openSettingsModal = function () {
+    if (typeof applyTypography === 'function') {
+      try { applyTypography(); } catch (_e) {}
+    }
+    const bd = document.getElementById('settingsModalBackdrop');
+    if (bd) bd.classList.add('open');
+  };
+  window.closeSettingsModal = function () {
+    const bd = document.getElementById('settingsModalBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  // --- Right Panel Quick Tab: Week Sticky Note synced with Stage 1B ---
+  function readAllNotes() {
+    try { return JSON.parse(safeLocalGet(NOTE_KEY, '{}') || '{}') || {}; } catch (_e) { return {}; }
+  }
+  function populateQuickNoteWeeks() {
+    const sel = document.getElementById('rpQuickNoteWeek');
+    if (!sel) return;
+    const prev = sel.value || '01';
+    const weeks = getActiveWeeks();
+    sel.innerHTML = weeks.map((w) => '<option value="' + esc(w.num) + '">Week ' + esc(w.num) + ' — ' + esc(w.title) + '</option>').join('');
+    sel.value = weeks.some((w) => w.num === prev) ? prev : (weeks[0] ? weeks[0].num : '01');
+  }
+
+  window.loadQuickPanelNote = function () {
+    const sel = document.getElementById('rpQuickNoteWeek');
+    const ta = document.getElementById('rpQuickNoteArea');
+    const lbl = document.getElementById('rpQuickNoteSaved');
+    if (!sel || !ta) return;
+    if (!sel.options.length) populateQuickNoteWeeks();
+    const map = readAllNotes();
+    ta.value = map[sel.value] || '';
+    if (lbl) lbl.textContent = ta.value ? 'Đã lưu' : 'Trống';
+  };
+
+  window.onQuickPanelNoteInput = function () {
+    const sel = document.getElementById('rpQuickNoteWeek');
+    const ta = document.getElementById('rpQuickNoteArea');
+    const lbl = document.getElementById('rpQuickNoteSaved');
+    if (!sel || !ta) return;
+    if (lbl) lbl.textContent = 'Đang lưu...';
+    clearTimeout(quickNoteTimer);
+    quickNoteTimer = setTimeout(() => {
+      const map = readAllNotes();
+      const val = ta.value.trim();
+      if (val) map[sel.value] = val; else delete map[sel.value];
+      safeLocalSet(NOTE_KEY, JSON.stringify(map));
+      if (lbl) lbl.textContent = val ? 'Đã lưu ✓' : 'Đã xóa';
+      if (typeof renderGrid === 'function') renderGrid();
+    }, 450);
+  };
+
+  // --- Dock Stage 1B Mini Pomodoro & Mini Deadline into Right Panel "Nhanh" Tab ---
+  function dockQuickWidgets() {
+    const pomoCard = document.getElementById('miniPomoCard');
+    const dlCard = document.getElementById('miniDlCard');
+    const pomoSlot = document.getElementById('rpQuickPomoSlot');
+    const dlSlot = document.getElementById('rpQuickDlSlot');
+    if (pomoCard && pomoSlot && pomoCard.parentNode !== pomoSlot) pomoSlot.appendChild(pomoCard);
+    if (dlCard && dlSlot && dlCard.parentNode !== dlSlot) dlSlot.appendChild(dlCard);
+  }
+
+  // --- Boot Workspace Shell ---
+  function mountWorkspaceShell() {
+    document.body.dataset.view = 'catalog';
+
+    // Restore Hero minimized preference
+    if (safeLocalGet(HERO_MIN_KEY, '0') === '1') {
+      const zone = document.getElementById('catalogHeroZone');
+      if (zone) zone.classList.add('hero-minimized');
+    }
+
+    // Restore Left Sidebar state (mobile defaults collapsed; desktop remembers preference)
+    const savedSb = safeLocalGet(SB_OPEN_KEY, '1');
+    const initSbOpen = isMobileScreen() ? false : (savedSb !== '0');
+    toggleLeftSidebar(initSbOpen, true);
+
+    // Smart Right Panel default: open on catalog at >= 1366px (unless manually closed), collapsed on < 1366px
+    const savedRp = safeLocalGet(RP_PREF_KEY, '');
+    const initRpOpen = isNarrowScreen() ? false : (savedRp !== 'closed');
+    toggleRightPanel(initRpOpen, true);
+
+    renderWorkspaceSidebar();
+    populateQuickNoteWeeks();
+    loadQuickPanelNote();
+    dockQuickWidgets();
+
+    // Update Mini Sound badge in Right Panel when sound buttons clicked
+    const origPlay = window.playAmbientSound;
+    if (typeof origPlay === 'function') {
+      window.playAmbientSound = function (type) {
+        origPlay(type);
+        const lbl = document.getElementById('rpSoundLbl');
+        const map = { white: 'White Noise', pink: 'Pink Noise', rain: 'Tiếng mưa', off: 'Tắt' };
+        if (lbl) lbl.textContent = map[type] || 'Tắt';
+      };
+    }
+
+    // Keyboard shortcuts: Ctrl + B (Left Sidebar), Alt + R (Right Panel)
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleLeftSidebar();
+      } else if (e.altKey && !e.ctrlKey && e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        toggleRightPanel();
+      }
+    });
+
+    // Keep drawers & backdrop sane on viewport resize
+    window.addEventListener('resize', function () {
+      updateBackdrop();
+    });
+
+    // Enhance Shortcuts Modal with new workspace shortcuts
+    const kbdGrid = document.querySelector('#shortcutsBackdrop .kbd-grid');
+    if (kbdGrid && !document.getElementById('kbdCtrlB')) {
+      kbdGrid.insertAdjacentHTML('afterbegin',
+        '<div class="kbd-row" id="kbdCtrlB"><span>Thu gọn / Mở rộng Sidebar trái</span><span class="kbd-keys"><span class="kbd-cap">Ctrl</span>+<span class="kbd-cap">B</span></span></div>' +
+        '<div class="kbd-row"><span>Đóng / Mở Panel phải &amp; AI Copilot</span><span class="kbd-keys"><span class="kbd-cap">Alt</span>+<span class="kbd-cap">R</span></span></div>'
+      );
+    }
+  }
+
+  // React to every view switch (from Sidebar, Ctrl+K, Hero CTA, Card buttons, etc.)
+  PYJ.on('viewSwitched', function (ev) {
+    const name = (ev && ev.name) || 'catalog';
+    document.body.dataset.view = name;
+    const meta = VIEW_META[name];
+    if (meta) {
+      activeWorkspace = meta.ws;
+      activeNavItemKey = meta.key;
+      selectActivityWorkspace(meta.ws, true);
+      updateBreadcrumb((WORKSPACES[meta.ws] && WORKSPACES[meta.ws].title) || 'Lộ trình', meta.label);
+    }
+
+    // Auto-collapse Right Panel on Code Studio so IDE gets full width; restore on Catalog if preferred
+    if (name === 'code') {
+      toggleRightPanel(false, true);
+    } else if (name === 'catalog' && !isNarrowScreen() && safeLocalGet(RP_PREF_KEY, '') !== 'closed') {
+      toggleRightPanel(true, true);
+    }
+  });
+
+  PYJ.on('dataLoaded', function () {
+    populateQuickNoteWeeks();
+    loadQuickPanelNote();
+  });
+
+  PYJ.on('afterBoot', function () {
+    mountWorkspaceShell();
+    // Ensure Stage 1B widgets mounted before/after are docked cleanly
+    setTimeout(dockQuickWidgets, 60);
+  });
+
+  PYJ.cmdProviders.push(function () {
+    return [
+      { title: 'Thu gọn / Mở rộng Sidebar trái (Ctrl + B)', tag: 'UI', run: () => toggleLeftSidebar() },
+      { title: 'Mở / Đóng Panel phải — Tiến độ, AI Copilot & Nhanh (Alt + R)', tag: 'UI', run: () => toggleRightPanel() },
+      { title: 'Mở thẳng AI Copilot ở Panel phải', tag: 'AI', run: () => openRightPanelTab('copilot', true) },
+      { title: 'Mở tab Nhanh (Pomodoro · Ghi chú · Âm thanh tập trung)', tag: 'QUICK', run: () => openRightPanelTab('quick', true) },
+      { title: 'Mở Cài đặt hiển thị (26+ Theme, Custom, Auto Theme, Cỡ chữ, VI/EN)', tag: 'SET', run: () => openSettingsModal() },
+      { title: 'Thu gọn / Hiện lại Banner giới thiệu Danh mục tuần', tag: 'UI', run: () => toggleHeroBanner() }
     ];
   });
 })();

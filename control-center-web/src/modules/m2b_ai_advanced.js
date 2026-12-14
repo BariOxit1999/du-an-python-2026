@@ -536,7 +536,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navAiLab';
       btn.setAttribute('onclick', "switchView('ailab')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>AI Studio Nâng cao</span><span class="nav-count">2B</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>AI Studio Nâng cao</span>';
       navGroup.appendChild(btn);
     }
 

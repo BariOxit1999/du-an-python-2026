@@ -649,7 +649,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navStudy';
       btn.setAttribute('onclick', "switchView('study')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Quản lý học tập</span><span class="nav-count">1B</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Quản lý học tập</span>';
       navGroup.appendChild(btn);
     }
 
@@ -696,13 +696,20 @@
         '<div class="mini-widget-head"><span>⏳ Hạn nộp gần nhất</span><button type="button" class="btn" onclick="switchView(\'study\', true); switchStudySubtab(\'deadlines\')">Quản lý</button></div>' +
         '<div id="miniDeadlineBox"></div>';
 
-      const chartCard = rightPanel.querySelector('.chart-card');
-      if (chartCard && chartCard.nextSibling) {
-        rightPanel.insertBefore(pomoCard, chartCard.nextSibling);
-        rightPanel.insertBefore(dlCard, pomoCard.nextSibling);
+      const pomoSlot = document.getElementById('rpQuickPomoSlot');
+      const dlSlot = document.getElementById('rpQuickDlSlot');
+      if (pomoSlot && dlSlot) {
+        pomoSlot.appendChild(pomoCard);
+        dlSlot.appendChild(dlCard);
       } else {
-        rightPanel.appendChild(pomoCard);
-        rightPanel.appendChild(dlCard);
+        const chartCard = rightPanel.querySelector('.chart-card');
+        if (chartCard && chartCard.nextSibling) {
+          rightPanel.insertBefore(pomoCard, chartCard.nextSibling);
+          rightPanel.insertBefore(dlCard, pomoCard.nextSibling);
+        } else {
+          rightPanel.appendChild(pomoCard);
+          rightPanel.appendChild(dlCard);
+        }
       }
     }
 

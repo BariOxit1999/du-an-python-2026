@@ -205,10 +205,15 @@
 
   window.openDisplayModal = function () {
     applyTypography();
-    const bd = document.getElementById('displayModalBackdrop');
+    if (typeof window.openSettingsModal === 'function') {
+      window.openSettingsModal();
+      return;
+    }
+    const bd = document.getElementById('settingsModalBackdrop') || document.getElementById('displayModalBackdrop');
     if (bd) bd.classList.add('open');
   };
   window.closeDisplayModal = function () {
+    if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
     const bd = document.getElementById('displayModalBackdrop');
     if (bd) bd.classList.remove('open');
   };
@@ -336,13 +341,15 @@
 
     const srch = document.getElementById('searchInput');
     if (srch) srch.placeholder = d.searchPh;
+    const cmdTxt = document.getElementById('cmdTriggerText');
+    if (cmdTxt) cmdTxt.textContent = currentLang === 'en' ? 'Search weeks, tools, or commands...' : 'Tìm tuần, tính năng hoặc lệnh...';
     const langBtn = document.getElementById('langToggleBtn');
-    if (langBtn) langBtn.textContent = currentLang === 'vi' ? 'VI' : 'EN';
+    if (langBtn) langBtn.textContent = currentLang === 'vi' ? 'Ngôn ngữ: VI' : 'Language: EN';
     const zenBtn = document.getElementById('zenModeBtn');
-    if (zenBtn) zenBtn.textContent = document.body.classList.contains('zen-mode') ? d.zenExit : d.zenBtn;
+    if (zenBtn) zenBtn.textContent = document.body.classList.contains('zen-mode') ? d.zenExit : (d.zenBtn + ' (Alt+Z)');
 
-    const syncBtns = document.querySelectorAll('.top-bar .sync-btn');
-    if (syncBtns[0]) syncBtns[0].textContent = d.syncBtn;
+    const syncLbl = document.getElementById('syncBtnLabel');
+    if (syncLbl) syncLbl.textContent = currentLang === 'en' ? 'Sync' : 'Đồng bộ';
 
     const heroBtns = document.querySelectorAll('.hero-actions .hero-cta span:first-child');
     if (heroBtns[0]) heroBtns[0].textContent = d.heroCtaDrive;
@@ -367,13 +374,13 @@
     applyLanguage(currentLang === 'vi' ? 'en' : 'vi', false);
   };
 
-  // --- #7 Interactive Onboarding Tour (5 steps) ---
+  // --- #7 Interactive Onboarding Tour (5 steps — VS Code Workspace Shell) ---
   const TOUR_STEPS = [
-    { selector: '#sidebar', title: '1. Thanh điều hướng & 26+ Theme', text: 'Chuyển nhanh giữa các phân hệ học tập, lọc trạng thái, chọn 26+ bộ Theme, Auto Theme và chia sẻ mã màu Custom.' },
-    { selector: '.top-bar', title: '2. Tìm kiếm, Zen Mode, VI/EN & Thông báo', text: 'Tìm kiếm tức thì 15 tuần, bật Chế độ Tập trung (Alt+Z), đổi song ngữ VI/EN, chỉnh phông chữ (Aa), xem thông báo và đăng nhập Admin.' },
-    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Mỗi thẻ tuần cho phép mở Drive, nhảy vào Code Studio, Tạo Prompt AI, làm Trắc nghiệm, Ghim yêu thích, Ghi chú nhanh và tạo mã QR.' },
-    { selector: '.right-panel', title: '4. Hồ sơ & Tiến độ 4 giai đoạn', text: 'Theo dõi vòng tròn tiến độ tổng thể, biểu đồ 4 giai đoạn, Pomodoro, đếm ngược hạn nộp bài và truy cập nhanh Drive.' },
-    { selector: '.elevator-dock', title: '5. Trợ lý AI Studio, Ctrl + K & Thang máy', text: 'Mở Chat Bot 2 chế độ (Gemini AI Studio / Offline), nhấn Ctrl+K tìm mọi lệnh, nhấn ? xem bảng phím tắt, hoặc cuộn mượt đầu/cuối trang.' }
+    { selector: '#activityBar', title: '1. Thanh không gian làm việc (Activity Bar)', text: 'Chọn nhanh 5 khu vực: Lộ trình, Code Studio, Ôn luyện, Trợ lý AI và Năng suất & Báo cáo. Nhấn Ctrl+B để thu gọn/mở rộng Sidebar.' },
+    { selector: '#wsTopBar', title: '2. Thanh Top Bar 1 dòng gọn gàng', text: 'Hiển thị vị trí hiện tại, ô tìm lệnh nhanh Ctrl+K, đồng bộ Drive, Thông báo, nút mở Panel phải / AI Copilot (Alt+R) và Cài đặt (⚙).' },
+    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Tìm kiếm & lọc ngay trong danh mục. Mỗi thẻ tuần hỗ trợ mở Drive, Code Studio, Tạo Prompt, Trắc nghiệm, Ghim, Ghi chú và mã QR.' },
+    { selector: '#rightPanel', title: '4. Panel phải 3 tab (Tiến độ · AI Copilot · Nhanh)', text: 'Theo dõi tiến độ 4 giai đoạn, trò chuyện trực tiếp với AI Copilot không che nội dung, hoặc dùng nhanh Pomodoro, Ghi chú tuần và Âm thanh tập trung.' },
+    { selector: '#btnOpenSettings', title: '5. Cài đặt tập trung (26+ Theme · Cỡ chữ · VI/EN · Zen)', text: 'Mọi tùy chỉnh giao diện (26+ bộ Theme, Custom Theme, Auto Theme, cỡ chữ Aa, ngôn ngữ VI/EN, Zen Mode Alt+Z và Phím tắt ?) được gom gọn tại đây.' }
   ];
 
   function clearTourHighlight() {
@@ -460,136 +467,44 @@
   }
 
   function renderContactDock() {
-    const dock = document.getElementById('floatingContactDock');
-    const items = document.getElementById('contactDockItems');
-    if (!dock || !items) return;
-    dock.classList.toggle('hidden-dock', !dockCfg.visible);
-    dock.classList.toggle('collapsed', Boolean(dockCfg.collapsed));
+    // Đã gỡ bỏ nút nổi góc dưới trái — gắn liên kết gọn vào Profile Panel phải & tab Liên hệ Gmail
+    const linksHtml = [
+      dockCfg.github ? '<a class="social-chip" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener"><span>⌘</span><span>GitHub</span></a>' : '',
+      dockCfg.repo ? '<a class="social-chip" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener"><span>★</span><span>Repo 2026</span></a>' : '',
+      '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
+      dockCfg.zalo ? '<a class="social-chip" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener"><span>Z</span><span>Zalo</span></a>' : '',
+      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : '',
+      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : ''
+    ].filter(Boolean).join('');
 
-    const links = [
-      dockCfg.github ? '<a class="contact-fab" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener">⌘ GitHub</a>' : '',
-      dockCfg.repo ? '<a class="contact-fab" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener">★ Repo 2026</a>' : '',
-      '<button type="button" class="contact-fab" onclick="switchView(\'contact\', true)">✉ Gửi Gmail</button>',
-      dockCfg.zalo ? '<a class="contact-fab" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener">Z Zalo</a>' : '',
-      dockCfg.messenger ? '<a class="contact-fab" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener">⚡ Messenger</a>' : '',
-      dockCfg.facebook ? '<a class="contact-fab" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener">f Facebook</a>' : ''
-    ].filter(Boolean);
-    items.innerHTML = links.join('');
-    const tog = document.getElementById('contactDockToggle');
-    if (tog) tog.textContent = dockCfg.collapsed ? '☎ Liên hệ' : '✕ Thu gọn';
+    const prof = document.getElementById('profileContactLinks');
+    if (prof) prof.innerHTML = linksHtml;
+    const ct = document.getElementById('contactSocialLinks');
+    if (ct) ct.innerHTML = linksHtml;
   }
 
   window.toggleContactDockCollapse = function () {
-    dockCfg.collapsed = !dockCfg.collapsed;
-    safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
-    renderContactDock();
+    switchView('contact', true);
   };
 
   window.saveContactDockSettings = function () {
-    const vis = document.getElementById('dockVisibleChk');
     const zalo = document.getElementById('dockZaloInp');
     const msg = document.getElementById('dockMsgInp');
     const fb = document.getElementById('dockFbInp');
-    if (vis) dockCfg.visible = vis.checked;
     if (zalo) dockCfg.zalo = zalo.value.trim();
     if (msg) dockCfg.messenger = msg.value.trim();
     if (fb) dockCfg.facebook = fb.value.trim();
     safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
     renderContactDock();
-    showToast('Đã lưu cấu hình thanh liên hệ nổi');
+    showToast('Đã lưu liên kết cá nhân (hiển thị trong Profile & Liên hệ)');
   };
 
   // --- Mount Stage 1A UI into existing DOM ---
   function mountStage1A() {
-    // 1. Top-bar buttons: Aa (Display), Zen, VI/EN, Bell (Notifications)
-    const topBar = document.querySelector('.top-bar');
-    const adminBtn = document.getElementById('adminStatusBtn');
-    if (topBar && !document.getElementById('zenModeBtn')) {
-      const frag = document.createElement('span');
-      frag.style.display = 'inline-flex';
-      frag.style.gap = '6px';
-      frag.style.flexWrap = 'wrap';
-      frag.innerHTML =
-        '<button type="button" class="top-tool-btn" id="zenModeBtn" onclick="toggleZenMode()" title="Chế độ Tập trung (Alt + Z)">⛶ Zen</button>' +
-        '<button type="button" class="top-tool-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Chuyển đổi song ngữ VI / EN">VI</button>' +
-        '<button type="button" class="top-tool-btn" id="typoBtn" onclick="openDisplayModal()" title="Phông chữ, cỡ chữ, thanh liên hệ & Hướng dẫn">Aa</button>' +
-        '<button type="button" class="top-tool-btn" id="shortcutsBtn" onclick="openShortcutsModal()" title="Bảng tra cứu phím tắt (?)">?</button>' +
-        '<button type="button" class="top-tool-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Trung tâm thông báo">🔔<span class="notif-badge hidden" id="notifBadge">0</span></button>';
-      if (adminBtn && adminBtn.parentNode === topBar) {
-        topBar.insertBefore(frag, adminBtn);
-      } else {
-        topBar.appendChild(frag);
-      }
-    }
-
-    // 2. Auto Theme + Custom Share inside sidebar-bottom
-    const sbBottom = document.querySelector('.sidebar-bottom');
-    if (sbBottom && !document.getElementById('autoThemeSelect')) {
-      const autoRow = document.createElement('div');
-      autoRow.className = 'auto-theme-row';
-      autoRow.innerHTML =
-        '<span>Auto Theme</span>' +
-        '<select id="autoThemeSelect" onchange="setAutoThemeMode(this.value)">' +
-          '<option value="off">Thủ công</option>' +
-          '<option value="time">Theo giờ (6h–18h)</option>' +
-          '<option value="os">Theo Hệ điều hành</option>' +
-        '</select>';
-      sbBottom.insertBefore(autoRow, document.getElementById('customThemeBox'));
-    }
-
-    const ctBox = document.getElementById('customThemeBox');
-    if (ctBox && !document.getElementById('customThemeShareInput')) {
-      const shareDiv = document.createElement('div');
-      shareDiv.className = 'custom-share-box';
-      shareDiv.innerHTML =
-        '<input id="customThemeShareInput" type="text" placeholder="Mã màu PYJ-THEME:... hoặc JSON">' +
-        '<div class="custom-share-btns">' +
-          '<button type="button" class="reset-custom-btn" onclick="exportCustomThemeCode()">Xuất mã</button>' +
-          '<button type="button" class="reset-custom-btn" onclick="importCustomThemeCode()">Áp dụng</button>' +
-        '</div>';
-      ctBox.appendChild(shareDiv);
-    }
-
-    // 3. Modals & Panels (Display/Typo, Shortcuts, Notifications, Onboarding Tour, Contact Dock)
-    if (!document.getElementById('displayModalBackdrop')) {
+    // 1. Shortcuts Modal, Notification Center Drawer & Onboarding Tour (Top-bar & Settings Modal đã có sẵn trong Index.html)
+    if (!document.getElementById('shortcutsBackdrop')) {
       const wrap = document.createElement('div');
       wrap.innerHTML =
-        // Display & Typography + Contact Dock config modal
-        '<div class="modal-backdrop" id="displayModalBackdrop" onclick="if(event.target===this) closeDisplayModal()">' +
-          '<div class="modal-box" role="dialog" aria-label="Hiển thị & Phông chữ">' +
-            '<div class="modal-head"><div><h3>Hiển thị, Phông chữ &amp; Tiện ích</h3><small>Tùy chỉnh cỡ chữ 13–18px, giãn dòng, font Code &amp; Thanh liên hệ</small></div>' +
-            '<button type="button" class="chat-icon-btn" onclick="closeDisplayModal()">✕</button></div>' +
-            '<div class="modal-body">' +
-              '<div class="form-field"><label>Cỡ chữ toàn trang: <strong id="typoFontSizeVal">15px</strong></label>' +
-              '<input id="typoFontSize" type="range" min="13" max="18" step="1" value="15" oninput="updateTypographySetting()"></div>' +
-              '<div class="form-grid">' +
-                '<div class="form-field"><label for="typoLineHeight">Giãn dòng</label><select id="typoLineHeight" onchange="updateTypographySetting()">' +
-                  '<option value="1.4">Gọn (1.4)</option><option value="1.55">Chuẩn (1.55)</option><option value="1.7">Thoáng (1.7)</option><option value="1.85">Rộng (1.85)</option>' +
-                '</select></div>' +
-                '<div class="form-field"><label for="typoMonoFont">Font Code Studio</label><select id="typoMonoFont" onchange="updateTypographySetting()">' +
-                  '<option value="\'Cascadia Code\', Consolas, ui-monospace, monospace">Cascadia / Consolas</option>' +
-                  '<option value="\'JetBrains Mono\', Consolas, monospace">JetBrains Mono</option>' +
-                  '<option value="\'Fira Code\', Consolas, monospace">Fira Code</option>' +
-                  '<option value="\'Courier New\', Courier, monospace">Courier New</option>' +
-                '</select></div>' +
-              '</div>' +
-              '<div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">' +
-                '<label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:700"><input type="checkbox" id="dockVisibleChk"> Hiện thanh liên hệ nổi góc trái dưới</label>' +
-                '<div class="form-grid">' +
-                  '<div class="form-field"><label for="dockZaloInp">Link Zalo (tùy chọn)</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>' +
-                  '<div class="form-field"><label for="dockMsgInp">Link Messenger (tùy chọn)</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>' +
-                '</div>' +
-                '<div class="form-field"><label for="dockFbInp">Link Facebook (tùy chọn)</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>' +
-                '<div class="btn-bar">' +
-                  '<button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">Lưu thanh liên hệ</button>' +
-                  '<button type="button" class="btn" onclick="resetTypography()">Khôi phục cỡ chữ</button>' +
-                  '<button type="button" class="btn" onclick="closeDisplayModal(); startOnboardingTour();">Xem lại hướng dẫn</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
         // Shortcuts Modal (?)
         '<div class="modal-backdrop" id="shortcutsBackdrop" onclick="if(event.target===this) closeShortcutsModal()">' +
           '<div class="modal-box" role="dialog" aria-label="Bảng tra cứu phím tắt">' +
@@ -603,7 +518,7 @@
               '<div class="kbd-row"><span>Lưu code lên Google Drive (Code Studio)</span><span class="kbd-keys"><span class="kbd-cap">Ctrl</span>+<span class="kbd-cap">S</span></span></div>' +
               '<div class="kbd-row"><span>Thụt lề 4 dấu cách trong Editor</span><span class="kbd-keys"><span class="kbd-cap">Tab</span></span></div>' +
               '<div class="kbd-row"><span>Chuyển Slide trong Chế độ Trình chiếu</span><span class="kbd-keys"><span class="kbd-cap">←</span><span class="kbd-cap">→</span></span></div>' +
-              '<div class="kbd-row"><span>Đóng mọi hộp thoại / Chat / Slide</span><span class="kbd-keys"><span class="kbd-cap">ESC</span></span></div>' +
+              '<div class="kbd-row"><span>Đóng mọi hộp thoại / Menu</span><span class="kbd-keys"><span class="kbd-cap">ESC</span></span></div>' +
             '</div></div>' +
           '</div>' +
         '</div>' +
@@ -632,12 +547,6 @@
               '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-
-        // Floating Contact Dock
-        '<div class="contact-dock collapsed" id="floatingContactDock" aria-label="Thanh liên hệ đa kênh nổi">' +
-          '<button type="button" class="contact-fab toggle-fab" id="contactDockToggle" onclick="toggleContactDockCollapse()">☎ Liên hệ</button>' +
-          '<div class="contact-dock-items" id="contactDockItems"></div>' +
         '</div>';
       document.body.appendChild(wrap);
     }

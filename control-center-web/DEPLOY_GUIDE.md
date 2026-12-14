@@ -40,7 +40,8 @@ Vào biểu tượng bánh răng **Cài đặt dự án (Project Settings)** →
 
 | Thuộc tính (Property) | Mức độ | Mô tả & Cách lấy |
 |---|---|---|
-| `GEMINI_API_KEY` | Khuyên dùng | Khóa API miễn phí từ https://aistudio.google.com/apikey để bật **AI Studio Chat** (mặc định `gemini-3.5-flash-lite`, tự fallback khi model cũ ngừng hỗ trợ), **Trắc nghiệm AI**, **Sửa lỗi Traceback**, **Rubric Reviewer**, **Socratic Tutor**, **Vision phân tích ảnh lỗi**, **Sinh Pytest**, **Dịch code** và **Soạn `evidence.md`**. |
+| `GEMINI_API_KEY` | Khuyên dùng | Khóa API miễn phí từ https://aistudio.google.com/apikey để bật **AI Copilot**, **Trắc nghiệm AI**, **Sửa lỗi Traceback**, **Rubric Reviewer**, **Socratic Tutor**, **Vision phân tích ảnh lỗi**, **Sinh Pytest**, **Dịch code** và **Soạn `evidence.md`**. |
+| `GEMINI_MODEL` | Tùy chọn | Tên model Gemini mặc định ưu tiên (nếu bỏ trống sẽ dùng `gemini-3.5-flash-lite`, giúp dễ nâng cấp model sau này mà không cần sửa code). |
 | `ADMIN_PASSWORD` | Khuyên dùng | Mật khẩu đăng nhập **Admin** (dùng token SHA-256 lưu 6 giờ, chống dò mật khẩu khóa 5 phút nếu sai 5 lần liên tiếp). Mặc định `python2026` nếu chưa đặt. |
 | `ADMIN_USERNAME` | Tùy chọn | Tên đăng nhập Admin (mặc định: `admin`). |
 | `CONTACT_EMAIL` | Tùy chọn | Email nhận tin nhắn từ tab **Liên hệ Gmail** và **Báo cáo định kỳ Chủ nhật**. Nếu bỏ trống, tự dùng Gmail tài khoản triển khai Apps Script. |

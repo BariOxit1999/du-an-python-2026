@@ -500,7 +500,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navPractice';
       btn.setAttribute('onclick', "switchView('practice')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Ôn luyện &amp; Công cụ</span><span class="nav-count">1C</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Ôn luyện &amp; Công cụ</span>';
       navGroup.appendChild(btn);
     }
 

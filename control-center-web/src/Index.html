@@ -1186,171 +1186,222 @@
   </style>
   <!-- {{MODULES_CSS}} -->
 </head>
-<body>
-  <div class="app">
-    <!-- ========== LEFT SIDEBAR ========== -->
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" id="brandDriveLink" href="https://drive.google.com/">
-        <div class="brand-icon">✦</div>
-        <div>
-          <div class="brand-name">PYTHON JOURNEY</div>
-          <div class="brand-sub">Single Control Center</div>
-        </div>
-      </a>
-
-      <div>
-        <div class="nav-section-title">Điều hành</div>
-        <div class="nav-group">
-          <button class="nav-btn active" id="navCatalog" onclick="switchView('catalog')">
-            <span class="nav-left"><span class="nav-dot"></span>Danh mục tuần</span>
-          </button>
-          <button class="nav-btn" id="navEvidence" onclick="switchView('evidence')">
-            <span class="nav-left"><span class="nav-dot"></span>Evidence Desk</span>
-          </button>
-          <button class="nav-btn" id="navCode" onclick="switchView('code')">
-            <span class="nav-left"><span class="nav-dot"></span>Code Studio</span>
-            <span class="nav-count">Run</span>
-          </button>
-          <button class="nav-btn" id="navPrompt" onclick="switchView('prompt')">
-            <span class="nav-left"><span class="nav-dot"></span>Tạo Prompt AI</span>
-            <span class="nav-count">Copy</span>
-          </button>
-          <button class="nav-btn" id="navReport" onclick="switchView('report')">
-            <span class="nav-left"><span class="nav-dot"></span>Báo cáo &amp; Xuất</span>
-            <span class="nav-count">XLSX</span>
-          </button>
-          <button class="nav-btn" id="navContact" onclick="switchView('contact')">
-            <span class="nav-left"><span class="nav-dot"></span>Liên hệ Gmail</span>
-            <span class="nav-count">Mail</span>
-          </button>
+<body data-view="catalog">
+  <div class="app" id="appShell">
+    <!-- ========== FULL-WIDTH SINGLE-LINE TOP BAR (52px) ========== -->
+    <header class="top-bar" id="wsTopBar" role="banner">
+      <div class="tb-left">
+        <button type="button" class="tb-icon-btn" id="btnToggleLeftSidebar" onclick="toggleLeftSidebar()" title="Đóng / mở Sidebar trái (Ctrl + B)" aria-label="Đóng mở Sidebar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="tb-breadcrumb" id="wsBreadcrumb" aria-label="Vị trí hiện tại">
+          <span class="bc-ws" id="bcWorkspace">Lộ trình</span>
+          <span class="bc-sep">/</span>
+          <strong class="bc-view" id="bcView">Danh mục tuần</strong>
         </div>
       </div>
 
-      <div>
-        <div class="nav-section-title">Trạng thái</div>
-        <div class="nav-group">
-          <button class="nav-btn active" data-filter="all" onclick="setStatusFilter('all')">
-            <span class="nav-left"><span class="nav-dot"></span>Tất cả tuần</span>
-            <span class="nav-count" id="cntAll">0</span>
-          </button>
-          <button class="nav-btn" data-filter="done" onclick="setStatusFilter('done')">
-            <span class="nav-left"><span class="nav-dot"></span>Đã hoàn thành</span>
-            <span class="nav-count" id="cntDone">0</span>
-          </button>
-          <button class="nav-btn" data-filter="other" onclick="setStatusFilter('other')">
-            <span class="nav-left"><span class="nav-dot"></span>Sẵn sàng / Kế tiếp</span>
-            <span class="nav-count" id="cntOther">0</span>
-          </button>
-        </div>
+      <div class="tb-center">
+        <button type="button" class="cmd-trigger-bar" id="cmdTriggerBar" onclick="openCmdPalette()" title="Mở Command Palette (Ctrl + K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span id="cmdTriggerText">Tìm tuần, tính năng hoặc lệnh...</span>
+          <kbd class="cmd-kbd">Ctrl + K</kbd>
+        </button>
       </div>
 
-      <div>
-        <div class="nav-section-title">Nguồn Google Drive</div>
-        <div class="nav-group">
-          <a class="nav-btn" id="sideDriveRoot" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Drive điều hành</span><span>↗</span></a>
-          <a class="nav-btn" id="sideWeeksRoot" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Thư mục Weeks</span><span>↗</span></a>
-          <a class="nav-btn" id="sideReadme" href="#" style="display:none"><span class="nav-left"><span class="nav-dot"></span>README gốc</span><span>↗</span></a>
-          <a class="nav-btn" id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026"><span class="nav-left"><span class="nav-dot"></span>GitHub Repo</span><span>↗</span></a>
-        </div>
+      <div class="tb-right">
+        <button type="button" class="tb-btn tb-sync-btn" id="btnTopSync" onclick="loadData()" title="Đồng bộ dữ liệu Google Drive">
+          <span class="tb-sync-dot" id="syncStatusDot"></span>
+          <span id="syncBtnLabel">Đồng bộ</span>
+        </button>
+        <button type="button" class="tb-icon-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Trung tâm thông báo" aria-label="Thông báo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge hidden" id="notifBadge">0</span>
+        </button>
+        <button type="button" class="tb-btn tb-copilot-btn" id="btnToggleRightPanel" onclick="toggleRightPanel()" title="Đóng / mở Panel phải & AI Copilot (Alt + R)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          <span class="tb-label-md">AI Copilot</span>
+        </button>
+        <button type="button" class="tb-icon-btn" id="btnOpenSettings" onclick="openSettingsModal()" title="Cài đặt hiển thị: 26+ Theme, Custom, Auto Theme, Cỡ chữ, VI/EN, Zen Mode" aria-label="Cài đặt hiển thị">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="tb-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập Admin để mở khóa Lưu Drive & Xuất Google Sheets">🔒 Khách</button>
       </div>
+    </header>
 
-      <!-- THEME SELECTOR (26+ THEMES: SÁNG/PASTEL + 19 TỐI + MY CUSTOM) -->
-      <div class="sidebar-bottom">
-        <div class="theme-head">
-          <div class="nav-section-title" style="padding:0;margin:0">Chọn Theme (26+)</div>
-          <div class="theme-swatches" id="themeSwatches"></div>
-        </div>
-        <select id="themeSelect" class="theme-select" aria-label="Chọn giao diện màu"></select>
+    <!-- ========== WORKBENCH BODY (ACTIVITY BAR + SIDEBAR + MAIN + RIGHT PANEL) ========== -->
+    <div class="workbench" id="workbench">
+      <!-- VS CODE ACTIVITY BAR (54px) -->
+      <nav class="activity-bar" id="activityBar" aria-label="Không gian làm việc chính">
+        <a class="ab-brand" id="brandDriveLink" href="https://drive.google.com/" title="Python Journey 2026 — Mở thư mục gốc Google Drive">PY</a>
 
-        <div id="customThemeBox" class="custom-theme-box">
-          <div class="custom-grid">
-            <label class="color-item">Nền <input type="color" id="ctBg"></label>
-            <label class="color-item">Thẻ <input type="color" id="ctSurface"></label>
-            <label class="color-item">Nhấn <input type="color" id="ctAccent"></label>
-            <label class="color-item">Chữ <input type="color" id="ctText"></label>
-          </div>
-          <button type="button" class="reset-custom-btn" onclick="resetCustomTheme()">Khôi phục màu Custom</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ========== CENTER WORKSPACE ========== -->
-    <main class="main-col" id="mainWorkspace">
-      <div class="top-bar">
-        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')" aria-label="Mở menu">☰</button>
-        <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input type="search" id="searchInput" placeholder="Tìm tuần học, chủ đề (vd: 04, strings, loops, OOP, pytest...)" oninput="renderGrid()">
-        </div>
-        <select id="phaseSelect" class="phase-select" onchange="renderGrid()">
-          <option value="all">Tất cả giai đoạn</option>
-          <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
-          <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
-          <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
-          <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
-        </select>
-        <button class="sync-btn" onclick="loadData()">↻ Đồng bộ</button>
-        <button type="button" class="sync-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập Admin để mở khóa Lưu Drive & Xuất Google Sheets">🔒 Khách</button>
-      </div>
-
-      <section class="hero">
-        <div class="hero-kicker">Python Journey · Apps Script + Google Drive</div>
-        <h1 id="heroTitle">Single Control Center — Lộ trình 15 tuần</h1>
-        <p id="heroDesc">Đang kết nối Google Drive qua DriveApp để kiểm kê toàn bộ thư mục tuần học, bài tập, thực hành và kiểm thử...</p>
-        <div class="hero-actions">
-          <a class="hero-cta" id="heroDriveBtn" href="https://drive.google.com/">
-            <span>Mở Drive điều hành</span>
-            <span class="hero-cta-dot">↗</span>
-          </a>
-          <button class="hero-cta" onclick="switchView('code', true)">
-            <span>Mở Code Studio</span>
-            <span class="hero-cta-dot">▶</span>
+        <div class="ab-main">
+          <button type="button" class="ab-btn active" id="ab_roadmap" data-ws="roadmap" data-tip="Lộ trình (Roadmap)" onclick="selectActivityWorkspace('roadmap')" aria-label="Lộ trình">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
           </button>
-          <button class="hero-cta" onclick="switchView('prompt', true)">
-            <span>Tạo Prompt hỏi AI</span>
-            <span class="hero-cta-dot">✦</span>
+          <button type="button" class="ab-btn" id="ab_ide" data-ws="ide" data-tip="Code Studio (IDE)" onclick="selectActivityWorkspace('ide')" aria-label="Code Studio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_study" data-ws="study" data-tip="Ôn luyện (Study)" onclick="selectActivityWorkspace('study')" aria-label="Ôn luyện">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_ai" data-ws="ai" data-tip="Trợ lý AI (AI Hub)" onclick="selectActivityWorkspace('ai')" aria-label="Trợ lý AI">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="ab_workspace" data-ws="workspace" data-tip="Năng suất & Báo cáo" onclick="selectActivityWorkspace('workspace')" aria-label="Năng suất và Báo cáo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           </button>
         </div>
-      </section>
 
-      <section class="stat-pills" aria-label="Thống kê nhanh">
-        <div class="stat-pill">
-          <div class="stat-icon">✓</div>
-          <div>
-            <small>Đã hoàn thành</small>
-            <strong id="pillDone">0 / 0 tuần</strong>
-          </div>
+        <div class="ab-bottom">
+          <button type="button" class="ab-btn" data-tip="Cài đặt hiển thị & Theme" onclick="openSettingsModal()" aria-label="Cài đặt">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="ab-btn" id="abToggleSbBtn" data-tip="Thu gọn / Mở rộng Sidebar (Ctrl + B)" onclick="toggleLeftSidebar()" aria-label="Thu gọn Sidebar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+          </button>
         </div>
-        <div class="stat-pill">
-          <div class="stat-icon">▣</div>
-          <div>
-            <small>Thư mục gốc Drive</small>
-            <strong id="pillFolders">0 thư mục</strong>
-          </div>
-        </div>
-        <div class="stat-pill">
-          <div class="stat-icon">◷</div>
-          <div>
-            <small>Đồng bộ gần nhất</small>
-            <strong id="pillSync">Đang tải...</strong>
-          </div>
-        </div>
-      </section>
+      </nav>
 
-      <!-- VIEW 1: DANH MỤC TUẦN -->
-      <section id="viewCatalog" class="view active">
-        <div class="sec-head" style="margin-bottom:14px">
-          <h2 id="catalogHeading">Danh sách tuần học</h2>
-          <div class="filter-pills">
-            <button class="pill-btn active" data-filter="all" onclick="setStatusFilter('all')">Tất cả</button>
-            <button class="pill-btn" data-filter="done" onclick="setStatusFilter('done')">Hoàn thành</button>
-            <button class="pill-btn" data-filter="other" onclick="setStatusFilter('other')">Khác</button>
+      <!-- COLLAPSIBLE LEFT SIDEBAR (220px) -->
+      <aside class="sidebar" id="sidebar" aria-label="Danh mục không gian làm việc">
+        <div class="sb-header">
+          <div class="sb-title-wrap">
+            <span class="sb-ws-title" id="sbWorkspaceTitle">Lộ trình</span>
+          </div>
+          <button type="button" class="sb-collapse-btn" onclick="toggleLeftSidebar(false)" title="Thu gọn Sidebar (Ctrl + B)" aria-label="Thu gọn Sidebar">«</button>
+        </div>
+
+        <div class="sb-scroll">
+          <div id="sbDynamicNav" class="sb-dynamic-nav"></div>
+
+          <div class="sb-section" id="sbStatusSection">
+            <div class="nav-section-title">Trạng thái tuần</div>
+            <div class="sb-link-list">
+              <button type="button" class="nav-btn active" data-filter="all" onclick="setStatusFilter('all')">
+                <span class="nav-left"><span class="nav-dot"></span>Tất cả tuần</span>
+                <span class="nav-count" id="cntAll">0</span>
+              </button>
+              <button type="button" class="nav-btn" data-filter="done" onclick="setStatusFilter('done')">
+                <span class="nav-left"><span class="nav-dot"></span>Đã hoàn thành</span>
+                <span class="nav-count" id="cntDone">0</span>
+              </button>
+              <button type="button" class="nav-btn" data-filter="other" onclick="setStatusFilter('other')">
+                <span class="nav-left"><span class="nav-dot"></span>Kế tiếp</span>
+                <span class="nav-count" id="cntOther">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sb-section" id="sbSourceLinks">
+            <div class="nav-section-title">Nguồn Drive &amp; GitHub</div>
+            <div class="sb-link-list">
+              <a class="nav-btn" id="sideDriveRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Drive điều hành</span><span>↗</span></a>
+              <a class="nav-btn" id="sideWeeksRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Thư mục Weeks</span><span>↗</span></a>
+              <a class="nav-btn" id="sideReadme" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>README gốc</span><span>↗</span></a>
+              <a class="nav-btn" id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026" target="_blank" rel="noopener"><span class="nav-left"><span class="nav-dot"></span>GitHub Repo</span><span>↗</span></a>
+            </div>
           </div>
         </div>
-        <div class="week-grid" id="weekGrid">
-          <div class="state-box">Đang đọc dữ liệu trực tiếp từ Google Drive...</div>
+
+        <!-- Hidden compatibility mount so legacy module append calls remain 100% safe -->
+        <div id="legacyNavMount" class="nav-group" style="display:none" aria-hidden="true">
+          <button class="nav-btn active" id="navCatalog" onclick="switchView('catalog')"><span class="nav-left"><span class="nav-dot"></span>Danh mục tuần</span></button>
+          <button class="nav-btn" id="navEvidence" onclick="switchView('evidence')"><span class="nav-left"><span class="nav-dot"></span>Evidence Desk</span></button>
+          <button class="nav-btn" id="navCode" onclick="switchView('code')"><span class="nav-left"><span class="nav-dot"></span>Code Studio</span></button>
+          <button class="nav-btn" id="navPrompt" onclick="switchView('prompt')"><span class="nav-left"><span class="nav-dot"></span>Tạo Prompt AI</span></button>
+          <button class="nav-btn" id="navReport" onclick="switchView('report')"><span class="nav-left"><span class="nav-dot"></span>Báo cáo &amp; Xuất</span></button>
+          <button class="nav-btn" id="navContact" onclick="switchView('contact')"><span class="nav-left"><span class="nav-dot"></span>Liên hệ Gmail</span></button>
         </div>
-      </section>
+      </aside>
+
+      <!-- MOBILE DRAWER BACKDROP -->
+      <div class="ws-drawer-backdrop" id="wsDrawerBackdrop" onclick="closeMobileDrawers()"></div>
+
+      <!-- ========== CENTER WORKSPACE ========== -->
+      <main class="main-col" id="mainWorkspace">
+        <!-- CONTEXTUAL HERO & 3 STAT PILLS (CHỈ HIỆN Ở TAB DANH MỤC TUẦN) -->
+        <div class="catalog-hero-zone" id="catalogHeroZone">
+          <div class="hero-collapsed-bar" id="heroCollapsedBar" style="display:none">
+            <span><strong>Python Journey 2026</strong> · Single Control Center</span>
+            <button type="button" class="pill-btn" onclick="toggleHeroBanner(false)">Hiện banner giới thiệu ↓</button>
+          </div>
+
+          <section class="hero" id="catalogHeroBanner">
+            <div class="hero-top-row">
+              <h1 id="heroTitle">Single Control Center — Lộ trình 15 tuần</h1>
+              <button type="button" class="hero-collapse-btn" id="btnCollapseHero" onclick="toggleHeroBanner(true)" title="Thu gọn banner để không gian thoáng hơn">Thu gọn banner ↑</button>
+            </div>
+            <p id="heroDesc">Đang kết nối Google Drive qua DriveApp để kiểm kê toàn bộ thư mục tuần học, bài tập, thực hành và kiểm thử...</p>
+            <div class="hero-actions">
+              <a class="hero-cta" id="heroDriveBtn" href="https://drive.google.com/" target="_blank" rel="noopener">
+                <span>Mở Drive điều hành</span>
+                <span class="hero-cta-dot">↗</span>
+              </a>
+              <button type="button" class="hero-cta" onclick="switchView('code', true)">
+                <span>Mở Code Studio</span>
+                <span class="hero-cta-dot">▶</span>
+              </button>
+              <button type="button" class="hero-cta" onclick="switchView('prompt', true)">
+                <span>Tạo Prompt hỏi AI</span>
+                <span class="hero-cta-dot">✦</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="stat-pills" aria-label="Thống kê nhanh">
+            <div class="stat-pill">
+              <div class="stat-icon">✓</div>
+              <div>
+                <small>Đã hoàn thành</small>
+                <strong id="pillDone">0 / 0 tuần</strong>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon">▣</div>
+              <div>
+                <small>Thư mục gốc Drive</small>
+                <strong id="pillFolders">0 thư mục</strong>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-icon">◷</div>
+              <div>
+                <small>Đồng bộ gần nhất</small>
+                <strong id="pillSync">Đang tải...</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 1: DANH MỤC TUẦN -->
+        <section id="viewCatalog" class="view active">
+          <div class="sec-head" style="margin-bottom:12px">
+            <h2 id="catalogHeading">Danh sách tuần học</h2>
+            <div class="filter-pills">
+              <button type="button" class="pill-btn active" data-filter="all" onclick="setStatusFilter('all')">Tất cả</button>
+              <button type="button" class="pill-btn" data-filter="done" onclick="setStatusFilter('done')">Hoàn thành</button>
+              <button type="button" class="pill-btn" data-filter="other" onclick="setStatusFilter('other')">Khác</button>
+            </div>
+          </div>
+          <!-- Thanh tìm kiếm & lọc giai đoạn gọn ngay trong Danh mục tuần -->
+          <div class="catalog-toolbar" id="catalogToolbar">
+            <div class="search-wrap">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="searchInput" placeholder="Tìm tuần học, chủ đề (vd: 04, strings, loops, OOP, pytest...)" oninput="renderGrid()">
+            </div>
+            <select id="phaseSelect" class="phase-select" onchange="renderGrid()" aria-label="Lọc theo giai đoạn">
+              <option value="all">Tất cả giai đoạn</option>
+              <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
+              <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
+              <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
+              <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
+            </select>
+          </div>
+          <div class="week-grid" id="weekGrid">
+            <div class="state-box">Đang đọc dữ liệu trực tiếp từ Google Drive...</div>
+          </div>
+        </section>
 
       <!-- VIEW 2: EVIDENCE DESK -->
       <section id="viewEvidence" class="view">
@@ -1633,6 +1684,10 @@
                 <a href="https://github.com/BariOxit1999" target="_blank" rel="noopener">github.com/BariOxit1999 ↗</a>
               </div>
               <div class="info-row">
+                <strong>Kênh liên hệ nhanh</strong>
+                <div id="contactSocialLinks" class="social-hub" style="justify-content:flex-start;margin-top:6px"></div>
+              </div>
+              <div class="info-row">
                 <strong>Cơ chế gửi thư</strong>
                 <span>Sử dụng <code>MailApp.sendEmail()</code> của Google Apps Script (gửi thẳng tới chủ dự án hoặc biến <code>CONTACT_EMAIL</code> trong Script Properties, không lộ địa chỉ email cá nhân ra mã nguồn công khai).</span>
               </div>
@@ -1640,94 +1695,241 @@
           </div>
         </div>
       </section>
-    </main>
+      </main>
 
-    <!-- ========== RIGHT PROFILE & PROGRESS ========== -->
-    <aside class="right-panel">
-      <div class="right-head">
-        <span>Tiến độ học tập</span>
-        <span id="rightTotalLabel" style="color:var(--muted);font-size:0.78rem">0 tuần</span>
-      </div>
-
-      <div class="profile-box">
-        <div class="progress-ring" id="progressRing">
-          <div class="ring-inner">
-            <strong id="ringPct">0%</strong>
-            <span id="ringSub">0/0</span>
+      <!-- ========== RIGHT SECONDARY SIDE BAR (VS CODE STYLE, 320px, 3 TABS) ========== -->
+      <aside class="right-panel" id="rightPanel" aria-label="Panel phải — Tiến độ, AI Copilot & Tiện ích nhanh">
+        <div class="rp-header">
+          <div class="rp-tabs" role="tablist" aria-label="Tab Panel phải">
+            <button type="button" class="rp-tab active" data-rptab="progress" onclick="openRightPanelTab('progress', true)" role="tab">Tiến độ</button>
+            <button type="button" class="rp-tab" data-rptab="copilot" onclick="openRightPanelTab('copilot', true)" role="tab">✦ AI Copilot</button>
+            <button type="button" class="rp-tab" data-rptab="quick" onclick="openRightPanelTab('quick', true)" role="tab">Nhanh</button>
           </div>
+          <button type="button" class="sb-collapse-btn" onclick="toggleRightPanel(false)" title="Đóng Panel phải (Alt + R)" aria-label="Đóng Panel phải">✕</button>
         </div>
-        <h3>Trần Ngọc Bảo</h3>
-        <p id="profileSub">Đồng bộ trực tiếp từ Google Drive</p>
-      </div>
 
-      <div class="chart-card">
-        <div class="chart-title">
-          <span>Tiến độ 4 giai đoạn</span>
-          <span id="chartSummary">0/0</span>
-        </div>
-        <div class="bars" id="phaseBars"></div>
-      </div>
+        <!-- TAB 1: TIẾN ĐỘ & PROFILE -->
+        <div class="rp-pane active" id="rpPane_progress">
+          <div class="right-head">
+            <span>Tiến độ học tập</span>
+            <span id="rightTotalLabel" style="color:var(--muted);font-size:0.78rem">0 tuần</span>
+          </div>
 
-      <div>
-        <div class="right-head" style="margin-bottom:12px">
-          <span>Truy cập nhanh Drive</span>
+          <div class="profile-box">
+            <div class="progress-ring" id="progressRing">
+              <div class="ring-inner">
+                <strong id="ringPct">0%</strong>
+                <span id="ringSub">0/0</span>
+              </div>
+            </div>
+            <h3>Trần Ngọc Bảo</h3>
+            <p id="profileSub">Đồng bộ trực tiếp từ Google Drive</p>
+            <div id="profileContactLinks" class="social-hub"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">
+              <span>Tiến độ 4 giai đoạn</span>
+              <span id="chartSummary">0/0</span>
+            </div>
+            <div class="bars" id="phaseBars"></div>
+          </div>
+
+          <div>
+            <div class="right-head" style="margin-bottom:10px">
+              <span>Cập nhật gần nhất</span>
+            </div>
+            <div class="shortcut-list" id="shortcutList"></div>
+          </div>
+
+          <div id="rightRail" class="rp-rail-slot"></div>
         </div>
-        <div class="shortcut-list" id="shortcutList"></div>
-      </div>
-    </aside>
+
+        <!-- TAB 2: AI COPILOT (DOCKED — KHÔNG ĐÈ NỘI DUNG) -->
+        <div class="rp-pane rp-pane-copilot" id="rpPane_copilot">
+          <section class="chat-window docked-copilot" id="chatWindow" aria-label="AI Copilot Trợ lý Python Journey">
+            <div class="chat-header">
+              <div class="chat-title-wrap">
+                <div class="chat-avatar">✦</div>
+                <div style="min-width:0">
+                  <strong>AI Copilot · Python</strong>
+                  <small id="chatHeaderSub">Gemini AI Studio · Nhớ 8 lượt</small>
+                </div>
+              </div>
+              <div class="chat-head-actions">
+                <button type="button" class="chat-icon-btn" onclick="clearChatBot()" title="Xóa hội thoại">↺</button>
+              </div>
+            </div>
+
+            <div class="chat-mode-bar">
+              <div class="mode-seg" role="tablist" aria-label="Chế độ AI Copilot">
+                <button type="button" class="mode-seg-btn active" id="chatModeGemini" onclick="setChatMode('gemini')">✦ AI Studio</button>
+                <button type="button" class="mode-seg-btn" id="chatModeOffline" onclick="setChatMode('offline')">⚡ Offline</button>
+              </div>
+              <select id="chatWeekCtx" class="chat-ctx-select" title="Chọn tuần làm ngữ cảnh cho AI">
+                <option value="all">Toàn khóa (15 tuần)</option>
+              </select>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-chips">
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Tiến độ hiện tại')">Tiến độ Drive</button>
+              <button type="button" class="chat-chip" onclick="openQuizModal()">Trắc nghiệm tuần</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Mở Code Studio')">Code Studio</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Lệnh chạy pytest')">Lệnh pytest</button>
+              <button type="button" class="chat-chip" onclick="sendQuickChat('Lỗi UTF-8 trên Windows')">Lỗi UTF-8</button>
+            </div>
+
+            <form class="chat-input-bar" onsubmit="event.preventDefault(); sendChatFromInput();">
+              <input id="chatInput" type="text" placeholder="Hỏi Python, debug tuần 01–15, pytest..." autocomplete="off">
+              <button type="submit" class="chat-send-btn" id="chatSendBtn">Gửi</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- TAB 3: TIỆN ÍCH NHANH (POMODORO + GHI CHÚ TUẦN + ÂM THANH TẬP TRUNG) -->
+        <div class="rp-pane" id="rpPane_quick">
+          <div id="rpQuickPomoSlot"></div>
+
+          <div class="mini-widget-card" id="rpQuickNoteBox">
+            <div class="mini-widget-head">
+              <span>📝 Ghi chú nhanh tuần</span>
+              <span id="rpQuickNoteSaved" style="font-size:0.68rem;color:var(--muted)">Tự lưu</span>
+            </div>
+            <select id="rpQuickNoteWeek" class="theme-select" style="padding:6px 10px;font-size:0.78rem" onchange="loadQuickPanelNote()" aria-label="Chọn tuần ghi chú"></select>
+            <textarea id="rpQuickNoteArea" class="rp-quick-textarea" rows="4" placeholder="Ghi nhanh ý chính, bài tập còn dở hoặc lỗi cần nhớ của tuần này..." oninput="onQuickPanelNoteInput()"></textarea>
+          </div>
+
+          <div class="mini-widget-card" id="rpQuickSoundBox">
+            <div class="mini-widget-head">
+              <span>🎧 Âm thanh tập trung</span>
+              <span id="rpSoundLbl" style="font-size:0.68rem;color:var(--muted)">Tắt</span>
+            </div>
+            <div class="btn-bar" style="gap:5px">
+              <button type="button" class="btn" data-sound="white" onclick="playAmbientSound('white')">Trắng</button>
+              <button type="button" class="btn" data-sound="pink" onclick="playAmbientSound('pink')">Hồng</button>
+              <button type="button" class="btn" data-sound="rain" onclick="playAmbientSound('rain')">Mưa</button>
+              <button type="button" class="btn" data-sound="off" onclick="playAmbientSound('off')">Tắt</button>
+            </div>
+            <input type="range" min="0" max="1" step="0.05" value="0.25" oninput="setAmbientVolume(this.value)" style="width:100%" aria-label="Âm lượng tập trung">
+          </div>
+
+          <div id="rpQuickDlSlot"></div>
+        </div>
+      </aside>
+    </div>
   </div>
 
-  <!-- ===== THANG MÁY + CHAT BOT + CTRL+K + TOAST ===== -->
+  <!-- ===== THANH TIẾN ĐỘ ĐỌC + NÚT VỀ ĐẦU TRANG DUY NHẤT ===== -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <div class="elevator-dock" aria-label="Điều hướng nhanh">
-    <button type="button" class="elev-btn chat-trigger" onclick="toggleChatBot()" title="Mở Chat Bot trợ lý">💬</button>
-    <button type="button" class="elev-btn cmd-trigger" onclick="openCmdPalette()" title="Tìm lệnh nhanh (Ctrl + K)">⌘K</button>
-    <button type="button" class="elev-btn" onclick="scrollToEdge('top')" title="Cuộn mượt về đầu trang">↑</button>
-    <button type="button" class="elev-btn" onclick="scrollToEdge('bottom')" title="Cuộn mượt xuống cuối trang">↓</button>
+  <div class="elevator-dock" aria-label="Về đầu trang">
+    <button type="button" class="elev-btn back-to-top-btn" id="btnBackToTop" onclick="scrollToEdge('top')" title="Cuộn mượt về đầu trang" aria-label="Về đầu trang">↑</button>
   </div>
 
-  <section class="chat-window" id="chatWindow" aria-label="Chat Bot Trợ lý Python Journey">
-    <div class="chat-header">
-      <div class="chat-title-wrap">
-        <div class="chat-avatar">✦</div>
+  <!-- ===== MODAL CÀI ĐẶT HIỂN THỊ TẬP TRUNG (26+ THEME, CUSTOM, AUTO, CỠ CHỮ, VI/EN, ZEN) ===== -->
+  <div class="modal-backdrop" id="settingsModalBackdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-box settings-modal-box" role="dialog" aria-label="Cài đặt hiển thị & Giao diện">
+      <div class="modal-head">
         <div>
-          <strong>Trợ lý Python Journey</strong>
-          <small id="chatHeaderSub">AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt</small>
+          <h3>Cài đặt hiển thị &amp; Giao diện</h3>
+          <small>26+ bộ Theme · Custom Theme · Auto Theme · Phông chữ · VI/EN · Zen Mode</small>
         </div>
+        <button type="button" class="chat-icon-btn" onclick="closeSettingsModal()" title="Đóng">✕</button>
       </div>
-      <div class="chat-head-actions">
-        <button type="button" class="chat-icon-btn" onclick="clearChatBot()" title="Xóa hội thoại">↺</button>
-        <button type="button" class="chat-icon-btn" onclick="toggleChatBot(false)" title="Đóng">✕</button>
+      <div class="modal-body settings-modal-body">
+        <!-- Nhóm 1: 26+ Theme & Auto Theme & Custom Share -->
+        <div class="settings-section">
+          <div class="theme-head">
+            <strong style="font-size:0.84rem">Bộ giao diện màu (26+ Themes)</strong>
+            <div class="theme-swatches" id="themeSwatches"></div>
+          </div>
+          <select id="themeSelect" class="theme-select" aria-label="Chọn giao diện màu"></select>
+
+          <div class="auto-theme-row">
+            <span>Tự động đổi Theme (Auto Theme)</span>
+            <select id="autoThemeSelect" onchange="setAutoThemeMode(this.value)">
+              <option value="off">Thủ công</option>
+              <option value="time">Theo giờ (6h–18h Sáng / Tối)</option>
+              <option value="os">Theo Hệ điều hành</option>
+            </select>
+          </div>
+
+          <div id="customThemeBox" class="custom-theme-box">
+            <div class="custom-grid">
+              <label class="color-item">Nền <input type="color" id="ctBg"></label>
+              <label class="color-item">Thẻ <input type="color" id="ctSurface"></label>
+              <label class="color-item">Nhấn <input type="color" id="ctAccent"></label>
+              <label class="color-item">Chữ <input type="color" id="ctText"></label>
+            </div>
+            <div class="custom-share-box">
+              <input id="customThemeShareInput" type="text" placeholder="Mã màu PYJ-THEME:... hoặc JSON để chia sẻ">
+              <div class="custom-share-btns">
+                <button type="button" class="reset-custom-btn" onclick="exportCustomThemeCode()">Xuất mã màu</button>
+                <button type="button" class="reset-custom-btn" onclick="importCustomThemeCode()">Áp dụng mã</button>
+                <button type="button" class="reset-custom-btn" onclick="resetCustomTheme()">Khôi phục</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 2: Cỡ chữ & Phông chữ Code -->
+        <div class="settings-section">
+          <strong style="font-size:0.84rem">Kiểu chữ &amp; Cỡ chữ (Aa)</strong>
+          <div class="form-field">
+            <label>Cỡ chữ toàn trang: <strong id="typoFontSizeVal">15px</strong></label>
+            <input id="typoFontSize" type="range" min="13" max="18" step="1" value="15" oninput="updateTypographySetting()">
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="typoLineHeight">Giãn dòng</label>
+              <select id="typoLineHeight" onchange="updateTypographySetting()">
+                <option value="1.4">Gọn (1.4)</option>
+                <option value="1.55">Chuẩn (1.55)</option>
+                <option value="1.7">Thoáng (1.7)</option>
+                <option value="1.85">Rộng (1.85)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="typoMonoFont">Font Code Studio</label>
+              <select id="typoMonoFont" onchange="updateTypographySetting()">
+                <option value="'Cascadia Code', Consolas, ui-monospace, monospace">Cascadia / Consolas</option>
+                <option value="'JetBrains Mono', Consolas, monospace">JetBrains Mono</option>
+                <option value="'Fira Code', Consolas, monospace">Fira Code</option>
+                <option value="'Courier New', Courier, monospace">Courier New</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhóm 3: Ngôn ngữ, Zen Mode, Phím tắt & Hướng dẫn -->
+        <div class="settings-section">
+          <strong style="font-size:0.84rem">Không gian làm việc &amp; Trợ giúp</strong>
+          <div class="btn-bar">
+            <button type="button" class="btn btn-lg" id="langToggleBtn" onclick="toggleLanguage()">Ngôn ngữ: VI</button>
+            <button type="button" class="btn btn-lg" id="zenModeBtn" onclick="toggleZenMode()">⛶ Zen Mode (Alt+Z)</button>
+            <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); openShortcutsModal();">⌨ Phím tắt (?)</button>
+            <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); startOnboardingTour();">🧭 Hướng dẫn lại</button>
+            <button type="button" class="btn btn-lg" onclick="resetTypography()">↺ Đặt lại cỡ chữ</button>
+          </div>
+        </div>
+
+        <!-- Nhóm 4: Liên kết mạng xã hội (hiện trong Profile Panel phải & tab Liên hệ Gmail) -->
+        <details class="settings-section">
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700">Liên kết cá nhân tùy chọn (hiện trong Profile &amp; Liên hệ)</summary>
+          <div class="form-grid" style="margin-top:8px">
+            <div class="form-field"><label for="dockZaloInp">Link Zalo</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>
+            <div class="form-field"><label for="dockMsgInp">Link Messenger</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>
+          </div>
+          <div class="form-field" style="margin-top:8px"><label for="dockFbInp">Link Facebook</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>
+          <div class="btn-bar" style="margin-top:8px">
+            <button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">Lưu liên kết cá nhân</button>
+          </div>
+        </details>
       </div>
     </div>
-
-    <div class="chat-mode-bar">
-      <div class="mode-seg" role="tablist" aria-label="Chế độ Chat Bot">
-        <button type="button" class="mode-seg-btn active" id="chatModeGemini" onclick="setChatMode('gemini')">✦ AI Studio</button>
-        <button type="button" class="mode-seg-btn" id="chatModeOffline" onclick="setChatMode('offline')">⚡ Nhanh (Offline)</button>
-      </div>
-      <select id="chatWeekCtx" class="chat-ctx-select" title="Chọn tuần làm ngữ cảnh cho AI">
-        <option value="all">Toàn khóa (15 tuần)</option>
-      </select>
-    </div>
-
-    <div class="chat-messages" id="chatMessages"></div>
-
-    <div class="chat-chips">
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Tiến độ hiện tại')">Tiến độ Drive</button>
-      <button type="button" class="chat-chip" onclick="openQuizModal()">Trắc nghiệm tuần</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Mở Code Studio')">Code Studio</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Lệnh chạy pytest')">Lệnh pytest</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Lỗi UTF-8 trên Windows')">Lỗi UTF-8</button>
-      <button type="button" class="chat-chip" onclick="sendQuickChat('Mở tạo prompt')">Tạo Prompt</button>
-    </div>
-
-    <form class="chat-input-bar" onsubmit="event.preventDefault(); sendChatFromInput();">
-      <input id="chatInput" type="text" placeholder="Hỏi Python, giải thích bài tuần 01–15, pytest, git..." autocomplete="off">
-      <button type="submit" class="chat-send-btn" id="chatSendBtn">Gửi</button>
-    </form>
-  </section>
+  </div>
 
   <div class="cmd-backdrop" id="cmdBackdrop" onclick="if(event.target===this) closeCmdPalette()">
     <div class="cmd-modal" role="dialog" aria-label="Tìm nhanh">
@@ -2143,6 +2345,8 @@
         .map((c) => `<span class="swatch-dot" style="background:${c}"></span>`)
         .join('');
 
+      const themeSelEl = document.getElementById('themeSelect');
+      if (themeSelEl && themeSelEl.value !== name) themeSelEl.value = name;
       document.getElementById('customThemeBox').classList.toggle('show', name === 'My Custom Theme');
       safeLocalSet('pyj_cc_theme', name);
     }
@@ -2262,10 +2466,14 @@
         const el = document.getElementById(id);
         if (el) el.classList.toggle('active', k === name);
       });
-      document.getElementById('sidebar').classList.remove('open');
+      document.body.dataset.view = name;
+      const sb = document.getElementById('sidebar');
+      if (sb) sb.classList.remove('open');
+      const db = document.getElementById('wsDrawerBackdrop');
+      if (db) db.classList.remove('open');
       PYJ.emit('viewSwitched', { name: name });
       if (scrollInto && views[name]) {
-        smoothScrollToEl(document.getElementById(views[name]), 20);
+        smoothScrollToEl(document.getElementById(views[name]), 68);
       }
     }
 
@@ -2321,6 +2529,10 @@
       document.getElementById('pillDone').textContent = `${done} / ${total} tuần`;
       document.getElementById('pillFolders').textContent = `${data.totalRootSubfolders} thư mục`;
       document.getElementById('pillSync').textContent = data.checkedAt;
+      const syncDot = document.getElementById('syncStatusDot');
+      if (syncDot) syncDot.className = 'tb-sync-dot synced';
+      const syncBtn = document.getElementById('btnTopSync');
+      if (syncBtn) syncBtn.title = 'Đồng bộ gần nhất: ' + data.checkedAt;
 
       document.getElementById('rightTotalLabel').textContent = `${total} tuần`;
       document.getElementById('ringPct').textContent = `${pct}%`;
@@ -2531,28 +2743,27 @@
     ];
 
     function mountSocialHub() {
-      const profileBox = document.querySelector('.profile-box');
-      if (!profileBox || document.getElementById('socialHub')) return;
+      const host = document.getElementById('profileContactLinks') || document.querySelector('.profile-box');
+      if (!host) return;
       const activeLinks = SOCIAL_LINKS.filter((item) => item.url && item.url.trim());
-      if (!activeLinks.length) return;
-
-      const wrap = document.createElement('div');
-      wrap.id = 'socialHub';
-      wrap.className = 'social-hub';
-      wrap.innerHTML = activeLinks.map((item) => {
+      const chips = activeLinks.map((item) => {
         const target = item.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"';
         return `<a class="social-chip" href="${esc(item.url)}"${target}><span>${esc(item.icon)}</span><span>${esc(item.label)}</span></a>`;
-      }).join('');
-      profileBox.appendChild(wrap);
+      });
+      chips.push('<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>');
+      host.innerHTML = chips.join('');
     }
 
     function updateScrollProgress() {
       const bar = document.getElementById('scrollProgress');
-      if (!bar) return;
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      bar.style.width = pct + '%';
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      if (bar) {
+        const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }
+      const btt = document.getElementById('btnBackToTop');
+      if (btt) btt.classList.toggle('visible', scrollTop > 300);
     }
 
     let currentCmdActions = [];
@@ -2987,13 +3198,14 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     function updateChatHeaderSub() {
       const sub = document.getElementById('chatHeaderSub');
       if (!sub) return;
+      const liveModel = (window.PYJ_AI_CONFIG && window.PYJ_AI_CONFIG.model) || (STATE && STATE.geminiModel) || 'gemini-3.5-flash-lite';
       if (chatMode === 'gemini') {
         const hasKey = STATE ? STATE.geminiConfigured : null;
         sub.textContent = hasKey === false
-          ? 'AI Studio (chưa đặt GEMINI_API_KEY) · Có fallback Offline'
-          : 'AI Studio (Gemini 3.5 Flash-Lite) · Nhớ 8 lượt gần nhất';
+          ? 'Gemini AI Studio (chưa đặt khóa) · Dùng Offline'
+          : ('AI Studio (' + liveModel + ') · Nhớ 8 lượt');
       } else {
-        sub.textContent = 'Chế độ Nhanh (Offline) · Tra cứu Drive · Mẹo Python';
+        sub.textContent = 'Chế độ Nhanh (Offline) · Tra cứu Drive & Python';
       }
     }
 
@@ -3011,14 +3223,24 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     }
 
     function toggleChatBot(forceState) {
+      if (typeof window.openRightPanelTab === 'function') {
+        const isPanelOpen = !document.body.classList.contains('rp-collapsed');
+        const copilotActive = document.getElementById('rpPane_copilot') && document.getElementById('rpPane_copilot').classList.contains('active');
+        const next = typeof forceState === 'boolean' ? forceState : !(isPanelOpen && copilotActive);
+        if (next) {
+          window.openRightPanelTab('copilot', true);
+          const box = document.getElementById('chatMessages');
+          if (box && !box.children.length) initChatGreeting();
+          setTimeout(() => { const inp = document.getElementById('chatInput'); if (inp) inp.focus(); }, 120);
+        } else if (typeof window.toggleRightPanel === 'function') {
+          window.toggleRightPanel(false);
+        }
+        return;
+      }
       const win = document.getElementById('chatWindow');
+      if (!win) return;
       const next = typeof forceState === 'boolean' ? forceState : !win.classList.contains('open');
       win.classList.toggle('open', next);
-      if (next) {
-        const box = document.getElementById('chatMessages');
-        if (!box.children.length) initChatGreeting();
-        setTimeout(() => document.getElementById('chatInput').focus(), 120);
-      }
     }
 
     function appendChatMsg(role, text, extraClass = '') {
@@ -4046,7 +4268,8 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
           closeCmdPalette();
           closeAdminModal();
           closeQuizModal();
-          toggleChatBot(false);
+          if (typeof window.closeSettingsModal === 'function') window.closeSettingsModal();
+          if (typeof window.closeMobileDrawers === 'function') window.closeMobileDrawers();
         } else if (e.key === 'Enter') {
           const bd = document.getElementById('cmdBackdrop');
           if (bd && bd.classList.contains('open')) {

@@ -415,7 +415,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navAnalytics';
       btn.setAttribute('onclick', "switchView('analytics')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Biểu đồ &amp; Trưng bày</span><span class="nav-count">1D</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Biểu đồ &amp; Trưng bày</span>';
       navGroup.appendChild(btn);
     }
 

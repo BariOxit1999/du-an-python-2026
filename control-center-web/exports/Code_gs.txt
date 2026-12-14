@@ -217,7 +217,7 @@ function getControlCenterData() {
     totalWeeks: weeks.length,
     checkedAt: Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
     geminiConfigured: Boolean(_getGeminiApiKey_()),
-    geminiModel: GEMINI_MODEL,
+    geminiModel: _getConfiguredGeminiModel_(),
     contactConfigured: Boolean(_getContactRecipient_()),
     weeks: weeks
   };
@@ -781,10 +781,18 @@ function sendContactEmail(payload) {
 }
 
 // =============================================================================
-// GOOGLE AI STUDIO (GEMINI API — gemini-2.5-flash) CHO CHAT & TRẮC NGHIỆM
+// GOOGLE AI STUDIO (GEMINI API — mặc định gemini-3.5-flash-lite) CHO CHAT & TRẮC NGHIỆM
 // =============================================================================
 function _getGeminiApiKey_() {
   return _getScriptProp_('GEMINI_API_KEY', '');
+}
+
+function _getConfiguredGeminiModel_() {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL');
+    if (raw && String(raw).trim()) return String(raw).trim();
+  } catch (e) {}
+  return GEMINI_MODEL;
 }
 
 function _buildCatalogBrief_() {
@@ -795,9 +803,10 @@ function _buildCatalogBrief_() {
 }
 
 function _resolveGeminiModel_(requestedModel) {
+  const configured = _getConfiguredGeminiModel_();
   const req = String(requestedModel || '').trim();
-  if (req && ALLOWED_GEMINI_MODELS.indexOf(req) !== -1) return req;
-  return GEMINI_MODEL;
+  if (req && (ALLOWED_GEMINI_MODELS.indexOf(req) !== -1 || req === configured)) return req;
+  return configured;
 }
 
 function _callGeminiApi_(userPrompt, systemInstruction, historyList, generationConfig, options) {
@@ -874,8 +883,9 @@ function _callGeminiApi_(userPrompt, systemInstruction, historyList, generationC
           apiErrMsg = errJson.error.message;
         }
       } catch (e) {}
-      if ((code === 404 || /no longer available|not found/i.test(apiErrMsg)) && modelName !== GEMINI_MODEL) {
-        return executeWithModel(GEMINI_MODEL);
+      const fallbackModel = _getConfiguredGeminiModel_();
+      if ((code === 404 || /no longer available|not found/i.test(apiErrMsg)) && modelName !== fallbackModel) {
+        return executeWithModel(fallbackModel);
       }
       if (code === 400 || code === 401 || code === 403) {
         throw new Error('GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền gọi Gemini API (' + apiErrMsg + ').');
@@ -1344,7 +1354,7 @@ function getSystemHealth(adminToken) {
     dbUrl: dbUrl,
     dbSheetsCount: dbSheetsCount,
     mailQuota: mailQuota,
-    geminiModel: GEMINI_MODEL,
+    geminiModel: _getConfiguredGeminiModel_(),
     properties: {
       GEMINI_API_KEY: Boolean(_getScriptProp_('GEMINI_API_KEY', '')),
       ADMIN_PASSWORD: Boolean(_getScriptProp_('ADMIN_PASSWORD', '')),

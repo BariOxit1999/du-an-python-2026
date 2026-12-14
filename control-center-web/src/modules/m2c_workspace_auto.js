@@ -490,7 +490,7 @@
       btn.className = 'nav-btn';
       btn.id = 'navWorkspace';
       btn.setAttribute('onclick', "switchView('workspace')");
-      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Workspace &amp; Tự động</span><span class="nav-count">2C</span>';
+      btn.innerHTML = '<span class="nav-left"><span class="nav-dot"></span>Workspace &amp; Tự động</span>';
       navGroup.appendChild(btn);
     }
 
