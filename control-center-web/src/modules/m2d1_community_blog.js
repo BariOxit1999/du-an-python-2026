@@ -631,6 +631,17 @@
     if (key === 'blog') loadBlogPosts();
   };
 
+  window.renderWeekCommunityStrip = function (weekNum) {
+    const pad = String(weekNum || '01').padStart(2, '0');
+    const r = reactionMap[pad] || { likes: 0, ratingCount: 0, avg: 0 };
+    const liked = getJsonSet(LIKED_KEY)[pad];
+    return '<div class="lc-comm-strip">' +
+      '<button type="button" class="react-btn ' + (liked ? 'active' : '') + '" onclick="likeWeekCard(\'' + esc(pad) + '\')" title="Thích bài học này">♥ ' + r.likes + '</button>' +
+      '<button type="button" class="react-btn" onclick="promptRateWeek(\'' + esc(pad) + '\')" title="Đánh giá 1–5 sao">★ ' + (r.avg || '-') + '</button>' +
+      '<button type="button" class="react-btn" onclick="openWeekCommentsQuick(\'' + esc(pad) + '\')" title="Xem & gửi bình luận">💬 Bình luận</button>' +
+    '</div>';
+  };
+
   function mountStage2DPart1() {
     mergeCustomQuizBank();
     trackPageViewOnce('home');

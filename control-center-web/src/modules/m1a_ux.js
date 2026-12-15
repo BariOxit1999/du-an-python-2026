@@ -24,9 +24,11 @@
     collapsed: true,
     github: 'https://github.com/BariOxit1999',
     repo: 'https://github.com/BariOxit1999/du-an-python-2026',
+    gmail: '',
     zalo: '',
-    messenger: '',
-    facebook: ''
+    youtube: '',
+    facebook: '',
+    messenger: ''
   };
   let dockCfg = Object.assign({}, DEFAULT_DOCK);
 
@@ -374,13 +376,13 @@
     applyLanguage(currentLang === 'vi' ? 'en' : 'vi', false);
   };
 
-  // --- #7 Interactive Onboarding Tour (5 steps — VS Code Workspace Shell) ---
+  // --- #7 Interactive Onboarding Tour (5 steps — Friendly Learning Hub) ---
   const TOUR_STEPS = [
-    { selector: '#activityBar', title: '1. Thanh không gian làm việc (Activity Bar)', text: 'Chọn nhanh 5 khu vực: Lộ trình, Code Studio, Ôn luyện, Trợ lý AI và Năng suất & Báo cáo. Nhấn Ctrl+B để thu gọn/mở rộng Sidebar.' },
-    { selector: '#wsTopBar', title: '2. Thanh Top Bar 1 dòng gọn gàng', text: 'Hiển thị vị trí hiện tại, ô tìm lệnh nhanh Ctrl+K, đồng bộ Drive, Thông báo, nút mở Panel phải / AI Copilot (Alt+R) và Cài đặt (⚙).' },
-    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Tìm kiếm & lọc ngay trong danh mục. Mỗi thẻ tuần hỗ trợ mở Drive, Code Studio, Tạo Prompt, Trắc nghiệm, Ghim, Ghi chú và mã QR.' },
-    { selector: '#rightPanel', title: '4. Panel phải 3 tab (Tiến độ · AI Copilot · Nhanh)', text: 'Theo dõi tiến độ 4 giai đoạn, trò chuyện trực tiếp với AI Copilot không che nội dung, hoặc dùng nhanh Pomodoro, Ghi chú tuần và Âm thanh tập trung.' },
-    { selector: '#btnOpenSettings', title: '5. Cài đặt tập trung (26+ Theme · Cỡ chữ · VI/EN · Zen)', text: 'Mọi tùy chỉnh giao diện (26+ bộ Theme, Custom Theme, Auto Theme, cỡ chữ Aa, ngôn ngữ VI/EN, Zen Mode Alt+Z và Phím tắt ?) được gom gọn tại đây.' }
+    { selector: '#wsTopBar', title: '1. Thanh tìm kiếm thông minh & 4 nút gọn nhẹ', text: 'Gõ thẳng vào thanh tìm kiếm để lọc bài học, hoặc nhấn Ctrl+K tìm bất kỳ công cụ nào. Bên phải chỉ giữ đúng 4 nút: Gia sư AI, Tiện ích, Cài đặt và Tài khoản.' },
+    { selector: '#sidebar', title: '2. Menu 4 mục học tập cốt lõi', text: 'Truy cập nhanh Trang chủ & Bài học, Thực hành Code, Luyện tập & Kiểm tra và Gia sư AI. Bấm "Thêm / Ẩn tiện ích" để bật thêm các công cụ nâng cao khi cần.' },
+    { selector: '#continueStudyCard', title: '3. Thẻ Tiếp tục hành trình', text: 'Xem tiến độ tổng quát và bấm 1 chạm "Vào học tiếp" hoặc "Làm bài kiểm tra nhanh" ngay khi vừa mở trang.' },
+    { selector: '#ytChipBar', title: '4. Lọc bài học nhanh kiểu YouTube', text: 'Chọn Giai đoạn 1–4, Chưa học xong hoặc Đã ghim trên 1 dải chip ngang duy nhất. Bấm vào bất kỳ thẻ tuần nào để mở Ngăn Chi tiết đầy đủ tài liệu & ghi chú.' },
+    { selector: '#btnOpenCustomizer', title: '5. Tùy chỉnh Ẩn / Hiện chức năng linh hoạt', text: 'Đang dùng chế độ Học tập Gọn nhẹ dễ thở cho mọi lứa tuổi. Bạn có thể chuyển sang Chế độ Đầy đủ (Pro) hoặc bật riêng từng nhóm tiện ích bất cứ lúc nào!' }
   ];
 
   function clearTourHighlight() {
@@ -467,36 +469,81 @@
   }
 
   function renderContactDock() {
-    // Đã gỡ bỏ nút nổi góc dưới trái — gắn liên kết gọn vào Profile Panel phải & tab Liên hệ Gmail
-    const linksHtml = [
+    // Render liên kết hoạt động vào Profile Panel phải & tab Liên hệ Gmail
+    const gmailHref = dockCfg.gmail
+      ? (dockCfg.gmail.startsWith('mailto:') ? dockCfg.gmail : ('mailto:' + dockCfg.gmail))
+      : '';
+
+    const activeChips = [
       dockCfg.github ? '<a class="social-chip" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener"><span>⌘</span><span>GitHub</span></a>' : '',
       dockCfg.repo ? '<a class="social-chip" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener"><span>★</span><span>Repo 2026</span></a>' : '',
-      '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
+      gmailHref
+        ? '<a class="social-chip" href="' + esc(gmailHref) + '"><span>✉</span><span>Gmail</span></a>'
+        : '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
       dockCfg.zalo ? '<a class="social-chip" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener"><span>Z</span><span>Zalo</span></a>' : '',
-      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : '',
-      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : ''
+      dockCfg.youtube ? '<a class="social-chip" href="' + esc(dockCfg.youtube) + '" target="_blank" rel="noopener"><span>▶</span><span>YouTube</span></a>' : '',
+      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : '',
+      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : ''
     ].filter(Boolean).join('');
 
     const prof = document.getElementById('profileContactLinks');
-    if (prof) prof.innerHTML = linksHtml;
+    if (prof) prof.innerHTML = activeChips;
     const ct = document.getElementById('contactSocialLinks');
-    if (ct) ct.innerHTML = linksHtml;
+    if (ct) ct.innerHTML = activeChips;
+
+    // Render đầy đủ 6 kênh Credit riêng (GitHub, Gmail, Zalo, YouTube, Facebook, Messenger)
+    const creditBox = document.getElementById('authorCreditChannels');
+    if (creditBox) {
+      const channels = [
+        { key: 'github',    label: 'GitHub',    icon: '⌘', url: dockCfg.github || 'https://github.com/BariOxit1999', fallbackAction: '' },
+        { key: 'gmail',     label: 'Gmail',     icon: '✉', url: gmailHref, fallbackAction: "switchView('contact', true)" },
+        { key: 'zalo',      label: 'Zalo',      icon: 'Z', url: dockCfg.zalo, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'youtube',   label: 'YouTube',   icon: '▶', url: dockCfg.youtube, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'facebook',  label: 'Facebook',  icon: 'f', url: dockCfg.facebook, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'messenger', label: 'Messenger', icon: '⚡', url: dockCfg.messenger, fallbackAction: 'openCreditLinkEditor()' }
+      ];
+      creditBox.innerHTML = channels.map((ch) => {
+        if (ch.url) {
+          const tgt = ch.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"';
+          return '<a class="credit-pill active" href="' + esc(ch.url) + '"' + tgt + '><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + '</span></a>';
+        }
+        if (ch.key === 'gmail') {
+          return '<button type="button" class="credit-pill active" onclick="' + ch.fallbackAction + '"><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + ' (Form)</span></button>';
+        }
+        return '<button type="button" class="credit-pill pending" onclick="' + ch.fallbackAction + '" title="Bấm để điền link ' + esc(ch.label) + ' của bạn"><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + '</span></button>';
+      }).join('');
+    }
   }
+
+  window.openCreditLinkEditor = function () {
+    if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
+    const det = document.getElementById('settingsCreditDetails');
+    if (det) {
+      det.open = true;
+      setTimeout(() => { try { det.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_e) {} }, 80);
+    }
+  };
 
   window.toggleContactDockCollapse = function () {
     switchView('contact', true);
   };
 
   window.saveContactDockSettings = function () {
+    const gh = document.getElementById('dockGithubInp');
+    const gm = document.getElementById('dockGmailInp');
     const zalo = document.getElementById('dockZaloInp');
-    const msg = document.getElementById('dockMsgInp');
+    const yt = document.getElementById('dockYoutubeInp');
     const fb = document.getElementById('dockFbInp');
+    const msg = document.getElementById('dockMsgInp');
+    if (gh && gh.value.trim()) dockCfg.github = gh.value.trim();
+    if (gm) dockCfg.gmail = gm.value.trim();
     if (zalo) dockCfg.zalo = zalo.value.trim();
-    if (msg) dockCfg.messenger = msg.value.trim();
+    if (yt) dockCfg.youtube = yt.value.trim();
     if (fb) dockCfg.facebook = fb.value.trim();
+    if (msg) dockCfg.messenger = msg.value.trim();
     safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
     renderContactDock();
-    showToast('Đã lưu liên kết cá nhân (hiển thị trong Profile & Liên hệ)');
+    showToast('Đã lưu Credit & các kênh liên kết của bạn!');
   };
 
   // --- Mount Stage 1A UI into existing DOM ---
@@ -556,12 +603,16 @@
     loadNotifLogs();
     loadDockCfg();
 
-    const vis = document.getElementById('dockVisibleChk');
+    const gh = document.getElementById('dockGithubInp');
+    const gm = document.getElementById('dockGmailInp');
     const zalo = document.getElementById('dockZaloInp');
+    const yt = document.getElementById('dockYoutubeInp');
     const msg = document.getElementById('dockMsgInp');
     const fb = document.getElementById('dockFbInp');
-    if (vis) vis.checked = Boolean(dockCfg.visible);
+    if (gh) gh.value = dockCfg.github || 'https://github.com/BariOxit1999';
+    if (gm) gm.value = dockCfg.gmail || '';
     if (zalo) zalo.value = dockCfg.zalo || '';
+    if (yt) yt.value = dockCfg.youtube || '';
     if (msg) msg.value = dockCfg.messenger || '';
     if (fb) fb.value = dockCfg.facebook || '';
     renderContactDock();

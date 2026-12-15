@@ -2500,18 +2500,17 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   </style>
   <style id="pyj-css-z_workspace_shell">
 /* ==========================================================================
-   VS CODE + NOTION + LINEAR WORKSPACE SHELL REDESIGN
+   FRIENDLY LEARNING HUB SHELL — AZOTA + STUDY4 + PARROTO + YOUTUBE + PINTEREST + CANVA
    100% tương thích 26+ bộ Theme thông qua biến CSS cốt lõi
    ========================================================================== */
 
 :root {
-  --ws-topbar-h: 52px;
-  --ws-ab-w: 54px;
-  --ws-sb-w: 220px;
-  --ws-rp-w: 320px;
+  --ws-topbar-h: 56px;
+  --ws-sb-w: 232px;
+  --ws-sb-rail: 68px;
+  --ws-rp-w: 340px;
 }
 
-/* Reset old 3-column boxed .app into clean full-viewport workbench */
 .app {
   display: flex !important;
   flex-direction: column !important;
@@ -2523,7 +2522,7 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   background: var(--bg);
 }
 
-/* ========== A. SINGLE-LINE TOP BAR (52px, flex-wrap: nowrap) ========== */
+/* ========== A. 56px SINGLE-LINE FRIENDLY TOP BAR (1 SEARCH + 4 CLEAR ACTIONS) ========== */
 .top-bar {
   position: sticky;
   top: 0;
@@ -2532,97 +2531,119 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   min-height: var(--ws-topbar-h);
   max-height: var(--ws-topbar-h);
   width: 100%;
-  padding: 0 14px;
+  padding: 0 16px;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   flex-wrap: nowrap !important;
-  gap: 10px;
+  gap: 12px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .tb-left, .tb-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: nowrap;
   flex-shrink: 0;
 }
-.tb-left { min-width: 0; flex-shrink: 1; }
 .tb-center {
-  flex: 1 1 260px;
-  max-width: 440px;
-  min-width: 120px;
+  flex: 1 1 280px;
+  max-width: 480px;
+  min-width: 130px;
   display: flex;
   justify-content: center;
 }
 
-.tb-breadcrumb {
+.tb-brand-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tb-breadcrumb .bc-ws { color: var(--muted); font-weight: 600; }
-.tb-breadcrumb .bc-sep { color: var(--muted); opacity: 0.55; }
-.tb-breadcrumb .bc-view {
+  gap: 9px;
+  border: none;
+  background: transparent;
   color: var(--ink);
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: background 0.16s;
+}
+.tb-brand-btn:hover { background: var(--surface-soft); }
+.tb-brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.tb-brand-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
-.cmd-trigger-bar {
+/* Single Smart Search Input (YouTube + Canva feel) */
+.tb-smart-search {
   width: 100%;
-  height: 34px;
-  padding: 0 10px 0 12px;
+  height: 38px;
+  padding: 0 6px 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+.tb-smart-search:focus-within {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.tb-search-ic { color: var(--muted); flex-shrink: 0; }
+.tb-smart-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.tb-smart-search input::placeholder { color: var(--muted); }
+.tb-kbd-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tb-kbd-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.tb-icon-btn, .tb-btn {
+  height: 36px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-soft);
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  color: var(--ink);
   font-family: inherit;
   font-size: 0.8rem;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  transition: border-color 0.18s, background 0.18s, color 0.18s;
-}
-.cmd-trigger-bar span {
-  flex: 1;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cmd-trigger-bar:hover {
-  border-color: var(--primary);
-  color: var(--ink);
-  background: var(--surface);
-}
-.cmd-trigger-bar .cmd-kbd {
-  flex-shrink: 0;
-  font-size: 0.68rem;
-  padding: 2px 6px;
-  border-radius: 5px;
-}
-
-.tb-icon-btn, .tb-btn {
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -2633,28 +2654,28 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   position: relative;
   transition: border-color 0.18s, background 0.18s, color 0.18s;
 }
-.tb-icon-btn { width: 34px; padding: 0; }
-.tb-btn { padding: 0 11px; }
+.tb-icon-btn { width: 36px; padding: 0; }
+.tb-btn { padding: 0 12px; }
 .tb-icon-btn:hover, .tb-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--surface);
 }
-.tb-btn.active, .tb-icon-btn.active {
+.tb-ai-btn {
   background: var(--primary-soft);
-  border-color: var(--primary);
+  border-color: transparent;
   color: var(--primary);
 }
-.tb-btn.admin-pill {
-  padding: 0 11px;
-  font-weight: 700;
+.tb-ai-btn:hover, .tb-ai-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
 }
 .tb-btn.admin-pill.is-admin {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--primary-fg);
 }
-
 .tb-sync-dot {
   width: 7px;
   height: 7px;
@@ -2663,9 +2684,8 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   flex-shrink: 0;
 }
 .tb-sync-dot.synced { background: #22c55e; }
-.tb-sync-dot.err { background: #ef4444; }
 
-/* ========== B. WORKBENCH (ACTIVITY BAR + SIDEBAR + MAIN + RIGHT PANEL) ========== */
+/* ========== B. FRIENDLY CANVA + AZOTA LEFT SIDEBAR (232px ↔ 68px RAIL) ========== */
 .workbench {
   display: flex;
   flex: 1;
@@ -2675,98 +2695,6 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   align-items: stretch;
 }
 
-/* Activity Bar (54px fixed-width left rail) */
-.activity-bar {
-  width: var(--ws-ab-w);
-  flex: 0 0 var(--ws-ab-w);
-  position: sticky;
-  top: var(--ws-topbar-h);
-  height: calc(100vh - var(--ws-topbar-h));
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px 0;
-  gap: 6px;
-  z-index: 120;
-}
-.ab-brand {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary);
-  color: var(--primary-fg);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  margin-bottom: 8px;
-  flex-shrink: 0;
-}
-.ab-main, .ab-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-}
-.ab-bottom { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); }
-
-.ab-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  position: relative;
-  transition: background 0.16s, color 0.16s, border-color 0.16s;
-}
-.ab-btn:hover {
-  background: var(--surface-soft);
-  color: var(--ink);
-}
-.ab-btn.active {
-  background: var(--primary-soft);
-  color: var(--primary);
-  border-color: var(--border);
-}
-.ab-btn.active::before {
-  content: "";
-  position: absolute;
-  left: -8px;
-  top: 8px;
-  bottom: 8px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--primary);
-}
-/* Clean hover tooltip on Activity Bar */
-.ab-btn[data-tip]:hover::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--ink);
-  color: var(--surface);
-  font-size: 0.73rem;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 7px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 260;
-  box-shadow: var(--shadow);
-}
-
-/* Collapsible Left Secondary Sidebar (220px) */
 .sidebar {
   width: var(--ws-sb-w) !important;
   flex: 0 0 var(--ws-sb-w);
@@ -2778,127 +2706,200 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   border-right: 1px solid var(--border) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 0 !important;
-  gap: 0 !important;
+  padding: 12px 10px 10px !important;
+  gap: 8px !important;
   display: flex !important;
   flex-direction: column !important;
-  overflow: hidden;
-  transition: width 0.2s var(--ease-smooth), flex-basis 0.2s var(--ease-smooth), opacity 0.16s;
-  z-index: 110;
+  overflow: visible !important;
+  z-index: 115;
 }
-body.sb-collapsed .sidebar {
-  width: 0 !important;
-  flex-basis: 0 !important;
-  border-right-width: 0 !important;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+body.ws-ready .sidebar {
+  transition: width 0.2s var(--ease-smooth), flex-basis 0.2s var(--ease-smooth);
 }
 
-.sb-header {
-  height: 42px;
-  padding: 0 12px 0 14px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-shrink: 0;
+/* Collapsed Canva Icon Rail (68px) */
+body.sb-collapsed .sidebar {
+  width: var(--ws-sb-rail) !important;
+  max-width: var(--ws-sb-rail) !important;
+  flex: 0 0 var(--ws-sb-rail) !important;
+  padding: 12px 8px 10px !important;
 }
-.sb-ws-title {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+body.sb-collapsed .sidebar .sb-txt,
+body.sb-collapsed .sidebar .sb-group-label,
+body.sb-collapsed .sidebar .sb-addon-title {
+  display: none !important;
+}
+body.sb-collapsed .sidebar .sb-item,
+body.sb-collapsed .sidebar .sb-apps-btn,
+body.sb-collapsed .sidebar .sb-foot-link {
+  justify-content: center;
+  padding: 10px 0 !important;
+}
+body.sb-collapsed .sidebar [data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.sb-collapse-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.sb-collapse-btn:hover {
-  background: var(--surface-soft);
-  border-color: var(--border);
-  color: var(--ink);
+  pointer-events: none;
+  z-index: 260;
+  box-shadow: var(--shadow);
 }
 
 .sb-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 8px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.sb-dynamic-nav {
+  overflow-x: visible;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
+.sb-core-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sb-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  position: relative;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.sb-item:hover { background: var(--surface-soft); }
+.sb-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+.sb-ic {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.sb-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Enabled Add-ons in Sidebar */
+.sb-addons-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sb-addons-wrap:empty { display: none; }
+.sb-addon-block {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
 .sb-group-label {
-  font-size: 0.68rem;
+  font-size: 0.69rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 2px 10px 4px;
+  padding: 0 10px 4px;
 }
-.sb-link-list {
+.sb-item.sb-sub {
+  padding: 8px 11px;
+  font-size: 0.81rem;
+  border-radius: 10px;
+}
+
+/* Canva-style "+ Thêm / Ẩn tiện ích" button */
+.sb-apps-wrap {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.sb-apps-btn {
+  width: 100%;
+  border: 1.5px dashed var(--border);
+  background: var(--surface-soft);
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  transition: border-color 0.18s, background 0.18s;
+}
+.sb-apps-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.sb-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex-shrink: 0;
 }
-.sidebar .nav-btn {
-  padding: 7px 10px !important;
-  border-radius: 8px !important;
-  font-size: 0.8rem !important;
-  font-weight: 600 !important;
-  gap: 8px;
-  transform: none !important;
+.sb-foot-link {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.16s, color 0.16s;
 }
-.sidebar .nav-btn:hover {
-  background: var(--surface-soft) !important;
-}
-.sidebar .nav-btn.active {
-  background: var(--primary-soft) !important;
-  color: var(--primary) !important;
-  font-weight: 700 !important;
-}
-.sidebar .nav-section-title {
-  font-size: 0.68rem !important;
-  padding: 2px 10px 4px !important;
-  margin-bottom: 2px !important;
-}
+.sb-foot-link:hover { background: var(--surface-soft); color: var(--ink); }
 
-/* ========== C. MAIN CANVAS (GENEROUS BREATHING ROOM + CONTEXTUAL HERO) ========== */
+/* ========== C. SPACIOUS MAIN CANVAS + STUDY4 CONTINUE CARD ========== */
 .main-col {
   flex: 1 1 0%;
   min-width: 0;
-  padding: 22px 28px 56px !important;
-  gap: 18px !important;
+  padding: 24px 32px 48px !important;
+  gap: 20px !important;
   display: flex !important;
   flex-direction: column !important;
   background: var(--bg);
 }
-
-/* Readable measure max-width 1280px for standard views; 100% full width for Code Studio & Evidence Desk */
 .main-col > .catalog-hero-zone,
-.main-col > .view {
+.main-col > .view,
+.main-col > .author-credit-section {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1220px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -2907,73 +2908,573 @@ body.sb-collapsed .sidebar {
   max-width: 100% !important;
 }
 
-/* Contextual Hero: ONLY visible on Danh mục tuần (data-view="catalog") */
-.catalog-hero-zone {
-  display: none;
-  flex-direction: column;
-  gap: 14px;
-}
-body[data-view="catalog"] .catalog-hero-zone {
-  display: flex;
-}
+/* Contextual Continue Card: ONLY on Trang chủ & Bài học */
+.catalog-hero-zone { display: none; flex-direction: column; gap: 10px; }
+body[data-view="catalog"] .catalog-hero-zone { display: flex; }
+.catalog-hero-zone.hero-minimized #continueStudyCard { display: none; }
+.catalog-hero-zone.hero-minimized #heroCollapsedBar { display: flex !important; }
 
-.hero-top-row {
+.continue-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.continue-left {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.continue-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+.continue-greet { color: var(--primary); font-weight: 700; }
+.continue-sync-note { color: var(--muted); font-size: 0.74rem; }
+.continue-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.continue-prog-row {
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
-.hero-collapse-btn {
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(0, 0, 0, 0.18);
-  color: var(--primary-fg);
+.continue-prog-track {
+  flex: 1;
+  max-width: 320px;
+  height: 8px;
   border-radius: 999px;
-  padding: 4px 11px;
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.continue-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+body.ws-ready .continue-prog-fill {
+  transition: width 0.35s var(--ease-smooth);
+}
+.continue-prog-text {
+  font-size: 0.78rem;
+  color: var(--muted);
   white-space: nowrap;
+}
+.continue-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
   flex-shrink: 0;
 }
-.hero-collapse-btn:hover { background: rgba(0, 0, 0, 0.3); }
-
+.continue-hide-link {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.continue-hide-link:hover { color: var(--primary); }
+.continue-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .hero-collapsed-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 14px;
-  border-radius: 12px;
+  padding: 9px 16px;
+  border-radius: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   font-size: 0.82rem;
 }
-.catalog-hero-zone.hero-minimized #catalogHeroBanner { display: none; }
-.catalog-hero-zone.hero-minimized #heroCollapsedBar { display: flex !important; }
 
-/* Catalog inline toolbar (Search + Phase Filter moved off Top Bar) */
-.catalog-toolbar {
+/* ========== D. SINGLE YOUTUBE-STYLE CHIP BAR + COMPACT FILTER POPOVER ========== */
+#multiFilterBar { display: none !important; }
+
+.yt-chip-row-wrap {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  position: relative;
 }
-.catalog-toolbar .search-wrap {
-  flex: 1 1 260px;
-  min-width: 200px;
-  padding: 3px 14px;
-  border-radius: 12px;
-  box-shadow: none;
+.yt-chip-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+  flex: 1;
+  min-width: 0;
 }
-.catalog-toolbar .phase-select {
-  padding: 8px 12px;
-  border-radius: 12px;
-  box-shadow: none;
+.yt-chip-bar::-webkit-scrollbar { display: none; }
+.yt-chip {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s, border-color 0.14s;
+}
+.yt-chip:hover { border-color: var(--primary); color: var(--primary); }
+.yt-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 700;
+}
+.yt-filter-anchor { position: relative; flex-shrink: 0; }
+.yt-filter-trigger.has-extra {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
-/* ========== D. RIGHT SECONDARY SIDE BAR (VS CODE STYLE, 320px, 3 TABS) ========== */
+.catalog-filter-popover {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 280px;
+  max-width: 90vw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  z-index: 150;
+  flex-direction: column;
+  gap: 10px;
+}
+.catalog-filter-popover.open { display: flex; animation: viewReveal 0.18s var(--ease-smooth); }
+.cfp-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
+.cfp-checks { display: flex; flex-direction: column; gap: 7px; }
+.cfp-chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ========== E. CLEAN PINTEREST + YOUTUBE + STUDY4 WEEK CARDS ========== */
+.week-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+  gap: 18px !important;
+}
+.lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px !important;
+  padding: 18px !important;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+  transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s;
+}
+.lesson-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.lc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lc-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.lc-week-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.lc-note-dot { font-size: 0.76rem; }
+
+/* Pinterest-style subtle top-right icons (only 2: Pin + 3-dot Menu) */
+.lc-corner-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.45;
+  transition: opacity 0.18s;
+}
+.lesson-card:hover .lc-corner-actions,
+.lesson-card:focus-within .lc-corner-actions,
+.lesson-card.is-pinned .lc-corner-actions {
+  opacity: 1;
+}
+.lc-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+.lc-icon-btn:hover { background: var(--surface-soft); color: var(--ink); }
+.lc-icon-btn.pinned { color: #f59e0b; opacity: 1; }
+
+.lc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+.lc-title {
+  margin: 0 !important;
+  font-size: 1.02rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lc-desc {
+  margin: 0 !important;
+  font-size: 0.83rem !important;
+  color: var(--muted) !important;
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lc-phase {
+  font-size: 0.74rem;
+  color: var(--muted);
+  opacity: 0.85;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.lc-comm-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+.lc-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding-top: 4px;
+}
+.lc-main-btn {
+  padding: 9px 14px !important;
+  font-size: 0.82rem !important;
+  border-radius: 11px !important;
+}
+.lc-sec-btn {
+  padding: 9px 13px !important;
+  font-size: 0.8rem !important;
+  border-radius: 11px !important;
+}
+
+/* 3-Dot Kebab Menu */
+.card-kebab-menu {
+  display: none;
+  position: fixed;
+  z-index: 265;
+  min-width: 196px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+  flex-direction: column;
+  gap: 2px;
+}
+.card-kebab-menu.open { display: flex; animation: viewReveal 0.14s var(--ease-smooth); }
+.kebab-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.kebab-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+/* ========== F. LESSON DETAIL DRAWER MODAL (STUDY4 / PARROTO) ========== */
+.lesson-detail-box {
+  max-width: 720px !important;
+  color: var(--ink);
+}
+.ld-kicker {
+  font-size: 0.73rem;
+  font-weight: 700;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+.ld-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  overflow-x: auto;
+}
+.ld-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ld-tab:hover { color: var(--ink); background: var(--surface); }
+.ld-tab.active { background: var(--primary); color: var(--primary-fg); }
+.ld-body { min-height: 290px; max-height: 68vh; color: var(--ink); }
+.ld-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.ld-tile {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.18s, transform 0.18s;
+}
+.ld-tile:hover { border-color: var(--primary); transform: translateY(-2px); }
+.ld-tile strong { font-size: 0.86rem; color: var(--ink); }
+.ld-tile small { font-size: 0.75rem; color: var(--muted); }
+
+/* ========== G. WORKSPACE FEATURE CUSTOMIZER (SHOW / HIDE) ========== */
+.customizer-box { max-width: 660px !important; color: var(--ink); }
+.customizer-body { max-height: 76vh; color: var(--ink); }
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.preset-card {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.18s, background 0.18s;
+}
+.preset-card:hover { border-color: var(--primary); }
+.preset-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.preset-card strong { font-size: 0.88rem; color: var(--ink); }
+.preset-card small { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+
+.feat-toggle-list { display: flex; flex-direction: column; gap: 8px; }
+.feat-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.feat-toggle-info strong { display: block; font-size: 0.85rem; color: var(--ink); }
+.feat-toggle-info small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+/* Accessible Toggle Switch */
+.feat-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.feat-switch input { opacity: 0; width: 0; height: 0; }
+.feat-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.feat-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s var(--ease-smooth);
+}
+.feat-switch input:checked + .feat-slider { background: var(--primary); }
+.feat-switch input:checked + .feat-slider::before { transform: translateX(20px); }
+
+/* ========== H. DEDICATED SEPARATE AUTHOR CREDIT SECTION ========== */
+.author-credit-section {
+  order: 999;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.credit-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.credit-bio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.credit-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.credit-bio strong { font-size: 0.9rem; color: var(--ink); }
+.credit-bio p { margin: 2px 0 0; font-size: 0.79rem; color: var(--muted); }
+.credit-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.credit-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.credit-pill.pending { border-style: dashed; color: var(--muted); }
+.credit-pill .cp-ic { font-size: 0.85rem; }
+.credit-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.credit-edit-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.credit-edit-btn:hover { text-decoration: underline; }
+
+/* ========== I. RIGHT PANEL (DOCKED GIA SƯ AI / TIẾN ĐỘ / NHANH — DEFAULT CLOSED) ========== */
 .right-panel {
   width: var(--ws-rp-w) !important;
   flex: 0 0 var(--ws-rp-w);
@@ -2991,7 +3492,7 @@ body[data-view="catalog"] .catalog-hero-zone {
   flex-direction: column !important;
   overflow: hidden;
   transition: width 0.22s var(--ease-smooth), flex-basis 0.22s var(--ease-smooth), opacity 0.16s;
-  z-index: 110;
+  z-index: 120;
 }
 body.rp-collapsed .right-panel {
   width: 0 !important;
@@ -3001,9 +3502,8 @@ body.rp-collapsed .right-panel {
   visibility: hidden;
   pointer-events: none;
 }
-
 .rp-header {
-  height: 42px;
+  height: 44px;
   padding: 0 8px 0 10px;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -3011,34 +3511,34 @@ body.rp-collapsed .right-panel {
   justify-content: space-between;
   gap: 6px;
   flex-shrink: 0;
-  background: var(--surface);
 }
-.rp-tabs {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}
+.rp-tabs { display: flex; align-items: center; gap: 2px; flex: 1; }
 .rp-tab {
   border: none;
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 700;
-  padding: 6px 9px;
-  border-radius: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.16s, color 0.16s;
 }
 .rp-tab:hover { background: var(--surface-soft); color: var(--ink); }
-.rp-tab.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+.rp-tab.active { background: var(--primary-soft); color: var(--primary); }
+.sb-collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
-
+.sb-collapse-btn:hover { background: var(--surface-soft); color: var(--ink); }
 .rp-pane {
   display: none;
   flex: 1;
@@ -3049,12 +3549,7 @@ body.rp-collapsed .right-panel {
   gap: 14px;
 }
 .rp-pane.active { display: flex; }
-.rp-pane-copilot {
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Docked AI Copilot inside Right Panel — NEVER overlaps page content */
+.rp-pane-copilot { padding: 0 !important; overflow: hidden !important; }
 .chat-window.docked-copilot {
   position: static !important;
   right: auto !important;
@@ -3071,33 +3566,11 @@ body.rp-collapsed .right-panel {
   transform: none !important;
   z-index: 1 !important;
 }
-.chat-window.docked-copilot .chat-header {
-  padding: 10px 12px;
-  border-radius: 0;
-}
-.chat-window.docked-copilot .chat-messages {
-  padding: 12px;
-}
-.chat-window.docked-copilot .chat-input-bar {
-  padding: 9px 10px;
-  gap: 6px;
-}
-.chat-window.docked-copilot .chat-input-bar input {
-  min-width: 0;
-  padding: 7px 11px;
-  font-size: 0.8rem;
-}
-.chat-window.docked-copilot .chat-chips {
-  padding: 7px 10px;
-  gap: 5px;
-  flex-wrap: wrap;
-  overflow-x: hidden;
-}
-.chat-window.docked-copilot .chat-chip {
-  padding: 3px 8px;
-  font-size: 0.7rem;
-}
-
+.chat-window.docked-copilot .chat-header { padding: 10px 12px; border-radius: 0; }
+.chat-window.docked-copilot .chat-chips { padding: 7px 10px; gap: 5px; flex-wrap: wrap; overflow-x: hidden; }
+.chat-window.docked-copilot .chat-chip { padding: 3px 8px; font-size: 0.71rem; }
+.chat-window.docked-copilot .chat-input-bar { padding: 9px 10px; gap: 6px; }
+.chat-window.docked-copilot .chat-input-bar input { min-width: 0; padding: 7px 11px; font-size: 0.81rem; }
 .rp-quick-textarea {
   width: 100%;
   border: 1px solid var(--border);
@@ -3105,31 +3578,16 @@ body.rp-collapsed .right-panel {
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   padding: 8px 10px;
   resize: vertical;
-  min-height: 84px;
+  min-height: 86px;
 }
-.rp-quick-textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-.rp-rail-slot { display: flex; flex-direction: column; gap: 8px; }
 
-/* ========== E. UNIFIED SETTINGS MODAL & CLEAN ZEN MODE ========== */
-.settings-modal-box {
-  max-width: 560px !important;
-  color: var(--ink);
-}
-.settings-modal-body {
-  max-height: 76vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  color: var(--ink);
-}
+/* ========== J. SETTINGS MODAL, ZEN MODE & CLEAN FLOATING ELEMENTS ========== */
+.settings-modal-box { max-width: 580px !important; color: var(--ink); }
+.settings-modal-body { max-height: 76vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
 .settings-section {
   background: var(--surface-soft);
   border: 1px solid var(--border);
@@ -3140,64 +3598,26 @@ body.rp-collapsed .right-panel {
   gap: 10px;
   color: var(--ink);
 }
-.settings-section strong,
-.settings-section summary {
-  color: var(--ink);
-}
+.settings-section strong, .settings-section summary { color: var(--ink); }
 
-/* Zen / Focus Mode: hide Activity Bar, Left Sidebar, and Right Panel */
-body.zen-mode .activity-bar,
 body.zen-mode .sidebar,
-body.zen-mode .right-panel {
-  display: none !important;
-}
-body.zen-mode .app {
-  max-width: none !important;
-}
-body.zen-mode .main-col {
-  padding: 24px 32px 60px !important;
-}
+body.zen-mode .right-panel { display: none !important; }
+body.zen-mode .main-col { padding: 24px 36px 56px !important; }
 
-/* ========== F. REMOVE FLOATING CLUTTER & SUBTLE BACK-TO-TOP ========== */
-#floatingContactDock,
-.contact-dock {
-  display: none !important;
-}
-
-.elevator-dock {
-  position: fixed;
-  right: 16px;
-  bottom: 18px;
-  z-index: 105;
-  pointer-events: none;
-}
+#floatingContactDock, .contact-dock { display: none !important; }
+.elevator-dock { position: fixed; right: 16px; bottom: 18px; z-index: 105; pointer-events: none; }
 .back-to-top-btn {
-  width: 36px !important;
-  height: 36px !important;
-  font-size: 0.88rem !important;
+  width: 38px !important;
+  height: 38px !important;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.2s, transform 0.22s var(--ease-smooth), background 0.18s, color 0.18s;
+  transition: opacity 0.2s, transform 0.22s var(--ease-smooth);
 }
-.back-to-top-btn.visible {
-  opacity: 0.9;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-.back-to-top-btn.visible:hover { opacity: 1; }
-/* Offset back-to-top left of Right Panel when Right Panel is open on desktop */
-body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
-  right: calc(var(--ws-rp-w) + 16px);
-}
+.back-to-top-btn.visible { opacity: 0.92; transform: translateY(0); pointer-events: auto; }
+body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-w) + 16px); }
+.notif-panel { top: calc(var(--ws-topbar-h) + 8px) !important; right: 16px !important; }
 
-/* Notification Panel sits crisply below 52px top-bar */
-.notif-panel {
-  top: calc(var(--ws-topbar-h) + 8px) !important;
-  right: 14px !important;
-}
-
-/* Mobile Drawer Backdrop */
 .ws-drawer-backdrop {
   display: none;
   position: fixed;
@@ -3208,178 +3628,145 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
 .ws-drawer-backdrop.open { display: block; }
 
 /* ========== RESPONSIVE BREAKPOINTS (1440px · 1280px · 768px) ========== */
-@media (max-width: 1365px) {
-  .main-col { padding: 18px 20px 52px !important; }
-  /* Right panel overlays cleanly when opened on medium/small viewports so center isn't squished */
+@media (max-width: 1260px) {
+  .main-col { padding: 20px 22px 48px !important; }
   .right-panel {
     position: fixed !important;
     right: 0 !important;
     top: var(--ws-topbar-h) !important;
     height: calc(100vh - var(--ws-topbar-h)) !important;
     z-index: 135 !important;
-    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22) !important;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.2) !important;
   }
-  body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
-    right: 16px;
-  }
+  body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: 16px; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .top-bar { padding: 0 10px; gap: 6px; }
-  .tb-breadcrumb .bc-ws,
-  .tb-breadcrumb .bc-sep { display: none; }
+  .tb-brand-title { display: none; }
   .tb-label-md { display: none; }
-  .tb-btn { padding: 0 9px; font-size: 0.75rem; }
-  .cmd-trigger-bar .cmd-kbd { display: none; }
-  .tb-center { max-width: 240px; min-width: 100px; }
+  .tb-btn { padding: 0 9px; font-size: 0.76rem; }
+  .tb-kbd-btn { display: none; }
+  .tb-center { min-width: 110px; }
+  .main-col { padding: 16px 14px 52px !important; }
+  .continue-card { padding: 15px 16px; }
+  .continue-right { align-items: flex-start; width: 100%; }
+  .preset-grid { grid-template-columns: 1fr; }
+}
 
-  /* Left Sidebar slides over canvas cleanly on tablet/mobile */
+@media (max-width: 640px) {
   .sidebar {
     position: fixed !important;
-    left: var(--ws-ab-w) !important;
+    left: 0 !important;
     top: var(--ws-topbar-h) !important;
     height: calc(100vh - var(--ws-topbar-h)) !important;
     z-index: 135 !important;
     box-shadow: 8px 0 28px rgba(0, 0, 0, 0.22) !important;
   }
   body.sb-collapsed .sidebar {
-    left: calc(var(--ws-ab-w) - 240px) !important;
+    width: 0 !important;
+    flex-basis: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden;
+    pointer-events: none;
   }
-  .main-col { padding: 14px 14px 56px !important; }
-  .week-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; }
-  .stat-pills { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
-  .stat-pill { padding: 11px 12px !important; }
-}
-
-@media (max-width: 640px) {
-  .stat-pills { grid-template-columns: 1fr !important; }
-  .tb-breadcrumb { display: none; }
-  #syncBtnLabel { display: none; }
-  .tb-sync-btn { width: 34px; padding: 0; }
-  .activity-bar { width: 46px; flex-basis: 46px; }
-  :root { --ws-ab-w: 46px; --ws-rp-w: min(320px, 92vw); }
+  .week-grid { grid-template-columns: 1fr !important; }
 }
   </style>
 </head>
-<body data-view="catalog">
+<body data-view="catalog" class="rp-collapsed">
   <div class="app" id="appShell">
-    <!-- ========== FULL-WIDTH SINGLE-LINE TOP BAR (52px) ========== -->
+    <!-- ========== FRIENDLY 56px SINGLE-LINE TOP BAR (1 SEARCH + 4 CLEAR ACTIONS) ========== -->
     <header class="top-bar" id="wsTopBar" role="banner">
       <div class="tb-left">
-        <button type="button" class="tb-icon-btn" id="btnToggleLeftSidebar" onclick="toggleLeftSidebar()" title="Đóng / mở Sidebar trái (Ctrl + B)" aria-label="Đóng mở Sidebar">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        <button type="button" class="tb-icon-btn" id="btnToggleLeftSidebar" onclick="toggleLeftSidebar()" title="Thu gọn / Mở rộng menu trái (Ctrl + B)" aria-label="Thu gọn hoặc mở rộng menu trái">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <div class="tb-breadcrumb" id="wsBreadcrumb" aria-label="Vị trí hiện tại">
-          <span class="bc-ws" id="bcWorkspace">Lộ trình</span>
-          <span class="bc-sep">/</span>
-          <strong class="bc-view" id="bcView">Danh mục tuần</strong>
+        <button type="button" class="tb-brand-btn" onclick="switchView('catalog')" title="Về Trang chủ & Bài học">
+          <span class="tb-brand-logo">PY</span>
+          <span class="tb-brand-title">Python Journey</span>
+        </button>
+      </div>
+
+      <!-- DUY NHẤT 1 THANH TÌM KIẾM THÔNG MINH (Gõ để lọc bài học · Ctrl + K mở tìm lệnh) -->
+      <div class="tb-center">
+        <div class="tb-smart-search">
+          <svg class="tb-search-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Tìm bài học, chủ đề (vd: 04, strings, OOP...) hoặc Ctrl + K" oninput="onSmartSearchInput()" onkeydown="if(event.key==='Enter'){ switchView('catalog'); renderGrid(); }" autocomplete="off" aria-label="Tìm kiếm bài học">
+          <button type="button" class="tb-kbd-btn" onclick="openCmdPalette()" title="Mở bảng tìm nhanh toàn bộ tính năng (Ctrl + K)">Ctrl + K</button>
         </div>
       </div>
 
-      <div class="tb-center">
-        <button type="button" class="cmd-trigger-bar" id="cmdTriggerBar" onclick="openCmdPalette()" title="Mở Command Palette (Ctrl + K)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span id="cmdTriggerText">Tìm tuần, tính năng hoặc lệnh...</span>
-          <kbd class="cmd-kbd">Ctrl + K</kbd>
-        </button>
-      </div>
-
+      <!-- ĐÚNG 4 NÚT DỄ HIỂU BÊN PHẢI -->
       <div class="tb-right">
-        <button type="button" class="tb-btn tb-sync-btn" id="btnTopSync" onclick="loadData()" title="Đồng bộ dữ liệu Google Drive">
-          <span class="tb-sync-dot" id="syncStatusDot"></span>
-          <span id="syncBtnLabel">Đồng bộ</span>
+        <button type="button" class="tb-btn tb-ai-btn" id="btnToggleRightPanel" onclick="toggleAiTutorPanel()" title="Mở / Đóng Gia sư AI & Tiến độ (Alt + R)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+          <span class="tb-label-md">Gia sư AI</span>
         </button>
-        <button type="button" class="tb-icon-btn" id="notifBtn" onclick="toggleNotifPanel()" title="Trung tâm thông báo" aria-label="Thông báo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="notif-badge hidden" id="notifBadge">0</span>
+        <button type="button" class="tb-btn" id="btnOpenCustomizer" onclick="openFeatureCustomizer()" title="Bật / Tắt tiện ích mở rộng (Học gọn nhẹ / Đầy đủ Pro)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><line x1="17.5" y1="14" x2="17.5" y2="21"/><line x1="14" y1="17.5" x2="21" y2="17.5"/></svg>
+          <span class="tb-label-md">Tiện ích</span>
         </button>
-        <button type="button" class="tb-btn tb-copilot-btn" id="btnToggleRightPanel" onclick="toggleRightPanel()" title="Đóng / mở Panel phải & AI Copilot (Alt + R)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-          <span class="tb-label-md">AI Copilot</span>
+        <button type="button" class="tb-btn" id="btnOpenSettings" onclick="openSettingsModal()" title="Cài đặt (Theme 26+, Cỡ chữ, Ngôn ngữ, Đồng bộ & Thông báo)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="tb-label-md">Cài đặt</span>
+          <span class="tb-sync-dot" id="syncStatusDot" title="Trạng thái đồng bộ Drive"></span>
         </button>
-        <button type="button" class="tb-icon-btn" id="btnOpenSettings" onclick="openSettingsModal()" title="Cài đặt hiển thị: 26+ Theme, Custom, Auto Theme, Cỡ chữ, VI/EN, Zen Mode" aria-label="Cài đặt hiển thị">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-        <button type="button" class="tb-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập Admin để mở khóa Lưu Drive & Xuất Google Sheets">🔒 Khách</button>
+        <button type="button" class="tb-btn admin-pill" id="adminStatusBtn" onclick="openAdminModal()" title="Đăng nhập tài khoản Admin để lưu Drive & Xuất Google Sheets">🔒 Khách</button>
       </div>
     </header>
 
-    <!-- ========== WORKBENCH BODY (ACTIVITY BAR + SIDEBAR + MAIN + RIGHT PANEL) ========== -->
+    <!-- ========== WORKBENCH BODY (FRIENDLY CANVA/AZOTA SIDEBAR + MAIN + RIGHT AI PANEL) ========== -->
     <div class="workbench" id="workbench">
-      <!-- VS CODE ACTIVITY BAR (54px) -->
-      <nav class="activity-bar" id="activityBar" aria-label="Không gian làm việc chính">
-        <a class="ab-brand" id="brandDriveLink" href="https://drive.google.com/" title="Python Journey 2026 — Mở thư mục gốc Google Drive">PY</a>
-
-        <div class="ab-main">
-          <button type="button" class="ab-btn active" id="ab_roadmap" data-ws="roadmap" data-tip="Lộ trình (Roadmap)" onclick="selectActivityWorkspace('roadmap')" aria-label="Lộ trình">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-          </button>
-          <button type="button" class="ab-btn" id="ab_ide" data-ws="ide" data-tip="Code Studio (IDE)" onclick="selectActivityWorkspace('ide')" aria-label="Code Studio">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </button>
-          <button type="button" class="ab-btn" id="ab_study" data-ws="study" data-tip="Ôn luyện (Study)" onclick="selectActivityWorkspace('study')" aria-label="Ôn luyện">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </button>
-          <button type="button" class="ab-btn" id="ab_ai" data-ws="ai" data-tip="Trợ lý AI (AI Hub)" onclick="selectActivityWorkspace('ai')" aria-label="Trợ lý AI">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
-          </button>
-          <button type="button" class="ab-btn" id="ab_workspace" data-ws="workspace" data-tip="Năng suất & Báo cáo" onclick="selectActivityWorkspace('workspace')" aria-label="Năng suất và Báo cáo">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          </button>
-        </div>
-
-        <div class="ab-bottom">
-          <button type="button" class="ab-btn" data-tip="Cài đặt hiển thị & Theme" onclick="openSettingsModal()" aria-label="Cài đặt">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </button>
-          <button type="button" class="ab-btn" id="abToggleSbBtn" data-tip="Thu gọn / Mở rộng Sidebar (Ctrl + B)" onclick="toggleLeftSidebar()" aria-label="Thu gọn Sidebar">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
-          </button>
-        </div>
-      </nav>
-
-      <!-- COLLAPSIBLE LEFT SIDEBAR (220px) -->
-      <aside class="sidebar" id="sidebar" aria-label="Danh mục không gian làm việc">
-        <div class="sb-header">
-          <div class="sb-title-wrap">
-            <span class="sb-ws-title" id="sbWorkspaceTitle">Lộ trình</span>
-          </div>
-          <button type="button" class="sb-collapse-btn" onclick="toggleLeftSidebar(false)" title="Thu gọn Sidebar (Ctrl + B)" aria-label="Thu gọn Sidebar">«</button>
-        </div>
-
+      <!-- FRIENDLY LEFT SIDEBAR (232px ↔ 68px ICON RAIL) -->
+      <aside class="sidebar" id="sidebar" aria-label="Điều hướng học tập">
         <div class="sb-scroll">
-          <div id="sbDynamicNav" class="sb-dynamic-nav"></div>
-
-          <div class="sb-section" id="sbStatusSection">
-            <div class="nav-section-title">Trạng thái tuần</div>
-            <div class="sb-link-list">
-              <button type="button" class="nav-btn active" data-filter="all" onclick="setStatusFilter('all')">
-                <span class="nav-left"><span class="nav-dot"></span>Tất cả tuần</span>
-                <span class="nav-count" id="cntAll">0</span>
-              </button>
-              <button type="button" class="nav-btn" data-filter="done" onclick="setStatusFilter('done')">
-                <span class="nav-left"><span class="nav-dot"></span>Đã hoàn thành</span>
-                <span class="nav-count" id="cntDone">0</span>
-              </button>
-              <button type="button" class="nav-btn" data-filter="other" onclick="setStatusFilter('other')">
-                <span class="nav-left"><span class="nav-dot"></span>Kế tiếp</span>
-                <span class="nav-count" id="cntOther">0</span>
-              </button>
-            </div>
+          <!-- 4 MỤC HỌC TẬP CỐT LÕI -->
+          <div class="sb-core-nav" id="sbCoreNav">
+            <button type="button" class="sb-item active" data-core="catalog" data-tip="Trang chủ & Bài học" onclick="switchView('catalog')">
+              <span class="sb-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+              <span class="sb-txt">Trang chủ &amp; Bài học</span>
+            </button>
+            <button type="button" class="sb-item" data-core="code" data-tip="Thực hành Code" onclick="switchView('code')">
+              <span class="sb-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="sb-txt">Thực hành Code</span>
+            </button>
+            <button type="button" class="sb-item" data-core="practice" data-tip="Luyện tập & Kiểm tra" onclick="openCorePracticeHub()">
+              <span class="sb-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+              <span class="sb-txt">Luyện tập &amp; Kiểm tra</span>
+            </button>
+            <button type="button" class="sb-item" data-core="ai" data-tip="Gia sư AI" onclick="openCoreAiHub()">
+              <span class="sb-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>
+              <span class="sb-txt">Gia sư AI</span>
+            </button>
           </div>
 
-          <div class="sb-section" id="sbSourceLinks">
-            <div class="nav-section-title">Nguồn Drive &amp; GitHub</div>
-            <div class="sb-link-list">
-              <a class="nav-btn" id="sideDriveRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Drive điều hành</span><span>↗</span></a>
-              <a class="nav-btn" id="sideWeeksRoot" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>Thư mục Weeks</span><span>↗</span></a>
-              <a class="nav-btn" id="sideReadme" href="#" target="_blank" rel="noopener" style="display:none"><span class="nav-left"><span class="nav-dot"></span>README gốc</span><span>↗</span></a>
-              <a class="nav-btn" id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026" target="_blank" rel="noopener"><span class="nav-left"><span class="nav-dot"></span>GitHub Repo</span><span>↗</span></a>
-            </div>
+          <!-- TIỆN ÍCH ĐÃ BẬT (Chỉ hiện khi người dùng bật công tắc trong Tùy chỉnh) -->
+          <div id="sbEnabledAddons" class="sb-addons-wrap"></div>
+
+          <!-- NÚT THÊM / ẨN TIỆN ÍCH KIỂU CANVA APPS -->
+          <div class="sb-apps-wrap">
+            <button type="button" class="sb-apps-btn" data-tip="Thêm / Ẩn tiện ích" onclick="openFeatureCustomizer()">
+              <span class="sb-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+              <span class="sb-txt">Thêm / Ẩn tiện ích</span>
+            </button>
           </div>
         </div>
 
-        <!-- Hidden compatibility mount so legacy module append calls remain 100% safe -->
+        <!-- ĐÁY SIDEBAR GỌN NHẸ (1 DÒNG DRIVE + CREDIT + THU GỌN) -->
+        <div class="sb-footer">
+          <a class="sb-foot-link" id="brandDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener" title="Mở thư mục Google Drive của khóa học">
+            <span class="sb-ic">📁</span>
+            <span class="sb-txt">Google Drive ↗</span>
+          </a>
+          <button type="button" class="sb-foot-link" onclick="scrollToAuthorCredit()" title="Xem Credit & Kênh kết nối tác giả">
+            <span class="sb-ic">✦</span>
+            <span class="sb-txt">Credit &amp; Liên hệ</span>
+          </button>
+        </div>
+
+        <!-- Hidden compatibility mount for legacy module selectors (0 visual clutter) -->
         <div id="legacyNavMount" class="nav-group" style="display:none" aria-hidden="true">
           <button class="nav-btn active" id="navCatalog" onclick="switchView('catalog')"><span class="nav-left"><span class="nav-dot"></span>Danh mục tuần</span></button>
           <button class="nav-btn" id="navEvidence" onclick="switchView('evidence')"><span class="nav-left"><span class="nav-dot"></span>Evidence Desk</span></button>
@@ -3387,6 +3774,10 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
           <button class="nav-btn" id="navPrompt" onclick="switchView('prompt')"><span class="nav-left"><span class="nav-dot"></span>Tạo Prompt AI</span></button>
           <button class="nav-btn" id="navReport" onclick="switchView('report')"><span class="nav-left"><span class="nav-dot"></span>Báo cáo &amp; Xuất</span></button>
           <button class="nav-btn" id="navContact" onclick="switchView('contact')"><span class="nav-left"><span class="nav-dot"></span>Liên hệ Gmail</span></button>
+          <span id="cntAll">0</span><span id="cntDone">0</span><span id="cntOther">0</span>
+          <a id="sideDriveRoot" href="#"></a><a id="sideWeeksRoot" href="#"></a><a id="sideReadme" href="#"></a><a id="sideGithub" href="https://github.com/BariOxit1999/du-an-python-2026"></a>
+          <span id="heroTitle"></span><span id="heroDesc"></span><a id="heroDriveBtn" href="#"></a>
+          <span id="pillDone">0 / 0 tuần</span><span id="pillFolders">0 thư mục</span><span id="pillSync">Đang tải...</span>
         </div>
       </aside>
 
@@ -3395,84 +3786,90 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
 
       <!-- ========== CENTER WORKSPACE ========== -->
       <main class="main-col" id="mainWorkspace">
-        <!-- CONTEXTUAL HERO & 3 STAT PILLS (CHỈ HIỆN Ở TAB DANH MỤC TUẦN) -->
+        <!-- THẺ "TIẾP TỤC HÀNH TRÌNH" GỌN ĐẸP KIỂU STUDY4 / PARROTO (CHỈ HIỆN Ở TRANG CHỦ) -->
         <div class="catalog-hero-zone" id="catalogHeroZone">
           <div class="hero-collapsed-bar" id="heroCollapsedBar" style="display:none">
-            <span><strong>Python Journey 2026</strong> · Single Control Center</span>
-            <button type="button" class="pill-btn" onclick="toggleHeroBanner(false)">Hiện banner giới thiệu ↓</button>
+            <span><strong>Hành trình Python 2026</strong> · <span id="continueMiniProg">0/15 tuần</span></span>
+            <button type="button" class="pill-btn" onclick="toggleHeroBanner(false)">Hiện thẻ Tiếp tục học ↓</button>
           </div>
 
-          <section class="hero" id="catalogHeroBanner">
-            <div class="hero-top-row">
-              <h1 id="heroTitle">Single Control Center — Lộ trình 15 tuần</h1>
-              <button type="button" class="hero-collapse-btn" id="btnCollapseHero" onclick="toggleHeroBanner(true)" title="Thu gọn banner để không gian thoáng hơn">Thu gọn banner ↑</button>
-            </div>
-            <p id="heroDesc">Đang kết nối Google Drive qua DriveApp để kiểm kê toàn bộ thư mục tuần học, bài tập, thực hành và kiểm thử...</p>
-            <div class="hero-actions">
-              <a class="hero-cta" id="heroDriveBtn" href="https://drive.google.com/" target="_blank" rel="noopener">
-                <span>Mở Drive điều hành</span>
-                <span class="hero-cta-dot">↗</span>
-              </a>
-              <button type="button" class="hero-cta" onclick="switchView('code', true)">
-                <span>Mở Code Studio</span>
-                <span class="hero-cta-dot">▶</span>
-              </button>
-              <button type="button" class="hero-cta" onclick="switchView('prompt', true)">
-                <span>Tạo Prompt hỏi AI</span>
-                <span class="hero-cta-dot">✦</span>
-              </button>
-            </div>
-          </section>
-
-          <section class="stat-pills" aria-label="Thống kê nhanh">
-            <div class="stat-pill">
-              <div class="stat-icon">✓</div>
-              <div>
-                <small>Đã hoàn thành</small>
-                <strong id="pillDone">0 / 0 tuần</strong>
+          <section class="continue-card" id="continueStudyCard" aria-label="Tiếp tục hành trình học tập">
+            <div class="continue-left">
+              <div class="continue-top-meta">
+                <span class="continue-greet" id="continueGreet">Chào mừng bạn trở lại · Tiếp tục hành trình</span>
+                <span class="continue-sync-note" id="continueSyncMeta">Đang đồng bộ Drive...</span>
+              </div>
+              <h1 class="continue-title" id="continueWeekTitle">Tuần 15: Capstone Project</h1>
+              <div class="continue-prog-row">
+                <div class="continue-prog-track"><div class="continue-prog-fill" id="continueProgFill" style="width:0%"></div></div>
+                <strong class="continue-prog-text" id="continueProgText">0 / 15 tuần (0%)</strong>
               </div>
             </div>
-            <div class="stat-pill">
-              <div class="stat-icon">▣</div>
-              <div>
-                <small>Thư mục gốc Drive</small>
-                <strong id="pillFolders">0 thư mục</strong>
-              </div>
-            </div>
-            <div class="stat-pill">
-              <div class="stat-icon">◷</div>
-              <div>
-                <small>Đồng bộ gần nhất</small>
-                <strong id="pillSync">Đang tải...</strong>
+            <div class="continue-right">
+              <button type="button" class="continue-hide-link" onclick="toggleHeroBanner(true)" title="Thu gọn thẻ này">Thu gọn ↑</button>
+              <div class="continue-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="btnContinueLearn" onclick="openContinueLesson()">Vào học tiếp ▶</button>
+                <button type="button" class="btn btn-lg" id="btnContinueQuiz" onclick="openContinueQuiz()">Làm bài kiểm tra nhanh</button>
               </div>
             </div>
           </section>
         </div>
 
-        <!-- VIEW 1: DANH MỤC TUẦN -->
+        <!-- VIEW 1: TRANG CHỦ & BÀI HỌC (1 DẢI CHIP NGANG YOUTUBE + LƯỚI THẺ SẠCH) -->
         <section id="viewCatalog" class="view active">
-          <div class="sec-head" style="margin-bottom:12px">
-            <h2 id="catalogHeading">Danh sách tuần học</h2>
-            <div class="filter-pills">
-              <button type="button" class="pill-btn active" data-filter="all" onclick="setStatusFilter('all')">Tất cả</button>
-              <button type="button" class="pill-btn" data-filter="done" onclick="setStatusFilter('done')">Hoàn thành</button>
-              <button type="button" class="pill-btn" data-filter="other" onclick="setStatusFilter('other')">Khác</button>
+          <div class="yt-chip-row-wrap">
+            <div class="yt-chip-bar" id="ytChipBar" role="tablist" aria-label="Lọc nhanh bài học">
+              <button type="button" class="yt-chip active" data-chip="all" onclick="applyQuickChip('all')">Tất cả</button>
+              <button type="button" class="yt-chip" data-chip="phase1" onclick="applyQuickChip('phase1')">Giai đoạn 1</button>
+              <button type="button" class="yt-chip" data-chip="phase2" onclick="applyQuickChip('phase2')">Giai đoạn 2</button>
+              <button type="button" class="yt-chip" data-chip="phase3" onclick="applyQuickChip('phase3')">Giai đoạn 3</button>
+              <button type="button" class="yt-chip" data-chip="phase4" onclick="applyQuickChip('phase4')">Giai đoạn 4</button>
+              <button type="button" class="yt-chip" data-chip="unfinished" onclick="applyQuickChip('unfinished')">Chưa học xong</button>
+              <button type="button" class="yt-chip" data-chip="pinned" onclick="applyQuickChip('pinned')">Đã ghim</button>
+            </div>
+
+            <div class="yt-filter-anchor">
+              <button type="button" class="yt-chip yt-filter-trigger" id="btnFilterPopover" onclick="toggleCatalogFilterPopover()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                <span>Bộ lọc &amp; Sắp xếp</span>
+              </button>
+
+              <!-- Popover nhỏ gọn chỉ mở khi bấm -->
+              <div class="catalog-filter-popover" id="catalogFilterPopover" role="dialog" aria-label="Bộ lọc và sắp xếp bài học">
+                <div class="cfp-head">
+                  <strong>Bộ lọc &amp; Sắp xếp</strong>
+                  <span id="catalogHeading" style="font-size:0.74rem;color:var(--muted)">15 tuần</span>
+                </div>
+                <div class="form-field">
+                  <label for="cfpSortSelect">Thứ tự hiển thị</label>
+                  <select id="cfpSortSelect" onchange="onPopoverSortChange(this.value)">
+                    <option value="week-asc">Tuần 01 → 15 (Mặc định)</option>
+                    <option value="week-desc">Tuần 15 → 01 (Mới nhất trước)</option>
+                    <option value="updated-desc">Cập nhật Drive gần nhất</option>
+                  </select>
+                </div>
+                <div class="cfp-checks">
+                  <label class="cfp-chk"><input type="checkbox" id="cfpDoneOnly" onchange="onPopoverExtraFilter()"> Chỉ hiện bài đã hoàn thành</label>
+                  <label class="cfp-chk"><input type="checkbox" id="cfpHasNote" onchange="onPopoverExtraFilter()"> Chỉ hiện bài có ghi chú</label>
+                  <label class="cfp-chk"><input type="checkbox" id="cfpRecent7d" onchange="onPopoverExtraFilter()"> Cập nhật trong 7 ngày qua</label>
+                </div>
+                <div class="btn-bar" style="justify-content:space-between;margin-top:4px">
+                  <button type="button" class="btn" onclick="resetAllCatalogFilters()">Đặt lại</button>
+                  <button type="button" class="btn btn-primary" onclick="toggleCatalogFilterPopover(false)">Xong</button>
+                </div>
+              </div>
             </div>
           </div>
-          <!-- Thanh tìm kiếm & lọc giai đoạn gọn ngay trong Danh mục tuần -->
-          <div class="catalog-toolbar" id="catalogToolbar">
-            <div class="search-wrap">
-              <span class="search-icon">⌕</span>
-              <input type="search" id="searchInput" placeholder="Tìm tuần học, chủ đề (vd: 04, strings, loops, OOP, pytest...)" oninput="renderGrid()">
-            </div>
-            <select id="phaseSelect" class="phase-select" onchange="renderGrid()" aria-label="Lọc theo giai đoạn">
-              <option value="all">Tất cả giai đoạn</option>
-              <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
-              <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
-              <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
-              <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
-            </select>
-          </div>
+
+          <!-- Hidden legacy phaseSelect kept synced for 100% module compatibility -->
+          <select id="phaseSelect" style="display:none" aria-hidden="true">
+            <option value="all">Tất cả giai đoạn</option>
+            <option value="Giai đoạn 1 · Nền tảng">Giai đoạn 1 · Nền tảng</option>
+            <option value="Giai đoạn 2 · Cấu trúc dữ liệu">Giai đoạn 2 · Cấu trúc dữ liệu</option>
+            <option value="Giai đoạn 3 · Dữ liệu & Hệ thống">Giai đoạn 3 · Dữ liệu &amp; Hệ thống</option>
+            <option value="Giai đoạn 4 · Kiến trúc & OOP">Giai đoạn 4 · Kiến trúc &amp; OOP</option>
+          </select>
+
           <div class="week-grid" id="weekGrid">
             <div class="state-box">Đang đọc dữ liệu trực tiếp từ Google Drive...</div>
           </div>
@@ -3770,6 +4167,24 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
           </div>
         </div>
       </section>
+
+      <!-- ========== KHU VỰC CREDIT & KẾT NỐI TÁC GIẢ (TÁCH RIÊNG GỌN GÀNG CUỐI TRANG) ========== -->
+      <footer class="author-credit-section" id="authorCreditSection" aria-label="Thông tin Credit và kênh kết nối tác giả">
+        <div class="credit-inner">
+          <div class="credit-bio">
+            <div class="credit-avatar">PY</div>
+            <div>
+              <strong>Python Journey 2026 · Học lập trình Python qua thực hành</strong>
+              <p>Thực hiện bởi <strong>Trần Ngọc Bảo</strong> · Đồng bộ trực tiếp Google Drive &amp; Apps Script · Mã nguồn mở học tập.</p>
+            </div>
+          </div>
+          <div class="credit-channels" id="authorCreditChannels"></div>
+          <div class="credit-foot-row">
+            <span>© 2026 Trần Ngọc Bảo · Python Journey Single Control Center</span>
+            <button type="button" class="credit-edit-btn" onclick="openCreditLinkEditor()">✏ Điền / sửa link của tôi</button>
+          </div>
+        </div>
+      </footer>
       </main>
 
       <!-- ========== RIGHT SECONDARY SIDE BAR (VS CODE STYLE, 320px, 3 TABS) ========== -->
@@ -3914,6 +4329,20 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
         <button type="button" class="chat-icon-btn" onclick="closeSettingsModal()" title="Đóng">✕</button>
       </div>
       <div class="modal-body settings-modal-body">
+        <!-- Nhóm 0: Trạng thái Đồng bộ & Thông báo (gọn từ Top Bar) -->
+        <div class="settings-section settings-status-row">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>
+              <strong style="font-size:0.84rem">Đồng bộ Drive &amp; Thông báo</strong>
+              <small id="settingsSyncLabel" style="display:block;color:var(--muted);font-size:0.74rem">Nhấn Đồng bộ để cập nhật dữ liệu mới nhất từ Google Drive</small>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn btn-primary" id="btnTopSync" onclick="loadData()">↻ Đồng bộ Drive</button>
+              <button type="button" class="btn" id="notifBtn" onclick="closeSettingsModal(); toggleNotifPanel(true);" style="position:relative">🔔 Thông báo <span class="notif-badge hidden" id="notifBadge" style="position:static;margin-left:4px">0</span></button>
+            </div>
+          </div>
+        </div>
+
         <!-- Nhóm 1: 26+ Theme & Auto Theme & Custom Share -->
         <div class="settings-section">
           <div class="theme-head">
@@ -3984,27 +4413,72 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
           <div class="btn-bar">
             <button type="button" class="btn btn-lg" id="langToggleBtn" onclick="toggleLanguage()">Ngôn ngữ: VI</button>
             <button type="button" class="btn btn-lg" id="zenModeBtn" onclick="toggleZenMode()">⛶ Zen Mode (Alt+Z)</button>
+            <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); openFeatureCustomizer();">🧩 Bật / Tắt tiện ích</button>
             <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); openShortcutsModal();">⌨ Phím tắt (?)</button>
             <button type="button" class="btn btn-lg" onclick="closeSettingsModal(); startOnboardingTour();">🧭 Hướng dẫn lại</button>
             <button type="button" class="btn btn-lg" onclick="resetTypography()">↺ Đặt lại cỡ chữ</button>
           </div>
         </div>
 
-        <!-- Nhóm 4: Liên kết mạng xã hội (hiện trong Profile Panel phải & tab Liên hệ Gmail) -->
-        <details class="settings-section">
-          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700">Liên kết cá nhân tùy chọn (hiện trong Profile &amp; Liên hệ)</summary>
+        <!-- Nhóm 4: Credit & Liên kết tác giả (GitHub · Gmail · Zalo · YouTube · Facebook · Messenger) -->
+        <details class="settings-section" id="settingsCreditDetails">
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700">Credit &amp; Liên kết tác giả (GitHub · Gmail · Zalo · YouTube · Facebook)</summary>
+          <p style="margin:4px 0 0;font-size:0.75rem;color:var(--muted)">Điền đường dẫn các kênh của bạn (để trống nếu chưa dùng) — sẽ tự động hiển thị gọn gàng ở mục Credit riêng cuối trang &amp; trang Liên hệ.</p>
           <div class="form-grid" style="margin-top:8px">
-            <div class="form-field"><label for="dockZaloInp">Link Zalo</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>
-            <div class="form-field"><label for="dockMsgInp">Link Messenger</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>
+            <div class="form-field"><label for="dockGithubInp">GitHub</label><input id="dockGithubInp" type="url" placeholder="https://github.com/BariOxit1999"></div>
+            <div class="form-field"><label for="dockGmailInp">Gmail (hoặc mailto:...)</label><input id="dockGmailInp" type="text" placeholder="tenban@gmail.com"></div>
+            <div class="form-field"><label for="dockZaloInp">Zalo</label><input id="dockZaloInp" type="url" placeholder="https://zalo.me/..."></div>
+            <div class="form-field"><label for="dockYoutubeInp">YouTube</label><input id="dockYoutubeInp" type="url" placeholder="https://youtube.com/@..."></div>
+            <div class="form-field"><label for="dockFbInp">Facebook</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>
+            <div class="form-field"><label for="dockMsgInp">Messenger</label><input id="dockMsgInp" type="url" placeholder="https://m.me/..."></div>
           </div>
-          <div class="form-field" style="margin-top:8px"><label for="dockFbInp">Link Facebook</label><input id="dockFbInp" type="url" placeholder="https://facebook.com/..."></div>
           <div class="btn-bar" style="margin-top:8px">
-            <button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">Lưu liên kết cá nhân</button>
+            <button type="button" class="btn btn-primary" onclick="saveContactDockSettings()">💾 Lưu Credit &amp; Liên kết</button>
           </div>
         </details>
       </div>
     </div>
   </div>
+
+  <!-- ===== NGĂN CHI TIẾT TUẦN HỌC (STUDY4 / PARROTO DRAWER MODAL) ===== -->
+  <div class="modal-backdrop" id="weekDetailBackdrop" onclick="if(event.target===this) closeWeekDetailDrawer()">
+    <div class="modal-box lesson-detail-box" role="dialog" aria-label="Chi tiết bài học tuần">
+      <div class="modal-head lesson-detail-head">
+        <div style="min-width:0">
+          <div class="ld-kicker" id="ldWeekBadge">Tuần 01 · Giai đoạn 1</div>
+          <h3 id="ldTitle">Chi tiết bài học</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="chat-icon-btn" id="ldPinBtn" onclick="togglePinFromDetail()" title="Ghim bài học này">☆</button>
+          <button type="button" class="chat-icon-btn" onclick="closeWeekDetailDrawer()" title="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="ld-tabs" role="tablist">
+        <button type="button" class="ld-tab active" data-ldtab="overview" onclick="switchLessonDetailTab('overview')">📘 Tổng quan &amp; Tài liệu</button>
+        <button type="button" class="ld-tab" data-ldtab="notes" onclick="switchLessonDetailTab('notes')">📝 Ghi chú cá nhân</button>
+        <button type="button" class="ld-tab" data-ldtab="practice" onclick="switchLessonDetailTab('practice')">▶ Thực hành &amp; Kiểm tra</button>
+        <button type="button" class="ld-tab" data-ldtab="extras" onclick="switchLessonDetailTab('extras')">⋯ Tiện ích khác</button>
+      </div>
+      <div class="modal-body ld-body" id="ldBodyArea"></div>
+    </div>
+  </div>
+
+  <!-- ===== BẢNG TÙY CHỈNH CHỨC NĂNG (SHOW / HIDE WORKSPACE CUSTOMIZER) ===== -->
+  <div class="modal-backdrop" id="customizerBackdrop" onclick="if(event.target===this) closeFeatureCustomizer()">
+    <div class="modal-box customizer-box" role="dialog" aria-label="Tùy chỉnh tiện ích Ẩn Hiện">
+      <div class="modal-head">
+        <div>
+          <h3>Tùy chỉnh tiện ích (Ẩn / Hiện)</h3>
+          <small>Chọn giao diện Học tập Gọn nhẹ hoặc bật thêm công cụ nâng cao bất cứ lúc nào</small>
+        </div>
+        <button type="button" class="chat-icon-btn" onclick="closeFeatureCustomizer()" title="Đóng">✕</button>
+      </div>
+      <div class="modal-body customizer-body" id="customizerBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== POPOVER MENU 3 CHẤM TRÊN THẺ BÀI HỌC ===== -->
+  <div class="card-kebab-menu" id="cardKebabMenu" role="menu" aria-label="Thao tác thêm cho tuần học"></div>
 
   <div class="cmd-backdrop" id="cmdBackdrop" onclick="if(event.target===this) closeCmdPalette()">
     <div class="cmd-modal" role="dialog" aria-label="Tìm nhanh">
@@ -4608,6 +5082,9 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
       if (syncDot) syncDot.className = 'tb-sync-dot synced';
       const syncBtn = document.getElementById('btnTopSync');
       if (syncBtn) syncBtn.title = 'Đồng bộ gần nhất: ' + data.checkedAt;
+      const setSyncLbl = document.getElementById('settingsSyncLabel');
+      if (setSyncLbl) setSyncLbl.textContent = 'Đồng bộ gần nhất: ' + data.checkedAt + ' · ' + done + '/' + total + ' tuần hoàn thành';
+      if (typeof window.updateContinueStudyCard === 'function') window.updateContinueStudyCard(data);
 
       document.getElementById('rightTotalLabel').textContent = `${total} tuần`;
       document.getElementById('ringPct').textContent = `${pct}%`;
@@ -4728,53 +5205,64 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock {
         list = PYJ.weekSorter(list.slice());
       }
 
-      document.getElementById('catalogHeading').textContent = `Danh sách tuần học (${list.length}/${STATE.weeks.length})`;
+      document.getElementById('catalogHeading').textContent = `${list.length}/${STATE.weeks.length} bài học`;
 
       const grid = document.getElementById('weekGrid');
       if (!list.length) {
-        grid.innerHTML = '<div class="state-box">Không tìm thấy tuần học phù hợp với bộ lọc hiện tại.</div>';
+        grid.innerHTML = '<div class="state-box">Không tìm thấy bài học phù hợp. Hãy thử xóa từ khóa hoặc chọn "Tất cả".</div>';
         return;
       }
+
+      let pinMap = {};
+      let noteMap = {};
+      try { pinMap = JSON.parse(safeLocalGet('pyj_m1b_pins', '{}') || '{}') || {}; } catch (_e) {}
+      try { noteMap = JSON.parse(safeLocalGet('pyj_m1b_notes', '{}') || '{}') || {}; } catch (_e) {}
+      const showCommunity = typeof window.isFeatureEnabled === 'function' && window.isFeatureEnabled('community');
 
       grid.innerHTML = list.map((w) => {
         const isDone = w.status === 'Hoàn thành';
         const isNext = w.status === 'Kế tiếp';
-        const cardCls = `week-card ${isDone ? 'is-done' : (isNext ? 'is-next' : '')}`;
+        const isPinned = Boolean(pinMap[w.num]);
+        const hasNote = Boolean(noteMap[w.num] && String(noteMap[w.num]).trim());
+        const cardCls = `week-card lesson-card ${isDone ? 'is-done' : (isNext ? 'is-next' : '')}${isPinned ? ' is-pinned' : ''}`;
         const tagCls = isDone ? 'tag-done' : (isNext ? 'tag-next' : 'tag-ready');
+        const statusShort = isDone ? 'Đã xong' : (isNext ? 'Kế tiếp' : 'Đang học');
+        const secondaryBtn = isNext
+          ? `<button type="button" class="btn lc-sec-btn" onclick="openCodeForWeek('${esc(w.num)}')">Code ngay</button>`
+          : `<button type="button" class="btn lc-sec-btn" onclick="openQuizModal('${esc(w.num)}')">Trắc nghiệm</button>`;
 
-        const extraBtns = PYJ.cardActions.map((fn) => {
-          try { return fn(w) || ''; } catch (_e) { return ''; }
-        });
-        const extraBadges = PYJ.cardBadges.map((fn) => {
-          try { return fn(w) || ''; } catch (_e) { return ''; }
-        }).filter(Boolean).join('');
-
-        const btns = [
-          `<a class="btn btn-primary" href="${esc(w.links.folder)}">Mở nguồn ↗</a>`,
-          w.links.readme ? `<a class="btn" href="${esc(w.links.readme)}">README</a>` : '',
-          w.links.exercises ? `<a class="btn" href="${esc(w.links.exercises)}">Bài tập</a>` : '',
-          w.links.practice ? `<a class="btn" href="${esc(w.links.practice)}">Practice</a>` : '',
-          w.links.checks ? `<a class="btn" href="${esc(w.links.checks)}">Checks</a>` : '',
-          `<button type="button" class="btn" onclick="openCodeForWeek('${esc(w.num)}')">Code ▶</button>`,
-          `<button type="button" class="btn" onclick="openPromptForWeek('${esc(w.num)}')">Hỏi AI ✦</button>`,
-          `<button type="button" class="btn" onclick="openQuizModal('${esc(w.num)}')">Trắc nghiệm ✓</button>`,
-          ...extraBtns
-        ].filter(Boolean).join('');
+        // Community reactions row ONLY when user enables "Cộng đồng, Blog & Tài nguyên"
+        let commHtml = '';
+        if (showCommunity && typeof window.renderWeekCommunityStrip === 'function') {
+          commHtml = window.renderWeekCommunityStrip(w.num);
+        }
 
         return `
           <article class="${cardCls}" data-week="${esc(w.num)}">
-            <div class="card-thumb">
-              <div class="thumb-top"><span>WEEK ${esc(w.num)}</span><span class="thumb-extra">${extraBadges || '✦'}</span></div>
-              <div class="thumb-phase">${esc(w.phase)}</div>
+            <div class="lc-head">
+              <div class="lc-meta-left">
+                <span class="lc-week-pill">Tuần ${esc(w.num)}</span>
+                <span class="tag ${tagCls}">${esc(statusShort)}</span>
+                ${hasNote ? '<span class="lc-note-dot" title="Tuần này có ghi chú cá nhân">📝</span>' : ''}
+              </div>
+              <div class="lc-corner-actions">
+                <button type="button" class="lc-icon-btn${isPinned ? ' pinned' : ''}" onclick="togglePinWeek('${esc(w.num)}')" title="${isPinned ? 'Bỏ ghim tuần này' : 'Ghim bài học yêu thích'}" aria-label="Ghim tuần ${esc(w.num)}">${isPinned ? '★' : '☆'}</button>
+                <button type="button" class="lc-icon-btn" onclick="openCardActionMenu(event, '${esc(w.num)}')" title="Thao tác khác (Drive, README, Ghi chú, QR, ZIP)" aria-label="Thêm thao tác">⋮</button>
+              </div>
             </div>
-            <div class="tag-row">
-              <span class="tag ${tagCls}">${esc(w.status.toUpperCase())}</span>
-              <span class="card-date">${esc(w.updatedAt)}</span>
+
+            <div class="lc-body" onclick="openWeekDetailDrawer('${esc(w.num)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openWeekDetailDrawer('${esc(w.num)}')">
+              <h3 class="lc-title">${esc(w.title)}</h3>
+              <p class="lc-desc">${esc(w.note)}</p>
+              <div class="lc-phase">${esc(w.phase)}</div>
             </div>
-            <h3>${esc(w.title)}</h3>
-            <p>${esc(w.note)}</p>
-            <div class="week-summary">${esc(w.flow)}</div>
-            <div class="card-actions">${btns}</div>
+
+            ${commHtml}
+
+            <div class="lc-footer">
+              <button type="button" class="btn btn-primary lc-main-btn" onclick="openWeekDetailDrawer('${esc(w.num)}')">Mở bài học</button>
+              ${secondaryBtn}
+            </div>
           </article>
         `;
       }).join('');
@@ -6405,9 +6893,11 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     collapsed: true,
     github: 'https://github.com/BariOxit1999',
     repo: 'https://github.com/BariOxit1999/du-an-python-2026',
+    gmail: '',
     zalo: '',
-    messenger: '',
-    facebook: ''
+    youtube: '',
+    facebook: '',
+    messenger: ''
   };
   let dockCfg = Object.assign({}, DEFAULT_DOCK);
 
@@ -6755,13 +7245,13 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     applyLanguage(currentLang === 'vi' ? 'en' : 'vi', false);
   };
 
-  // --- #7 Interactive Onboarding Tour (5 steps — VS Code Workspace Shell) ---
+  // --- #7 Interactive Onboarding Tour (5 steps — Friendly Learning Hub) ---
   const TOUR_STEPS = [
-    { selector: '#activityBar', title: '1. Thanh không gian làm việc (Activity Bar)', text: 'Chọn nhanh 5 khu vực: Lộ trình, Code Studio, Ôn luyện, Trợ lý AI và Năng suất & Báo cáo. Nhấn Ctrl+B để thu gọn/mở rộng Sidebar.' },
-    { selector: '#wsTopBar', title: '2. Thanh Top Bar 1 dòng gọn gàng', text: 'Hiển thị vị trí hiện tại, ô tìm lệnh nhanh Ctrl+K, đồng bộ Drive, Thông báo, nút mở Panel phải / AI Copilot (Alt+R) và Cài đặt (⚙).' },
-    { selector: '#viewCatalog', title: '3. Danh mục 15 tuần & Trắc nghiệm', text: 'Tìm kiếm & lọc ngay trong danh mục. Mỗi thẻ tuần hỗ trợ mở Drive, Code Studio, Tạo Prompt, Trắc nghiệm, Ghim, Ghi chú và mã QR.' },
-    { selector: '#rightPanel', title: '4. Panel phải 3 tab (Tiến độ · AI Copilot · Nhanh)', text: 'Theo dõi tiến độ 4 giai đoạn, trò chuyện trực tiếp với AI Copilot không che nội dung, hoặc dùng nhanh Pomodoro, Ghi chú tuần và Âm thanh tập trung.' },
-    { selector: '#btnOpenSettings', title: '5. Cài đặt tập trung (26+ Theme · Cỡ chữ · VI/EN · Zen)', text: 'Mọi tùy chỉnh giao diện (26+ bộ Theme, Custom Theme, Auto Theme, cỡ chữ Aa, ngôn ngữ VI/EN, Zen Mode Alt+Z và Phím tắt ?) được gom gọn tại đây.' }
+    { selector: '#wsTopBar', title: '1. Thanh tìm kiếm thông minh & 4 nút gọn nhẹ', text: 'Gõ thẳng vào thanh tìm kiếm để lọc bài học, hoặc nhấn Ctrl+K tìm bất kỳ công cụ nào. Bên phải chỉ giữ đúng 4 nút: Gia sư AI, Tiện ích, Cài đặt và Tài khoản.' },
+    { selector: '#sidebar', title: '2. Menu 4 mục học tập cốt lõi', text: 'Truy cập nhanh Trang chủ & Bài học, Thực hành Code, Luyện tập & Kiểm tra và Gia sư AI. Bấm "Thêm / Ẩn tiện ích" để bật thêm các công cụ nâng cao khi cần.' },
+    { selector: '#continueStudyCard', title: '3. Thẻ Tiếp tục hành trình', text: 'Xem tiến độ tổng quát và bấm 1 chạm "Vào học tiếp" hoặc "Làm bài kiểm tra nhanh" ngay khi vừa mở trang.' },
+    { selector: '#ytChipBar', title: '4. Lọc bài học nhanh kiểu YouTube', text: 'Chọn Giai đoạn 1–4, Chưa học xong hoặc Đã ghim trên 1 dải chip ngang duy nhất. Bấm vào bất kỳ thẻ tuần nào để mở Ngăn Chi tiết đầy đủ tài liệu & ghi chú.' },
+    { selector: '#btnOpenCustomizer', title: '5. Tùy chỉnh Ẩn / Hiện chức năng linh hoạt', text: 'Đang dùng chế độ Học tập Gọn nhẹ dễ thở cho mọi lứa tuổi. Bạn có thể chuyển sang Chế độ Đầy đủ (Pro) hoặc bật riêng từng nhóm tiện ích bất cứ lúc nào!' }
   ];
 
   function clearTourHighlight() {
@@ -6848,36 +7338,81 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
   }
 
   function renderContactDock() {
-    // Đã gỡ bỏ nút nổi góc dưới trái — gắn liên kết gọn vào Profile Panel phải & tab Liên hệ Gmail
-    const linksHtml = [
+    // Render liên kết hoạt động vào Profile Panel phải & tab Liên hệ Gmail
+    const gmailHref = dockCfg.gmail
+      ? (dockCfg.gmail.startsWith('mailto:') ? dockCfg.gmail : ('mailto:' + dockCfg.gmail))
+      : '';
+
+    const activeChips = [
       dockCfg.github ? '<a class="social-chip" href="' + esc(dockCfg.github) + '" target="_blank" rel="noopener"><span>⌘</span><span>GitHub</span></a>' : '',
       dockCfg.repo ? '<a class="social-chip" href="' + esc(dockCfg.repo) + '" target="_blank" rel="noopener"><span>★</span><span>Repo 2026</span></a>' : '',
-      '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
+      gmailHref
+        ? '<a class="social-chip" href="' + esc(gmailHref) + '"><span>✉</span><span>Gmail</span></a>'
+        : '<button type="button" class="social-chip" onclick="switchView(\'contact\', true)" style="cursor:pointer"><span>✉</span><span>Liên hệ Gmail</span></button>',
       dockCfg.zalo ? '<a class="social-chip" href="' + esc(dockCfg.zalo) + '" target="_blank" rel="noopener"><span>Z</span><span>Zalo</span></a>' : '',
-      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : '',
-      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : ''
+      dockCfg.youtube ? '<a class="social-chip" href="' + esc(dockCfg.youtube) + '" target="_blank" rel="noopener"><span>▶</span><span>YouTube</span></a>' : '',
+      dockCfg.facebook ? '<a class="social-chip" href="' + esc(dockCfg.facebook) + '" target="_blank" rel="noopener"><span>f</span><span>Facebook</span></a>' : '',
+      dockCfg.messenger ? '<a class="social-chip" href="' + esc(dockCfg.messenger) + '" target="_blank" rel="noopener"><span>⚡</span><span>Messenger</span></a>' : ''
     ].filter(Boolean).join('');
 
     const prof = document.getElementById('profileContactLinks');
-    if (prof) prof.innerHTML = linksHtml;
+    if (prof) prof.innerHTML = activeChips;
     const ct = document.getElementById('contactSocialLinks');
-    if (ct) ct.innerHTML = linksHtml;
+    if (ct) ct.innerHTML = activeChips;
+
+    // Render đầy đủ 6 kênh Credit riêng (GitHub, Gmail, Zalo, YouTube, Facebook, Messenger)
+    const creditBox = document.getElementById('authorCreditChannels');
+    if (creditBox) {
+      const channels = [
+        { key: 'github',    label: 'GitHub',    icon: '⌘', url: dockCfg.github || 'https://github.com/BariOxit1999', fallbackAction: '' },
+        { key: 'gmail',     label: 'Gmail',     icon: '✉', url: gmailHref, fallbackAction: "switchView('contact', true)" },
+        { key: 'zalo',      label: 'Zalo',      icon: 'Z', url: dockCfg.zalo, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'youtube',   label: 'YouTube',   icon: '▶', url: dockCfg.youtube, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'facebook',  label: 'Facebook',  icon: 'f', url: dockCfg.facebook, fallbackAction: 'openCreditLinkEditor()' },
+        { key: 'messenger', label: 'Messenger', icon: '⚡', url: dockCfg.messenger, fallbackAction: 'openCreditLinkEditor()' }
+      ];
+      creditBox.innerHTML = channels.map((ch) => {
+        if (ch.url) {
+          const tgt = ch.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"';
+          return '<a class="credit-pill active" href="' + esc(ch.url) + '"' + tgt + '><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + '</span></a>';
+        }
+        if (ch.key === 'gmail') {
+          return '<button type="button" class="credit-pill active" onclick="' + ch.fallbackAction + '"><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + ' (Form)</span></button>';
+        }
+        return '<button type="button" class="credit-pill pending" onclick="' + ch.fallbackAction + '" title="Bấm để điền link ' + esc(ch.label) + ' của bạn"><span class="cp-ic">' + ch.icon + '</span><span>' + esc(ch.label) + '</span></button>';
+      }).join('');
+    }
   }
+
+  window.openCreditLinkEditor = function () {
+    if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
+    const det = document.getElementById('settingsCreditDetails');
+    if (det) {
+      det.open = true;
+      setTimeout(() => { try { det.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_e) {} }, 80);
+    }
+  };
 
   window.toggleContactDockCollapse = function () {
     switchView('contact', true);
   };
 
   window.saveContactDockSettings = function () {
+    const gh = document.getElementById('dockGithubInp');
+    const gm = document.getElementById('dockGmailInp');
     const zalo = document.getElementById('dockZaloInp');
-    const msg = document.getElementById('dockMsgInp');
+    const yt = document.getElementById('dockYoutubeInp');
     const fb = document.getElementById('dockFbInp');
+    const msg = document.getElementById('dockMsgInp');
+    if (gh && gh.value.trim()) dockCfg.github = gh.value.trim();
+    if (gm) dockCfg.gmail = gm.value.trim();
     if (zalo) dockCfg.zalo = zalo.value.trim();
-    if (msg) dockCfg.messenger = msg.value.trim();
+    if (yt) dockCfg.youtube = yt.value.trim();
     if (fb) dockCfg.facebook = fb.value.trim();
+    if (msg) dockCfg.messenger = msg.value.trim();
     safeLocalSet(DOCK_KEY, JSON.stringify(dockCfg));
     renderContactDock();
-    showToast('Đã lưu liên kết cá nhân (hiển thị trong Profile & Liên hệ)');
+    showToast('Đã lưu Credit & các kênh liên kết của bạn!');
   };
 
   // --- Mount Stage 1A UI into existing DOM ---
@@ -6937,12 +7472,16 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     loadNotifLogs();
     loadDockCfg();
 
-    const vis = document.getElementById('dockVisibleChk');
+    const gh = document.getElementById('dockGithubInp');
+    const gm = document.getElementById('dockGmailInp');
     const zalo = document.getElementById('dockZaloInp');
+    const yt = document.getElementById('dockYoutubeInp');
     const msg = document.getElementById('dockMsgInp');
     const fb = document.getElementById('dockFbInp');
-    if (vis) vis.checked = Boolean(dockCfg.visible);
+    if (gh) gh.value = dockCfg.github || 'https://github.com/BariOxit1999';
+    if (gm) gm.value = dockCfg.gmail || '';
     if (zalo) zalo.value = dockCfg.zalo || '';
+    if (yt) yt.value = dockCfg.youtube || '';
     if (msg) msg.value = dockCfg.messenger || '';
     if (fb) fb.value = dockCfg.facebook || '';
     renderContactDock();
@@ -12740,6 +13279,17 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     if (key === 'blog') loadBlogPosts();
   };
 
+  window.renderWeekCommunityStrip = function (weekNum) {
+    const pad = String(weekNum || '01').padStart(2, '0');
+    const r = reactionMap[pad] || { likes: 0, ratingCount: 0, avg: 0 };
+    const liked = getJsonSet(LIKED_KEY)[pad];
+    return '<div class="lc-comm-strip">' +
+      '<button type="button" class="react-btn ' + (liked ? 'active' : '') + '" onclick="likeWeekCard(\'' + esc(pad) + '\')" title="Thích bài học này">♥ ' + r.likes + '</button>' +
+      '<button type="button" class="react-btn" onclick="promptRateWeek(\'' + esc(pad) + '\')" title="Đánh giá 1–5 sao">★ ' + (r.avg || '-') + '</button>' +
+      '<button type="button" class="react-btn" onclick="openWeekCommentsQuick(\'' + esc(pad) + '\')" title="Xem & gửi bình luận">💬 Bình luận</button>' +
+    '</div>';
+  };
+
   function mountStage2DPart1() {
     mergeCustomQuizBank();
     trackPageViewOnce('home');
@@ -13448,160 +13998,31 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
   });
 })();
   </script>
-  <script id="pyj-mod-z_workspace_shell">
+  <script id="pyj-mod-z1_learning_shell">
 // =============================================================================
-// VS CODE + NOTION + LINEAR WORKSPACE SHELL CONTROLLER
-// Điều phối Activity Bar 5 không gian, Sidebar thu gọn, Breadcrumb,
-// Panel phải 3 tab (Tiến độ / AI Copilot / Nhanh) & Modal Cài đặt tập trung
+// FRIENDLY LEARNING HUB CONTROLLER — CANVA + STUDY4 + PARROTO + YOUTUBE + PINTEREST
 // =============================================================================
 (function () {
-  const SB_OPEN_KEY = 'pyj_ws_sb_open';
-  const RP_PREF_KEY = 'pyj_ws_rp_pref';
+  const SB_OPEN_KEY = 'pyj_learn_sb_open';
   const HERO_MIN_KEY = 'pyj_ws_hero_min';
   const NOTE_KEY = 'pyj_m1b_notes';
+  const PIN_KEY = 'pyj_m1b_pins';
 
-  let activeWorkspace = 'roadmap';
-  let activeRightTab = 'progress';
-  let activeNavItemKey = 'catalog';
+  let activeChip = 'all';
+  let activeDetailWeek = '01';
+  let activeDetailTab = 'overview';
+  let detailNoteTimer = null;
   let quickNoteTimer = null;
+  let continueWeekNum = '15';
 
-  // 5 Không gian làm việc chính (KHÔNG hiển thị mã nội bộ 1B/1C/1D/2A-2D)
-  const WORKSPACES = {
-    roadmap: {
-      title: 'Lộ trình',
-      showStatus: true,
-      showSources: true,
-      groups: [
-        {
-          label: 'Lộ trình 15 tuần',
-          items: [
-            { key: 'catalog', label: 'Danh mục 15 tuần', run: () => switchView('catalog') },
-            { key: 'evidence', label: 'Evidence Desk', run: () => switchView('evidence') },
-            { key: 'skilltree', label: 'Cây kỹ năng (Skill Tree)', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('skilltree'); } },
-            { key: 'planned', label: 'Kế hoạch vs Thực tế', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('planned'); } }
-          ]
-        },
-        {
-          label: 'Cộng đồng & Tài nguyên',
-          items: [
-            { key: 'community', label: 'Cộng đồng & Blog', run: () => switchView('community') },
-            { key: 'shop', label: 'Tài nguyên & Sản phẩm', run: () => switchView('shop') }
-          ]
-        }
-      ]
-    },
-    ide: {
-      title: 'Code Studio',
-      showStatus: false,
-      showSources: false,
-      groups: [
-        {
-          label: 'Môi trường lập trình',
-          items: [
-            { key: 'code', label: 'Python & HTML Studio', run: () => switchView('code') },
-            { key: 'split', label: 'Chia đôi Đề bài & Code', run: () => { switchView('code'); if (typeof toggleStudioSplitView === 'function') toggleStudioSplitView(true); } },
-            { key: 'diff', label: 'So sánh phiên bản (Diff)', run: () => { if (typeof openDiffViewerModal === 'function') openDiffViewerModal(); else switchView('code'); } }
-          ]
-        },
-        {
-          label: 'Công cụ & GitHub',
-          items: [
-            { key: 'regex', label: 'Phòng test Regex', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('regex'); } },
-            { key: 'snippets', label: 'Kho đoạn mã mẫu', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('snippets'); } },
-            { key: 'devops', label: 'GitHub Live & Drive Audit', run: () => switchView('devops') }
-          ]
-        }
-      ]
-    },
-    study: {
-      title: 'Ôn luyện',
-      showStatus: false,
-      showSources: false,
-      groups: [
-        {
-          label: 'Kiểm tra & Luyện tập',
-          items: [
-            { key: 'quiz_modal', label: 'Trắc nghiệm từng tuần', run: () => openQuizModal() },
-            { key: 'exam', label: 'Phòng thi bấm giờ', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('exam'); } },
-            { key: 'flashcards', label: 'Flashcards (SM-2)', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('flashcards'); } },
-            { key: 'vault', label: 'Kho câu làm sai', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('vault'); } },
-            { key: 'cheat', label: 'Tra cứu Cheat Sheet', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat'); } },
-            { key: 'azota', label: 'Xuất đề chuẩn Azota', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('azota'); } }
-          ]
-        }
-      ]
-    },
-    ai: {
-      title: 'Trợ lý AI',
-      showStatus: false,
-      showSources: false,
-      groups: [
-        {
-          label: 'Không gian AI',
-          items: [
-            { key: 'copilot_open', label: 'Mở AI Copilot (Panel phải)', run: () => openRightPanelTab('copilot', true) },
-            { key: 'prompt', label: 'Tạo Prompt AI (Copy 1 chạm)', run: () => switchView('prompt') },
-            { key: 'ailab', label: 'AI Studio nâng cao', run: () => switchView('ailab') },
-            { key: 'socratic', label: 'Gia sư Socratic 3 cấp độ', run: () => { switchView('ailab'); if (typeof switchAiLabSubtab === 'function') switchAiLabSubtab('socratic'); } },
-            { key: 'ai_history', label: 'Lịch sử phiên Chat AI', run: () => { switchView('ailab'); if (typeof switchAiLabSubtab === 'function') switchAiLabSubtab('history'); } }
-          ]
-        }
-      ]
-    },
-    workspace: {
-      title: 'Năng suất & Báo cáo',
-      showStatus: false,
-      showSources: false,
-      groups: [
-        {
-          label: 'Học tập & Tự động',
-          items: [
-            { key: 'study_focus', label: 'Pomodoro & Âm thanh', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('focus'); } },
-            { key: 'study_deadlines', label: 'Hạn nộp & Mục tiêu', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('deadlines'); } },
-            { key: 'study_bugs', label: 'Nhật ký sửa lỗi', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('bugs'); } },
-            { key: 'workspace', label: 'Kanban · Calendar · Docs', run: () => switchView('workspace') }
-          ]
-        },
-        {
-          label: 'Thống kê & Xuất',
-          items: [
-            { key: 'analytics', label: 'Biểu đồ & Radar kỹ năng', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('charts'); } },
-            { key: 'heatmap', label: 'Chuỗi ngày & Heatmap', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('heatmap'); } },
-            { key: 'report', label: 'Báo cáo & Xuất (XLSX/PDF)', run: () => switchView('report') },
-            { key: 'progressmd', label: 'Tạo mã QR & PROGRESS.md', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('progressmd'); } },
-            { key: 'visualizer', label: 'Trực quan hóa thuật toán', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('visualizer'); } },
-            { key: 'slides', label: 'Chế độ Trình chiếu', run: () => { if (typeof startPresentationMode === 'function') startPresentationMode(); } },
-            { key: 'portfolio', label: 'Hồ sơ năng lực (Portfolio)', run: () => { if (typeof openPortfolioView === 'function') openPortfolioView(); else switchView('portfolio'); } },
-            { key: 'contact', label: 'Liên hệ Gmail', run: () => switchView('contact') }
-          ]
-        }
-      ]
-    }
-  };
-
-  const VIEW_META = {
-    catalog:   { ws: 'roadmap',   label: 'Danh mục tuần', key: 'catalog' },
-    evidence:  { ws: 'roadmap',   label: 'Evidence Desk', key: 'evidence' },
-    community: { ws: 'roadmap',   label: 'Cộng đồng & Blog', key: 'community' },
-    shop:      { ws: 'roadmap',   label: 'Tài nguyên & Sản phẩm', key: 'shop' },
-    code:      { ws: 'ide',       label: 'Code Studio', key: 'code' },
-    devops:    { ws: 'ide',       label: 'GitHub Live & Drive Audit', key: 'devops' },
-    practice:  { ws: 'study',     label: 'Ôn luyện & Công cụ', key: 'cheat' },
-    prompt:    { ws: 'ai',        label: 'Tạo Prompt AI', key: 'prompt' },
-    ailab:     { ws: 'ai',        label: 'AI Studio nâng cao', key: 'ailab' },
-    study:     { ws: 'workspace', label: 'Quản lý học tập', key: 'study_focus' },
-    workspace: { ws: 'workspace', label: 'Kanban & Google Workspace', key: 'workspace' },
-    analytics: { ws: 'workspace', label: 'Biểu đồ & Trưng bày', key: 'analytics' },
-    report:    { ws: 'workspace', label: 'Báo cáo & Xuất dữ liệu', key: 'report' },
-    portfolio: { ws: 'workspace', label: 'Hồ sơ năng lực', key: 'portfolio' },
-    contact:   { ws: 'workspace', label: 'Liên hệ Gmail', key: 'contact' }
-  };
-
-  function isNarrowScreen() {
-    return (window.innerWidth || 1440) < 1366;
+  function isSmallScreen() {
+    return (window.innerWidth || 1440) <= 1080;
   }
-  function isMobileScreen() {
-    return (window.innerWidth || 1440) <= 960;
+  function isPhoneScreen() {
+    return (window.innerWidth || 1440) <= 640;
+  }
+  function isMediumScreen() {
+    return (window.innerWidth || 1440) <= 1260;
   }
 
   function updateBackdrop() {
@@ -13609,140 +14030,123 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     if (!bd) return;
     const sbOpen = !document.body.classList.contains('sb-collapsed');
     const rpOpen = !document.body.classList.contains('rp-collapsed');
-    const show = (isMobileScreen() && sbOpen) || (isNarrowScreen() && rpOpen);
-    bd.classList.toggle('open', show);
+    bd.classList.toggle('open', (isPhoneScreen() && sbOpen) || (isMediumScreen() && rpOpen));
   }
 
   window.closeMobileDrawers = function () {
-    if (isMobileScreen()) toggleLeftSidebar(false, true);
-    if (isNarrowScreen()) toggleRightPanel(false, true);
+    if (isPhoneScreen()) toggleLeftSidebar(false, true);
+    if (isMediumScreen()) toggleRightPanel(false, true);
+    toggleCatalogFilterPopover(false);
+    closeCardActionMenu();
   };
 
-  // --- Left Sidebar Collapse / Expand (Ctrl + B) ---
+  // --- Friendly Canva/Azota Left Sidebar (232px ↔ 68px Icon Rail, Ctrl + B) ---
   window.toggleLeftSidebar = function (force, silent) {
-    const currentlyOpen = !document.body.classList.contains('sb-collapsed');
-    const nextOpen = typeof force === 'boolean' ? force : !currentlyOpen;
+    const openNow = !document.body.classList.contains('sb-collapsed');
+    const nextOpen = typeof force === 'boolean' ? force : !openNow;
     document.body.classList.toggle('sb-collapsed', !nextOpen);
-    if (!isMobileScreen()) {
+    if (!isSmallScreen()) {
       safeLocalSet(SB_OPEN_KEY, nextOpen ? '1' : '0');
     }
-    const topBtn = document.getElementById('btnToggleLeftSidebar');
-    if (topBtn) topBtn.classList.toggle('active', nextOpen);
+    const btn = document.getElementById('btnToggleLeftSidebar');
+    if (btn) btn.classList.toggle('active', nextOpen);
     updateBackdrop();
     if (!silent) {
-      // Smoothly notify CodeMirror / charts if visible
       try { window.dispatchEvent(new Event('resize')); } catch (_e) {}
     }
   };
 
-  // --- Right Secondary Side Bar (Alt + R) + 3 Tabs ---
-  window.toggleRightPanel = function (force, skipSave) {
-    const currentlyOpen = !document.body.classList.contains('rp-collapsed');
-    const nextOpen = typeof force === 'boolean' ? force : !currentlyOpen;
-    document.body.classList.toggle('rp-collapsed', !nextOpen);
-    if (!skipSave && !isNarrowScreen()) {
-      safeLocalSet(RP_PREF_KEY, nextOpen ? 'open' : 'closed');
+  window.openCorePracticeHub = function () {
+    switchView('practice');
+    if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat');
+  };
+
+  window.openCoreAiHub = function () {
+    openRightPanelTab('copilot', true);
+    if (document.body.dataset.view !== 'prompt' && document.body.dataset.view !== 'ailab') {
+      switchView('prompt');
     }
+  };
+
+  // --- Single Smart Search Input (Top Bar) ---
+  window.onSmartSearchInput = function () {
+    if (document.body.dataset.view !== 'catalog') {
+      switchView('catalog');
+    }
+    if (typeof renderGrid === 'function') renderGrid();
+  };
+
+  // --- Right Panel (Gia sư AI · Tiến độ · Nhanh — mặc định ẨN để trang thoáng) ---
+  window.toggleRightPanel = function (force) {
+    const openNow = !document.body.classList.contains('rp-collapsed');
+    const nextOpen = typeof force === 'boolean' ? force : !openNow;
+    document.body.classList.toggle('rp-collapsed', !nextOpen);
     const btn = document.getElementById('btnToggleRightPanel');
     if (btn) btn.classList.toggle('active', nextOpen);
     updateBackdrop();
     try { window.dispatchEvent(new Event('resize')); } catch (_e) {}
   };
 
+  window.toggleAiTutorPanel = function () {
+    const openNow = !document.body.classList.contains('rp-collapsed');
+    const copilotActive = document.getElementById('rpPane_copilot') && document.getElementById('rpPane_copilot').classList.contains('active');
+    if (openNow && copilotActive) {
+      toggleRightPanel(false);
+    } else {
+      openRightPanelTab('copilot', true);
+    }
+  };
+
   window.openRightPanelTab = function (tabKey, ensureOpen) {
-    activeRightTab = (tabKey === 'copilot' || tabKey === 'quick') ? tabKey : 'progress';
+    const key = (tabKey === 'copilot' || tabKey === 'quick') ? tabKey : 'progress';
     document.querySelectorAll('#rightPanel .rp-tab').forEach((t) => {
-      t.classList.toggle('active', t.dataset.rptab === activeRightTab);
+      t.classList.toggle('active', t.dataset.rptab === key);
     });
     document.querySelectorAll('#rightPanel .rp-pane').forEach((p) => {
-      p.classList.toggle('active', p.id === 'rpPane_' + activeRightTab);
+      p.classList.toggle('active', p.id === 'rpPane_' + key);
     });
-    if (ensureOpen) {
-      toggleRightPanel(true, false);
-    }
-    if (activeRightTab === 'copilot') {
+    if (ensureOpen) toggleRightPanel(true);
+    if (key === 'copilot') {
       const box = document.getElementById('chatMessages');
       if (box && !box.children.length && typeof initChatGreeting === 'function') initChatGreeting();
+      setTimeout(() => { const inp = document.getElementById('chatInput'); if (inp) inp.focus(); }, 100);
     }
-    if (activeRightTab === 'quick') {
-      loadQuickPanelNote();
+    if (key === 'quick') loadQuickPanelNote();
+  };
+
+  // --- Study4 / Parroto "Tiếp tục hành trình" Card ---
+  window.updateContinueStudyCard = function (data) {
+    const weeks = (data && Array.isArray(data.weeks) && data.weeks.length) ? data.weeks : getActiveWeeks();
+    const total = weeks.length || 15;
+    const done = weeks.filter((w) => w.status === 'Hoàn thành').length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const nextWk = weeks.find((w) => w.status !== 'Hoàn thành') || weeks[weeks.length - 1];
+    continueWeekNum = nextWk ? nextWk.num : '15';
+
+    const titleEl = document.getElementById('continueWeekTitle');
+    const fillEl = document.getElementById('continueProgFill');
+    const progEl = document.getElementById('continueProgText');
+    const miniEl = document.getElementById('continueMiniProg');
+    const syncEl = document.getElementById('continueSyncMeta');
+
+    if (titleEl && nextWk) {
+      titleEl.textContent = 'Tuần ' + nextWk.num + ': ' + nextWk.title;
+    }
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (progEl) progEl.textContent = done + ' / ' + total + ' tuần (' + pct + '%)';
+    if (miniEl) miniEl.textContent = done + '/' + total + ' tuần (' + pct + '%)';
+    if (syncEl && data && data.checkedAt) {
+      syncEl.textContent = 'Đồng bộ Drive: ' + data.checkedAt;
     }
   };
 
-  // --- Activity Bar Workspace Selector ---
-  window.selectActivityWorkspace = function (wsKey, skipNavigate) {
-    if (!WORKSPACES[wsKey]) return;
-    const changed = activeWorkspace !== wsKey;
-    activeWorkspace = wsKey;
-
-    document.querySelectorAll('#activityBar .ab-btn[data-ws]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.ws === wsKey);
-    });
-    renderWorkspaceSidebar();
-
-    // Open sidebar if collapsed when user clicks an Activity Bar icon
-    if (!skipNavigate && document.body.classList.contains('sb-collapsed')) {
-      toggleLeftSidebar(true, true);
-    }
-
-    // Navigate to default primary view of that workspace when switching via icon click
-    if (!skipNavigate && changed) {
-      if (wsKey === 'roadmap') switchView('catalog');
-      else if (wsKey === 'ide') switchView('code');
-      else if (wsKey === 'study') { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat'); }
-      else if (wsKey === 'ai') { switchView('prompt'); openRightPanelTab('copilot', !isNarrowScreen()); }
-      else if (wsKey === 'workspace') { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('focus'); }
-    }
+  window.openContinueLesson = function () {
+    openWeekDetailDrawer(continueWeekNum);
+  };
+  window.openContinueQuiz = function () {
+    openQuizModal(continueWeekNum);
   };
 
-  function renderWorkspaceSidebar() {
-    const ws = WORKSPACES[activeWorkspace] || WORKSPACES.roadmap;
-    const titleEl = document.getElementById('sbWorkspaceTitle');
-    const navEl = document.getElementById('sbDynamicNav');
-    const stSec = document.getElementById('sbStatusSection');
-    const srcSec = document.getElementById('sbSourceLinks');
-    if (titleEl) titleEl.textContent = ws.title;
-    if (stSec) stSec.style.display = ws.showStatus ? 'block' : 'none';
-    if (srcSec) srcSec.style.display = ws.showSources ? 'block' : 'none';
-    if (!navEl) return;
-
-    navEl.innerHTML = ws.groups.map((grp) => (
-      '<div class="sb-section">' +
-        '<div class="sb-group-label">' + esc(grp.label) + '</div>' +
-        '<div class="sb-link-list">' +
-          grp.items.map((it) => (
-            '<button type="button" class="nav-btn' + (activeNavItemKey === it.key ? ' active' : '') + '" data-wsitem="' + esc(it.key) + '" onclick="runWorkspaceItem(\'' + esc(activeWorkspace) + '\',\'' + esc(it.key) + '\')">' +
-              '<span class="nav-left"><span class="nav-dot"></span>' + esc(it.label) + '</span>' +
-            '</button>'
-          )).join('') +
-        '</div>' +
-      '</div>'
-    )).join('');
-  }
-
-  window.runWorkspaceItem = function (wsKey, itemKey) {
-    const ws = WORKSPACES[wsKey];
-    if (!ws) return;
-    let found = null;
-    ws.groups.forEach((g) => {
-      g.items.forEach((it) => { if (it.key === itemKey) found = it; });
-    });
-    if (!found) return;
-    activeNavItemKey = itemKey;
-    updateBreadcrumb(ws.title, found.label);
-    renderWorkspaceSidebar();
-    if (isMobileScreen()) toggleLeftSidebar(false, true);
-    try { found.run(); } catch (e) { reportRuntimeError('workspaceItem', e); }
-  };
-
-  function updateBreadcrumb(wsLabel, viewLabel) {
-    const wsEl = document.getElementById('bcWorkspace');
-    const vwEl = document.getElementById('bcView');
-    if (wsEl && wsLabel) wsEl.textContent = wsLabel;
-    if (vwEl && viewLabel) vwEl.textContent = viewLabel;
-  }
-
-  // --- Contextual Hero Banner Collapse Toggle ---
   window.toggleHeroBanner = function (minimize) {
     const zone = document.getElementById('catalogHeroZone');
     if (!zone) return;
@@ -13751,11 +14155,289 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     safeLocalSet(HERO_MIN_KEY, next ? '1' : '0');
   };
 
+  // --- Single YouTube Horizontal Chip Strip + Filter Popover ---
+  const CHIP_TO_PHASE = {
+    phase1: 'Giai đoạn 1 · Nền tảng',
+    phase2: 'Giai đoạn 2 · Cấu trúc dữ liệu',
+    phase3: 'Giai đoạn 3 · Dữ liệu & Hệ thống',
+    phase4: 'Giai đoạn 4 · Kiến trúc & OOP'
+  };
+
+  function setHiddenPinFilter(wantPinned) {
+    const mfPin = document.getElementById('mfPinBtn');
+    const currentlyActive = mfPin ? mfPin.classList.contains('active') : false;
+    if (currentlyActive !== wantPinned && typeof toggleMultiFilter === 'function') {
+      toggleMultiFilter('pinnedOnly');
+    }
+  }
+
+  window.applyQuickChip = function (chipKey) {
+    activeChip = chipKey || 'all';
+    document.querySelectorAll('#ytChipBar .yt-chip[data-chip]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.chip === activeChip);
+    });
+
+    const phaseSel = document.getElementById('phaseSelect');
+    const doneChk = document.getElementById('cfpDoneOnly');
+    if (doneChk) doneChk.checked = false;
+
+    if (CHIP_TO_PHASE[activeChip]) {
+      if (phaseSel) phaseSel.value = CHIP_TO_PHASE[activeChip];
+      statusFilter = 'all';
+      setHiddenPinFilter(false);
+    } else if (activeChip === 'unfinished') {
+      if (phaseSel) phaseSel.value = 'all';
+      statusFilter = 'other';
+      setHiddenPinFilter(false);
+    } else if (activeChip === 'pinned') {
+      if (phaseSel) phaseSel.value = 'all';
+      statusFilter = 'all';
+      setHiddenPinFilter(true);
+    } else {
+      if (phaseSel) phaseSel.value = 'all';
+      statusFilter = 'all';
+      setHiddenPinFilter(false);
+    }
+    if (typeof renderGrid === 'function') renderGrid();
+  };
+
+  window.toggleCatalogFilterPopover = function (force) {
+    const pop = document.getElementById('catalogFilterPopover');
+    if (!pop) return;
+    const next = typeof force === 'boolean' ? force : !pop.classList.contains('open');
+    pop.classList.toggle('open', next);
+  };
+
+  window.onPopoverSortChange = function (val) {
+    if (typeof setMultiSort === 'function') setMultiSort(val);
+    updateFilterTriggerBadge();
+  };
+
+  window.onPopoverExtraFilter = function () {
+    const doneChk = document.getElementById('cfpDoneOnly');
+    const noteChk = document.getElementById('cfpHasNote');
+    const recChk = document.getElementById('cfpRecent7d');
+    if (doneChk) {
+      statusFilter = doneChk.checked ? 'done' : (activeChip === 'unfinished' ? 'other' : 'all');
+    }
+    const mfNote = document.getElementById('mfNoteBtn');
+    if (noteChk && mfNote && mfNote.classList.contains('active') !== noteChk.checked && typeof toggleMultiFilter === 'function') {
+      toggleMultiFilter('hasNoteOnly');
+    }
+    const mfRec = document.getElementById('mfRecentBtn');
+    if (recChk && mfRec && mfRec.classList.contains('active') !== recChk.checked && typeof toggleMultiFilter === 'function') {
+      toggleMultiFilter('recent7dOnly');
+    }
+    updateFilterTriggerBadge();
+    if (typeof renderGrid === 'function') renderGrid();
+  };
+
+  function updateFilterTriggerBadge() {
+    const trig = document.getElementById('btnFilterPopover');
+    if (!trig) return;
+    const sortVal = document.getElementById('cfpSortSelect') ? document.getElementById('cfpSortSelect').value : 'week-asc';
+    const anyOn = sortVal !== 'week-asc' ||
+      (document.getElementById('cfpDoneOnly') && document.getElementById('cfpDoneOnly').checked) ||
+      (document.getElementById('cfpHasNote') && document.getElementById('cfpHasNote').checked) ||
+      (document.getElementById('cfpRecent7d') && document.getElementById('cfpRecent7d').checked);
+    trig.classList.toggle('has-extra', Boolean(anyOn));
+  }
+
+  window.resetAllCatalogFilters = function () {
+    const srch = document.getElementById('searchInput');
+    if (srch) srch.value = '';
+    const sortSel = document.getElementById('cfpSortSelect');
+    if (sortSel) sortSel.value = 'week-asc';
+    if (typeof setMultiSort === 'function') setMultiSort('week-asc');
+    ['cfpDoneOnly', 'cfpHasNote', 'cfpRecent7d'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.checked = false;
+    });
+    onPopoverExtraFilter();
+    applyQuickChip('all');
+    toggleCatalogFilterPopover(false);
+  };
+
+  // --- 3-Dot Kebab Menu on Clean Week Cards ---
+  window.openCardActionMenu = function (ev, weekNum) {
+    if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+    const menu = document.getElementById('cardKebabMenu');
+    if (!menu) return;
+    const pad = String(weekNum || '01').padStart(2, '0');
+    const w = getActiveWeeks().find((x) => x.num === pad) || {};
+    const driveUrl = (w.links && w.links.folder) ? w.links.folder : 'https://github.com/BariOxit1999/du-an-python-2026';
+
+    menu.innerHTML =
+      '<a class="kebab-item" href="' + esc(driveUrl) + '" target="_blank" rel="noopener" onclick="closeCardActionMenu()">📂 Mở thư mục Drive ↗</a>' +
+      '<button type="button" class="kebab-item" onclick="closeCardActionMenu(); openDocReaderModal(\'' + esc(pad) + '\')">📖 Đọc nhanh README</button>' +
+      '<button type="button" class="kebab-item" onclick="closeCardActionMenu(); openWeekDetailDrawer(\'' + esc(pad) + '\', \'notes\')">📝 Ghi chú tuần này</button>' +
+      '<button type="button" class="kebab-item" onclick="closeCardActionMenu(); openQrModal(\'' + esc(driveUrl) + '\', \'QR Tuần ' + esc(pad) + '\')">📱 Mã QR chia sẻ</button>' +
+      '<button type="button" class="kebab-item" onclick="closeCardActionMenu(); downloadWeekZip(\'' + esc(pad) + '\')">📦 Tải trọn bộ ZIP</button>';
+
+    menu.classList.add('open');
+    const rect = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : { right: 260, bottom: 180 };
+    const mw = 210;
+    const mh = 215;
+    const left = Math.max(10, Math.min((window.innerWidth || 1200) - mw - 10, rect.right - mw));
+    const top = Math.max(60, Math.min((window.innerHeight || 800) - mh - 10, rect.bottom + 6));
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
+  };
+
+  window.closeCardActionMenu = function () {
+    const menu = document.getElementById('cardKebabMenu');
+    if (menu) menu.classList.remove('open');
+  };
+
+  // --- Lesson Detail Drawer / Modal (4 Clean Study4/Parroto Tabs) ---
+  function readNotesMap() {
+    try { return JSON.parse(safeLocalGet(NOTE_KEY, '{}') || '{}') || {}; } catch (_e) { return {}; }
+  }
+  function readPinsMap() {
+    try { return JSON.parse(safeLocalGet(PIN_KEY, '{}') || '{}') || {}; } catch (_e) { return {}; }
+  }
+
+  window.openWeekDetailDrawer = function (weekNum, initialTab) {
+    activeDetailWeek = String(weekNum || '01').padStart(2, '0');
+    activeDetailTab = initialTab || 'overview';
+    if (typeof window.trackPageViewOnce === 'function') window.trackPageViewOnce('week-' + activeDetailWeek);
+
+    const w = getActiveWeeks().find((x) => x.num === activeDetailWeek) || getActiveWeeks()[0];
+    if (!w) return;
+    const badge = document.getElementById('ldWeekBadge');
+    const title = document.getElementById('ldTitle');
+    const pinBtn = document.getElementById('ldPinBtn');
+    if (badge) badge.textContent = 'Tuần ' + w.num + ' · ' + w.phase + ' · ' + w.status;
+    if (title) title.textContent = w.title;
+    const pinned = Boolean(readPinsMap()[w.num]);
+    if (pinBtn) {
+      pinBtn.textContent = pinned ? '★' : '☆';
+      pinBtn.title = pinned ? 'Bỏ ghim tuần này' : 'Ghim bài học yêu thích';
+    }
+
+    const bd = document.getElementById('weekDetailBackdrop');
+    if (bd) bd.classList.add('open');
+    switchLessonDetailTab(activeDetailTab);
+  };
+
+  window.closeWeekDetailDrawer = function () {
+    const bd = document.getElementById('weekDetailBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  window.togglePinFromDetail = function () {
+    if (typeof togglePinWeek === 'function') togglePinWeek(activeDetailWeek);
+    const pinBtn = document.getElementById('ldPinBtn');
+    const pinned = Boolean(readPinsMap()[activeDetailWeek]);
+    if (pinBtn) pinBtn.textContent = pinned ? '★' : '☆';
+  };
+
+  window.switchLessonDetailTab = function (tabKey) {
+    activeDetailTab = tabKey || 'overview';
+    document.querySelectorAll('#weekDetailBackdrop .ld-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ldtab === activeDetailTab);
+    });
+    renderLessonDetailBody();
+  };
+
+  function renderLessonDetailBody() {
+    const body = document.getElementById('ldBodyArea');
+    if (!body) return;
+    const w = getActiveWeeks().find((x) => x.num === activeDetailWeek);
+    if (!w) return;
+    const links = w.links || {};
+    const folderUrl = links.folder || 'https://github.com/BariOxit1999/du-an-python-2026';
+
+    if (activeDetailTab === 'overview') {
+      const linkCards = [
+        '<a class="ld-tile" href="' + esc(folderUrl) + '" target="_blank" rel="noopener"><strong>📂 Mở thư mục Google Drive ↗</strong><small>Xem toàn bộ tệp gốc của Tuần ' + esc(w.num) + '</small></a>',
+        '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openDocReaderModal(\'' + esc(w.num) + '\')"><strong>📖 Đọc nhanh README / Tài liệu</strong><small>Xem trực tiếp Markdown &amp; PDF ngay trong trang</small></button>',
+        links.exercises ? '<a class="ld-tile" href="' + esc(links.exercises) + '" target="_blank" rel="noopener"><strong>✏ Thư mục Bài tập (Exercises) ↗</strong><small>Mở danh sách bài tập thực hành</small></a>' : '',
+        links.practice ? '<a class="ld-tile" href="' + esc(links.practice) + '" target="_blank" rel="noopener"><strong>🎯 Thực hành (Practice) ↗</strong><small>Bài luyện tập mở rộng</small></a>' : '',
+        links.checks ? '<a class="ld-tile" href="' + esc(links.checks) + '" target="_blank" rel="noopener"><strong>✅ Bộ kiểm thử (Checks / Pytest) ↗</strong><small>Đối chiếu tiêu chí tự chấm điểm</small></a>' : ''
+      ].filter(Boolean).join('');
+
+      body.innerHTML =
+        '<div class="info-list" style="margin-bottom:14px">' +
+          '<div class="info-row"><strong>Tóm tắt nội dung &amp; kết quả</strong><span>' + esc(w.note) + '</span></div>' +
+          '<div class="info-row"><strong>Luồng học tập &amp; kiểm chứng</strong><span style="font-family:var(--mono);font-size:0.79rem">' + esc(w.flow) + '</span></div>' +
+          '<div class="info-row"><strong>Cập nhật gần nhất trên Drive</strong><span>' + esc(w.updatedAt) + '</span></div>' +
+        '</div>' +
+        '<div class="ld-action-grid">' + linkCards + '</div>';
+      return;
+    }
+
+    if (activeDetailTab === 'notes') {
+      const savedText = readNotesMap()[w.num] || '';
+      body.innerHTML =
+        '<div class="form-field">' +
+          '<label for="ldNoteTextarea" style="display:flex;justify-content:space-between"><span>Ghi chú cá nhân cho Tuần ' + esc(w.num) + '</span><span id="ldNoteStatus" style="color:var(--primary)">Tự động lưu</span></label>' +
+          '<textarea id="ldNoteTextarea" rows="8" style="min-height:190px;font-family:inherit;font-size:0.88rem" placeholder="Ghi lại ý trọng tâm, lỗi hay gặp hoặc câu hỏi muốn hỏi thầy..." oninput="onLessonDetailNoteInput()">' + esc(savedText) + '</textarea>' +
+        '</div>' +
+        '<div class="btn-bar" style="margin-top:10px">' +
+          '<button type="button" class="btn" onclick="clearLessonDetailNote()">Xóa ghi chú tuần này</button>' +
+        '</div>';
+      return;
+    }
+
+    if (activeDetailTab === 'practice') {
+      body.innerHTML =
+        '<div class="ld-action-grid">' +
+          '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openCodeForWeek(\'' + esc(w.num) + '\')"><strong>▶ Mở trong Thực hành Code</strong><small>Chạy Python 3 ngay trên trình duyệt &amp; đọc/lưu file Tuần ' + esc(w.num) + '</small></button>' +
+          '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openQuizModal(\'' + esc(w.num) + '\')"><strong>✓ Làm Trắc nghiệm Tuần ' + esc(w.num) + '</strong><small>Chọn 3–10 câu hỏi (AI Gemini hoặc Offline), chấm điểm thang 10</small></button>' +
+          '<button type="button" class="ld-tile" onclick="askAiAboutDetailWeek()"><strong>✦ Hỏi Gia sư AI về tuần này</strong><small>Mở ngay AI Copilot với ngữ cảnh Tuần ' + esc(w.num) + '</small></button>' +
+          '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openPromptForWeek(\'' + esc(w.num) + '\')"><strong>📋 Tạo Prompt hỏi AI (Copy 1 chạm)</strong><small>Tự gắn ngữ cảnh Tuần ' + esc(w.num) + ' để dán sang Gemini / ChatGPT</small></button>' +
+        '</div>';
+      return;
+    }
+
+    // Tab 4: Extras (ZIP, QR, Pin, + Community only when enabled)
+    const commOn = typeof window.isFeatureEnabled === 'function' && window.isFeatureEnabled('community');
+    const commSection = commOn && typeof window.renderWeekCommunityStrip === 'function'
+      ? ('<div class="info-row" style="margin-top:12px"><strong>Cộng đồng · Đánh giá &amp; Bình luận Tuần ' + esc(w.num) + '</strong><div style="margin-top:6px">' + window.renderWeekCommunityStrip(w.num) + '</div></div>')
+      : '<div class="info-row" style="margin-top:12px"><strong>Đánh giá &amp; Bình luận cộng đồng đang ẩn (Chế độ Gọn nhẹ)</strong><div class="btn-bar" style="margin-top:6px"><button type="button" class="btn" onclick="closeWeekDetailDrawer(); openFeatureCustomizer();">🧩 Bật tiện ích Cộng đồng</button></div></div>';
+
+    body.innerHTML =
+      '<div class="ld-action-grid">' +
+        '<button type="button" class="ld-tile" onclick="downloadWeekZip(\'' + esc(w.num) + '\')"><strong>📦 Tải trọn bộ bài tập (.zip)</strong><small>Nén toàn bộ file văn bản/code của Tuần ' + esc(w.num) + '</small></button>' +
+        '<button type="button" class="ld-tile" onclick="openQrModal(\'' + esc(folderUrl) + '\', \'QR Tuần ' + esc(w.num) + '\')"><strong>📱 Tạo mã QR chia sẻ</strong><small>Sinh mã QR tải ảnh PNG cho thư mục Tuần ' + esc(w.num) + '</small></button>' +
+        '<button type="button" class="ld-tile" onclick="togglePinFromDetail()"><strong>★ Ghim / Bỏ ghim bài học</strong><small>Đưa Tuần ' + esc(w.num) + ' lên đầu danh sách</small></button>' +
+      '</div>' + commSection;
+  }
+
+  window.askAiAboutDetailWeek = function () {
+    const sel = document.getElementById('chatWeekCtx');
+    if (sel) sel.value = activeDetailWeek;
+    closeWeekDetailDrawer();
+    openRightPanelTab('copilot', true);
+  };
+
+  window.onLessonDetailNoteInput = function () {
+    const ta = document.getElementById('ldNoteTextarea');
+    const st = document.getElementById('ldNoteStatus');
+    if (!ta) return;
+    if (st) st.textContent = 'Đang lưu...';
+    clearTimeout(detailNoteTimer);
+    detailNoteTimer = setTimeout(() => {
+      const map = readNotesMap();
+      const val = ta.value.trim();
+      if (val) map[activeDetailWeek] = val; else delete map[activeDetailWeek];
+      safeLocalSet(NOTE_KEY, JSON.stringify(map));
+      if (st) st.textContent = val ? 'Đã lưu ✓' : 'Đã xóa';
+      if (typeof renderGrid === 'function') renderGrid();
+      loadQuickPanelNote();
+    }, 400);
+  };
+
+  window.clearLessonDetailNote = function () {
+    const ta = document.getElementById('ldNoteTextarea');
+    if (ta) ta.value = '';
+    onLessonDetailNoteInput();
+  };
+
   // --- Unified Settings Modal ---
   window.openSettingsModal = function () {
-    if (typeof applyTypography === 'function') {
-      try { applyTypography(); } catch (_e) {}
-    }
+    if (typeof applyTypography === 'function') { try { applyTypography(); } catch (_e) {} }
     const bd = document.getElementById('settingsModalBackdrop');
     if (bd) bd.classList.add('open');
   };
@@ -13764,30 +14446,30 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     if (bd) bd.classList.remove('open');
   };
 
-  // --- Right Panel Quick Tab: Week Sticky Note synced with Stage 1B ---
-  function readAllNotes() {
-    try { return JSON.parse(safeLocalGet(NOTE_KEY, '{}') || '{}') || {}; } catch (_e) { return {}; }
-  }
+  window.scrollToAuthorCredit = function () {
+    const el = document.getElementById('authorCreditSection');
+    if (el) smoothScrollToEl(el, 70);
+  };
+
+  // --- Right Panel Quick Tab Notes ---
   function populateQuickNoteWeeks() {
     const sel = document.getElementById('rpQuickNoteWeek');
     if (!sel) return;
     const prev = sel.value || '01';
     const weeks = getActiveWeeks();
-    sel.innerHTML = weeks.map((w) => '<option value="' + esc(w.num) + '">Week ' + esc(w.num) + ' — ' + esc(w.title) + '</option>').join('');
+    sel.innerHTML = weeks.map((w) => '<option value="' + esc(w.num) + '">Tuần ' + esc(w.num) + ' — ' + esc(w.title) + '</option>').join('');
     sel.value = weeks.some((w) => w.num === prev) ? prev : (weeks[0] ? weeks[0].num : '01');
   }
-
   window.loadQuickPanelNote = function () {
     const sel = document.getElementById('rpQuickNoteWeek');
     const ta = document.getElementById('rpQuickNoteArea');
     const lbl = document.getElementById('rpQuickNoteSaved');
     if (!sel || !ta) return;
     if (!sel.options.length) populateQuickNoteWeeks();
-    const map = readAllNotes();
+    const map = readNotesMap();
     ta.value = map[sel.value] || '';
     if (lbl) lbl.textContent = ta.value ? 'Đã lưu' : 'Trống';
   };
-
   window.onQuickPanelNoteInput = function () {
     const sel = document.getElementById('rpQuickNoteWeek');
     const ta = document.getElementById('rpQuickNoteArea');
@@ -13796,7 +14478,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     if (lbl) lbl.textContent = 'Đang lưu...';
     clearTimeout(quickNoteTimer);
     quickNoteTimer = setTimeout(() => {
-      const map = readAllNotes();
+      const map = readNotesMap();
       const val = ta.value.trim();
       if (val) map[sel.value] = val; else delete map[sel.value];
       safeLocalSet(NOTE_KEY, JSON.stringify(map));
@@ -13805,7 +14487,6 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     }, 450);
   };
 
-  // --- Dock Stage 1B Mini Pomodoro & Mini Deadline into Right Panel "Nhanh" Tab ---
   function dockQuickWidgets() {
     const pomoCard = document.getElementById('miniPomoCard');
     const dlCard = document.getElementById('miniDlCard');
@@ -13815,32 +14496,34 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     if (dlCard && dlSlot && dlCard.parentNode !== dlSlot) dlSlot.appendChild(dlCard);
   }
 
-  // --- Boot Workspace Shell ---
-  function mountWorkspaceShell() {
-    document.body.dataset.view = 'catalog';
+  function highlightCoreNav(viewName) {
+    const map = { catalog: 'catalog', code: 'code', practice: 'practice', prompt: 'ai', ailab: 'ai' };
+    const coreKey = map[viewName] || '';
+    document.querySelectorAll('#sbCoreNav .sb-item').forEach((b) => {
+      b.classList.toggle('active', b.dataset.core === coreKey);
+    });
+  }
 
-    // Restore Hero minimized preference
+  function mountLearningShell() {
+    document.body.dataset.view = 'catalog';
     if (safeLocalGet(HERO_MIN_KEY, '0') === '1') {
       const zone = document.getElementById('catalogHeroZone');
       if (zone) zone.classList.add('hero-minimized');
     }
 
-    // Restore Left Sidebar state (mobile defaults collapsed; desktop remembers preference)
-    const savedSb = safeLocalGet(SB_OPEN_KEY, '1');
-    const initSbOpen = isMobileScreen() ? false : (savedSb !== '0');
+    // Default friendly Sidebar: expanded on wide desktop, compact icon rail on <= 1080px
+    const savedSb = safeLocalGet(SB_OPEN_KEY, '');
+    const initSbOpen = isSmallScreen() ? false : (savedSb !== '0');
     toggleLeftSidebar(initSbOpen, true);
 
-    // Smart Right Panel default: open on catalog at >= 1366px (unless manually closed), collapsed on < 1366px
-    const savedRp = safeLocalGet(RP_PREF_KEY, '');
-    const initRpOpen = isNarrowScreen() ? false : (savedRp !== 'closed');
-    toggleRightPanel(initRpOpen, true);
-
-    renderWorkspaceSidebar();
+    // Default Right Panel CLOSED so learning grid is super open & breathable!
+    toggleRightPanel(false);
     populateQuickNoteWeeks();
     loadQuickPanelNote();
     dockQuickWidgets();
+    updateContinueStudyCard(STATE);
+    setTimeout(() => document.body.classList.add('ws-ready'), 80);
 
-    // Update Mini Sound badge in Right Panel when sound buttons clicked
     const origPlay = window.playAmbientSound;
     if (typeof origPlay === 'function') {
       window.playAmbientSound = function (type) {
@@ -13851,7 +14534,20 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       };
     }
 
-    // Keyboard shortcuts: Ctrl + B (Left Sidebar), Alt + R (Right Panel)
+    // Close kebab menu & filter popover on outside click
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('cardKebabMenu');
+      if (menu && menu.classList.contains('open') && !menu.contains(e.target)) {
+        closeCardActionMenu();
+      }
+      const pop = document.getElementById('catalogFilterPopover');
+      const trig = document.getElementById('btnFilterPopover');
+      if (pop && pop.classList.contains('open') && !pop.contains(e.target) && (!trig || !trig.contains(e.target))) {
+        toggleCatalogFilterPopover(false);
+      }
+    });
+
+    // Global shortcuts Ctrl+B, Alt+R, ESC
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'b') {
         e.preventDefault();
@@ -13859,63 +14555,318 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       } else if (e.altKey && !e.ctrlKey && e.key.toLowerCase() === 'r') {
         e.preventDefault();
         toggleRightPanel();
+      } else if (e.key === 'Escape') {
+        closeWeekDetailDrawer();
+        closeCardActionMenu();
+        toggleCatalogFilterPopover(false);
+        if (typeof closeFeatureCustomizer === 'function') closeFeatureCustomizer();
       }
     });
-
-    // Keep drawers & backdrop sane on viewport resize
-    window.addEventListener('resize', function () {
-      updateBackdrop();
-    });
-
-    // Enhance Shortcuts Modal with new workspace shortcuts
-    const kbdGrid = document.querySelector('#shortcutsBackdrop .kbd-grid');
-    if (kbdGrid && !document.getElementById('kbdCtrlB')) {
-      kbdGrid.insertAdjacentHTML('afterbegin',
-        '<div class="kbd-row" id="kbdCtrlB"><span>Thu gọn / Mở rộng Sidebar trái</span><span class="kbd-keys"><span class="kbd-cap">Ctrl</span>+<span class="kbd-cap">B</span></span></div>' +
-        '<div class="kbd-row"><span>Đóng / Mở Panel phải &amp; AI Copilot</span><span class="kbd-keys"><span class="kbd-cap">Alt</span>+<span class="kbd-cap">R</span></span></div>'
-      );
-    }
+    window.addEventListener('resize', updateBackdrop);
   }
 
-  // React to every view switch (from Sidebar, Ctrl+K, Hero CTA, Card buttons, etc.)
   PYJ.on('viewSwitched', function (ev) {
     const name = (ev && ev.name) || 'catalog';
     document.body.dataset.view = name;
-    const meta = VIEW_META[name];
-    if (meta) {
-      activeWorkspace = meta.ws;
-      activeNavItemKey = meta.key;
-      selectActivityWorkspace(meta.ws, true);
-      updateBreadcrumb((WORKSPACES[meta.ws] && WORKSPACES[meta.ws].title) || 'Lộ trình', meta.label);
-    }
-
-    // Auto-collapse Right Panel on Code Studio so IDE gets full width; restore on Catalog if preferred
+    highlightCoreNav(name);
+    // Auto-collapse sidebar into slim icon rail on Code Studio or phone so editor has full room
     if (name === 'code') {
-      toggleRightPanel(false, true);
-    } else if (name === 'catalog' && !isNarrowScreen() && safeLocalGet(RP_PREF_KEY, '') !== 'closed') {
-      toggleRightPanel(true, true);
+      toggleLeftSidebar(false, true);
+      toggleRightPanel(false);
+    } else if (isPhoneScreen()) {
+      toggleLeftSidebar(false, true);
     }
   });
 
-  PYJ.on('dataLoaded', function () {
+  PYJ.on('dataLoaded', function (data) {
+    updateContinueStudyCard(data);
     populateQuickNoteWeeks();
     loadQuickPanelNote();
   });
 
   PYJ.on('afterBoot', function () {
-    mountWorkspaceShell();
-    // Ensure Stage 1B widgets mounted before/after are docked cleanly
+    mountLearningShell();
     setTimeout(dockQuickWidgets, 60);
   });
 
   PYJ.cmdProviders.push(function () {
     return [
-      { title: 'Thu gọn / Mở rộng Sidebar trái (Ctrl + B)', tag: 'UI', run: () => toggleLeftSidebar() },
-      { title: 'Mở / Đóng Panel phải — Tiến độ, AI Copilot & Nhanh (Alt + R)', tag: 'UI', run: () => toggleRightPanel() },
-      { title: 'Mở thẳng AI Copilot ở Panel phải', tag: 'AI', run: () => openRightPanelTab('copilot', true) },
-      { title: 'Mở tab Nhanh (Pomodoro · Ghi chú · Âm thanh tập trung)', tag: 'QUICK', run: () => openRightPanelTab('quick', true) },
-      { title: 'Mở Cài đặt hiển thị (26+ Theme, Custom, Auto Theme, Cỡ chữ, VI/EN)', tag: 'SET', run: () => openSettingsModal() },
-      { title: 'Thu gọn / Hiện lại Banner giới thiệu Danh mục tuần', tag: 'UI', run: () => toggleHeroBanner() }
+      { title: 'Thu gọn / Mở rộng Menu trái (Ctrl + B)', tag: 'UI', run: () => toggleLeftSidebar() },
+      { title: 'Mở Gia sư AI (AI Copilot ở Panel phải · Alt + R)', tag: 'AI', run: () => openRightPanelTab('copilot', true) },
+      { title: 'Xem bảng Tiến độ 4 giai đoạn (Panel phải)', tag: 'STAT', run: () => openRightPanelTab('progress', true) },
+      { title: 'Mở Cài đặt hiển thị, Theme 26+, Cỡ chữ & Credit tác giả', tag: 'SET', run: () => openSettingsModal() },
+      { title: 'Đi tới khu vực Credit & Kênh liên hệ tác giả', tag: 'INFO', run: () => scrollToAuthorCredit() }
+    ];
+  });
+})();
+  </script>
+  <script id="pyj-mod-z2_feature_customizer">
+// =============================================================================
+// HỆ THỐNG BẬT / TẮT CHỨC NĂNG (SHOW / HIDE WORKSPACE CUSTOMIZER)
+// Lưu cấu hình vào khóa pyj_feature_visibility (bọc try/catch qua safeLocalGet/Set)
+// Mặc định: Chế độ Học tập Gọn nhẹ (ẩn 6 nhóm mở rộng để trang siêu thoáng)
+// =============================================================================
+(function () {
+  const VIS_KEY = 'pyj_feature_visibility';
+
+  const LITE_PRESET = {
+    reports: false,
+    analytics: false,
+    focus: false,
+    devTools: false,
+    community: false,
+    adminTools: false
+  };
+
+  const PRO_PRESET = {
+    reports: true,
+    analytics: true,
+    focus: true,
+    devTools: true,
+    community: true,
+    adminTools: true
+  };
+
+  const FEATURE_GROUPS = [
+    {
+      key: 'reports',
+      title: 'Báo cáo & Xuất file',
+      desc: 'Google Sheets, Excel (.xlsx), CSV UTF-8, Backup JSON, PDF A4/A5, Evidence Desk, PROGRESS.md.',
+      items: [
+        { label: 'Báo cáo & Xuất file', icon: '📊', run: () => switchView('report') },
+        { label: 'Bảng kiểm chứng (Evidence)', icon: '📋', run: () => switchView('evidence') },
+        { label: 'Tạo PROGRESS.md & QR', icon: '📄', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('progressmd'); } }
+      ]
+    },
+    {
+      key: 'analytics',
+      title: 'Biểu đồ & Tiến độ nâng cao',
+      desc: 'Biểu đồ Chart.js, Radar 5 trụ cột kỹ năng, Bản đồ nhiệt Streak 365 ngày, Cây kỹ năng, Kế hoạch vs Thực tế.',
+      items: [
+        { label: 'Biểu đồ & Radar kỹ năng', icon: '📈', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('charts'); } },
+        { label: 'Chuỗi ngày & Heatmap', icon: '🔥', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('heatmap'); } },
+        { label: 'Cây kỹ năng 15 tuần', icon: '🌿', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('skilltree'); } },
+        { label: 'Kế hoạch vs Thực tế', icon: '🗓', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('planned'); } }
+      ]
+    },
+    {
+      key: 'focus',
+      title: 'Đồng hồ & Tập trung',
+      desc: 'Đồng hồ Pomodoro, Âm thanh tập trung (White/Pink/Mưa), Đếm ngược hạn nộp, Mục tiêu & Nhật ký sửa lỗi.',
+      items: [
+        { label: 'Pomodoro & Âm thanh', icon: '🍅', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('focus'); } },
+        { label: 'Hạn nộp & Mục tiêu', icon: '⏳', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('deadlines'); } },
+        { label: 'Nhật ký sửa lỗi', icon: '🐞', run: () => { switchView('study'); if (typeof switchStudySubtab === 'function') switchStudySubtab('bugs'); } }
+      ]
+    },
+    {
+      key: 'devTools',
+      title: 'Công cụ lập trình nâng cao',
+      desc: 'So sánh phiên bản Diff, Phòng test Regex, Trực quan thuật toán, Kho đoạn mã mẫu, GitHub Browser & Drive Auditor.',
+      items: [
+        { label: 'Phòng test Regex', icon: '🔎', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('regex'); } },
+        { label: 'Kho đoạn mã mẫu', icon: '🧩', run: () => { switchView('practice'); if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('snippets'); } },
+        { label: 'Trực quan thuật toán', icon: '⚡', run: () => { switchView('analytics'); if (typeof switchAnalyticsSubtab === 'function') switchAnalyticsSubtab('visualizer'); } },
+        { label: 'So sánh code (Diff)', icon: '⇄', run: () => { if (typeof openDiffViewerModal === 'function') openDiffViewerModal(); } },
+        { label: 'GitHub & Kiểm tra Drive', icon: '🛠', run: () => switchView('devops') }
+      ]
+    },
+    {
+      key: 'community',
+      title: 'Cộng đồng, Blog & Tài nguyên',
+      desc: 'Blog kỹ thuật Markdown, Đánh giá ♥/★ & Bình luận trên thẻ tuần, Cửa hàng/Giỏ hàng/VietQR, Portfolio & Trình chiếu.',
+      items: [
+        { label: 'Cộng đồng & Blog', icon: '✍', run: () => switchView('community') },
+        { label: 'Tài nguyên & Cửa hàng', icon: '🛍', run: () => switchView('shop') },
+        { label: 'Hồ sơ năng lực (Portfolio)', icon: '🎓', run: () => { if (typeof openPortfolioView === 'function') openPortfolioView(); else switchView('portfolio'); } },
+        { label: 'Trình chiếu Slide', icon: '📽', run: () => { if (typeof startPresentationMode === 'function') startPresentationMode(); } }
+      ]
+    },
+    {
+      key: 'adminTools',
+      title: 'Quản trị & Tích hợp',
+      desc: 'Liên hệ Gmail, Bảng Kanban, Google Calendar, Upload Drive, Google Docs, Webhook Discord/Telegram, Sức khỏe & Nhật ký hệ thống.',
+      items: [
+        { label: 'Liên hệ Gmail', icon: '✉', run: () => switchView('contact') },
+        { label: 'Kanban · Calendar · Docs', icon: '🗂', run: () => switchView('workspace') },
+        { label: 'AI Studio nâng cao', icon: '✦', run: () => switchView('ailab') },
+        { label: 'Sức khỏe & Nhật ký Admin', icon: '🛡', run: () => { switchView('devops'); if (typeof switchDevOpsSubtab === 'function') switchDevOpsSubtab('health'); } }
+      ]
+    }
+  ];
+
+  let visibility = Object.assign({}, LITE_PRESET);
+
+  function loadVisibility() {
+    try {
+      const raw = safeLocalGet(VIS_KEY, '');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          visibility = Object.assign({}, LITE_PRESET, parsed);
+          return;
+        }
+      }
+    } catch (_e) {}
+    visibility = Object.assign({}, LITE_PRESET);
+  }
+
+  function saveVisibility() {
+    safeLocalSet(VIS_KEY, JSON.stringify(visibility));
+  }
+
+  window.isFeatureEnabled = function (key) {
+    return Boolean(visibility[key]);
+  };
+
+  function isAllLite() {
+    return FEATURE_GROUPS.every((g) => !visibility[g.key]);
+  }
+  function isAllPro() {
+    return FEATURE_GROUPS.every((g) => Boolean(visibility[g.key]));
+  }
+
+  function applyVisibilityToUI() {
+    // 1. Update body dataset attributes for instant CSS reactivity
+    FEATURE_GROUPS.forEach((g) => {
+      document.body.dataset['feat_' + g.key] = visibility[g.key] ? '1' : '0';
+    });
+
+    // 2. Render enabled add-ons inside Left Sidebar (#sbEnabledAddons)
+    const host = document.getElementById('sbEnabledAddons');
+    if (host) {
+      const enabledGroups = FEATURE_GROUPS.filter((g) => Boolean(visibility[g.key]));
+      if (!enabledGroups.length) {
+        host.innerHTML = '';
+      } else {
+        host.innerHTML = enabledGroups.map((g, gIdx) => (
+          '<div class="sb-addon-block">' +
+            '<div class="sb-group-label">' + esc(g.title) + '</div>' +
+            g.items.map((it, iIdx) => (
+              '<button type="button" class="sb-item sb-sub" data-tip="' + esc(it.label) + '" onclick="runSidebarAddonItem(' + gIdx + ',' + iIdx + ',\'' + esc(g.key) + '\')">' +
+                '<span class="sb-ic">' + it.icon + '</span>' +
+                '<span class="sb-txt">' + esc(it.label) + '</span>' +
+              '</button>'
+            )).join('') +
+          '</div>'
+        )).join('');
+      }
+    }
+
+    // 3. Toggle Right Panel "Nhanh" tab (Pomodoro/Focus) gracefully
+    const quickTab = document.querySelector('#rightPanel .rp-tab[data-rptab="quick"]');
+    if (quickTab) {
+      quickTab.style.display = visibility.focus ? '' : 'none';
+      if (!visibility.focus && quickTab.classList.contains('active') && typeof openRightPanelTab === 'function') {
+        openRightPanelTab('copilot', false);
+      }
+    }
+
+    // 4. Update Top Bar Customizer button subtle active state when extra groups are on
+    const enabledCount = FEATURE_GROUPS.filter((g) => Boolean(visibility[g.key])).length;
+    const topBtn = document.getElementById('btnOpenCustomizer');
+    if (topBtn) {
+      topBtn.title = enabledCount > 0
+        ? ('Tùy chỉnh tiện ích (đang bật ' + enabledCount + '/6 nhóm mở rộng)')
+        : 'Tùy chỉnh tiện ích (Chế độ Học tập Gọn nhẹ)';
+    }
+
+    // 5. Re-render week cards so Community reactions row shows/hides immediately
+    if (typeof renderGrid === 'function' && STATE) {
+      renderGrid();
+    }
+  }
+
+  window.runSidebarAddonItem = function (_gIdx, iIdx, groupKey) {
+    const grp = FEATURE_GROUPS.find((g) => g.key === groupKey);
+    if (!grp || !grp.items[iIdx]) return;
+    try {
+      grp.items[iIdx].run();
+    } catch (e) {
+      reportRuntimeError('addonItem', e);
+    }
+  };
+
+  function renderCustomizerModal() {
+    const body = document.getElementById('customizerBody');
+    if (!body) return;
+    const liteActive = isAllLite();
+    const proActive = isAllPro();
+
+    const togglesHtml = FEATURE_GROUPS.map((g) => (
+      '<div class="feat-toggle-row">' +
+        '<div class="feat-toggle-info">' +
+          '<strong>' + esc(g.title) + '</strong>' +
+          '<small>' + esc(g.desc) + '</small>' +
+        '</div>' +
+        '<label class="feat-switch" aria-label="Bật hoặc tắt ' + esc(g.title) + '">' +
+          '<input type="checkbox" ' + (visibility[g.key] ? 'checked' : '') + ' onchange="toggleFeatureGroup(\'' + esc(g.key) + '\', this.checked)">' +
+          '<span class="feat-slider"></span>' +
+        '</label>' +
+      '</div>'
+    )).join('');
+
+    body.innerHTML =
+      '<div class="preset-grid">' +
+        '<button type="button" class="preset-card ' + (liteActive ? 'active' : '') + '" onclick="applyFeaturePreset(\'lite\')">' +
+          '<strong>🌱 Học tập Gọn nhẹ (Mặc định)</strong>' +
+          '<small>Chỉ hiện 4 mục học cốt lõi &amp; thẻ tuần siêu thoáng — khuyên dùng cho mọi lứa tuổi.</small>' +
+        '</button>' +
+        '<button type="button" class="preset-card ' + (proActive ? 'active' : '') + '" onclick="applyFeaturePreset(\'pro\')">' +
+          '<strong>🚀 Đầy đủ (Pro / Tất cả 80+ tính năng)</strong>' +
+          '<small>Bật ngay toàn bộ 6 nhóm mở rộng: Báo cáo, Biểu đồ, Tập trung, DevTools, Cộng đồng &amp; Quản trị.</small>' +
+        '</button>' +
+      '</div>' +
+      '<div class="feat-toggle-list">' + togglesHtml + '</div>' +
+      '<div class="btn-bar" style="justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)">' +
+        '<button type="button" class="btn" onclick="applyFeaturePreset(\'lite\')">↺ Khôi phục mặc định gọn nhẹ</button>' +
+        '<button type="button" class="btn btn-primary" onclick="closeFeatureCustomizer()">Xong</button>' +
+      '</div>' +
+      '<small style="color:var(--muted);font-size:0.74rem">Mẹo: Mọi tính năng đang ẩn KHÔNG bị xóa — bạn vẫn có thể gọi nhanh bất cứ lúc nào bằng phím tắt <code>Ctrl + K</code>.</small>';
+  }
+
+  window.openFeatureCustomizer = function () {
+    renderCustomizerModal();
+    const bd = document.getElementById('customizerBackdrop');
+    if (bd) bd.classList.add('open');
+  };
+
+  window.closeFeatureCustomizer = function () {
+    const bd = document.getElementById('customizerBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  window.applyFeaturePreset = function (preset) {
+    visibility = Object.assign({}, preset === 'pro' ? PRO_PRESET : LITE_PRESET);
+    saveVisibility();
+    applyVisibilityToUI();
+    renderCustomizerModal();
+    showToast(preset === 'pro' ? 'Đã bật Chế độ Đầy đủ (Pro — toàn bộ 6 nhóm tiện ích)!' : 'Đã chuyển về Chế độ Học tập Gọn nhẹ!');
+  };
+
+  window.toggleFeatureGroup = function (key, checked) {
+    if (!(key in LITE_PRESET)) return;
+    visibility[key] = Boolean(checked);
+    saveVisibility();
+    applyVisibilityToUI();
+    renderCustomizerModal();
+    const grp = FEATURE_GROUPS.find((g) => g.key === key);
+    showToast((checked ? 'Đã hiện nhóm: ' : 'Đã ẩn nhóm: ') + (grp ? grp.title : key));
+  };
+
+  function bootFeatureCustomizer() {
+    loadVisibility();
+    applyVisibilityToUI();
+  }
+
+  PYJ.on('afterBoot', bootFeatureCustomizer);
+  PYJ.on('dataLoaded', function () { applyVisibilityToUI(); });
+
+  PYJ.cmdProviders.push(function () {
+    return [
+      { title: 'Mở Tùy chỉnh tiện ích (Ẩn / Hiện 6 nhóm tính năng)', tag: 'UI', run: () => openFeatureCustomizer() },
+      { title: 'Chuyển nhanh sang Chế độ Học tập Gọn nhẹ (Mặc định)', tag: 'LITE', run: () => applyFeaturePreset('lite') },
+      { title: 'Chuyển nhanh sang Chế độ Đầy đủ Pro (Bật tất cả 80+ tính năng)', tag: 'PRO', run: () => applyFeaturePreset('pro') }
     ];
   });
 })();
