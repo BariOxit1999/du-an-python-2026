@@ -347,8 +347,20 @@
       '<div class="portfolio-hero">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
           '<div>' +
-            '<div style="font-size:0.76rem;font-weight:800;letter-spacing:0.1em;opacity:0.9">PORTFOLIO · PYTHON DEVELOPER LEARNER</div>' +
-            '<h1 style="margin:8px 0 6px;font-size:1.9rem">Trần Ngọc Bảo — Python Journey 2026</h1>' +
+            '<div class="btech-wordmark btech-wordmark-hero" aria-label="B-Tech Hub">' +
+              '<svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                '<rect x="2" y="2" width="60" height="60" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>' +
+                '<path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="var(--primary-fg)"/>' +
+                '<path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="var(--primary-fg)"/>' +
+                '<path d="M15.6 41.8L27.8 29.8H32.6" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="35.8" cy="29.8" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>' +
+                '<path d="M15.2 48.0L25.0 38.4H29.4" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="32.6" cy="38.4" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>' +
+              '</svg>' +
+              '<span class="btech-wm-text"><span class="btech-wm-b">B-</span><span class="btech-wm-tech">Tech Hub</span></span>' +
+              '<span class="btech-hero-sep">· PORTFOLIO</span>' +
+            '</div>' +
+            '<h1 style="margin:10px 0 6px;font-size:1.9rem">Trần Ngọc Bảo — Python Journey 2026</h1>' +
             '<p style="margin:0;opacity:0.92;max-width:700px">Hồ sơ năng lực lập trình Python 3.12+ (15 tuần thực hành có kiểm thử tự động Pytest/AutoGrade) kết hợp Web App Single Control Center trên Google Apps Script.</p>' +
           '</div>' +
           '<button type="button" class="hero-cta" onclick="togglePortfolioMode(false)">✕ Thoát Portfolio</button>' +

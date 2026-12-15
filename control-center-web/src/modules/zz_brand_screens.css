@@ -1,0 +1,1079 @@
+/* =============================================================================
+   B-TECH HUB BRAND IDENTITY + STREAMLINED CODE STUDIO, PRACTICE & AI TUTOR
+   100% Theme-Adaptive CSS Variables (26+ Themes + Custom Theme)
+   ============================================================================= */
+
+/* Atomic 1-frame theme switching (prevents staggered button color flashes across 26+ themes) */
+html.pyj-theme-snap *, html.pyj-theme-snap *::before, html.pyj-theme-snap *::after {
+  transition: none !important;
+}
+
+/* ---------- PART 1: ADAPTIVE B-TECH HUB BRAND MARK & WORDMARK ---------- */
+.tb-brand-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+}
+.tb-brand-svg {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+}
+.tb-brand-svg svg { display: block; width: 34px; height: 34px; }
+.tb-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+  min-width: 0;
+}
+.tb-brand-title {
+  font-size: 0.94rem !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tb-brand-sub {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.btech-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+.btech-wordmark svg { display: block; flex-shrink: 0; }
+.btech-wm-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btech-wm-b { color: var(--primary); }
+.btech-wm-tech { color: var(--ink); }
+
+.btech-wordmark-sm .btech-wm-text { font-size: 0.98rem; }
+
+/* High-contrast variant inside gradient Portfolio hero */
+.btech-wordmark-hero .btech-wm-b,
+.btech-wordmark-hero .btech-wm-tech {
+  color: var(--primary-fg);
+}
+.btech-wordmark-hero .btech-wm-b { opacity: 0.96; }
+.btech-hero-sep {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--primary-fg);
+  opacity: 0.85;
+}
+
+.admin-brand-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+/* AI Tutor B-Tech Sparkle Avatar */
+.chat-btech-avatar {
+  background: transparent !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.chat-btech-avatar svg { display: block; width: 34px; height: 34px; }
+
+/* ---------- PART 2: STREAMLINED CODE STUDIO (REPLIT / LEETCODE / COLAB) ---------- */
+#viewCode.studio-rebuilt > .sec-head,
+#viewCode.studio-rebuilt > .drive-code-bar,
+#viewCode.studio-rebuilt > #extLangBar {
+  display: none !important;
+}
+#viewCode.studio-rebuilt .studio-split .card-panel > .btn-bar {
+  display: none !important;
+}
+
+#viewCode.studio-rebuilt {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+#viewCode.studio-rebuilt.active {
+  display: flex;
+}
+
+/* Single 48px Slim Toolbar */
+.studio-slim-bar {
+  min-height: 48px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 30;
+}
+.studio-slim-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.studio-slim-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.studio-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.studio-drawer-btn:hover,
+.studio-drawer-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.studio-filename-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 110px;
+  max-width: 210px;
+  flex: 0 1 185px;
+}
+.studio-filename-wrap input#csFileName {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.16s, background 0.16s;
+}
+.studio-filename-wrap input#csFileName:hover {
+  border-color: var(--border);
+}
+.studio-filename-wrap input#csFileName:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.studio-lang-wrap select#extLangSel {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  max-width: 148px;
+  cursor: pointer;
+}
+.studio-lang-wrap select#extLangSel option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.studio-slim-right .btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Slim Dropdown Menus (Trợ giúp AI & Công cụ) */
+.studio-dd-wrap {
+  position: relative;
+}
+.studio-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 248px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 95;
+}
+.studio-dd-menu.open { display: flex; }
+.studio-dd-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.studio-dd-item:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.studio-dd-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+.studio-dd-snip-row {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.studio-dd-snip-row select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+
+/* Optional 1-line Stdin Bar for C/C++/Java/SQL */
+.studio-stdin-slot:empty { display: none; }
+.studio-stdin-slot #extStdinWrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+/* IDE Body = Collapsible Slide-Out File Drawer + Full-Height Editor & Terminal */
+.studio-ide-body {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: calc(100vh - 156px);
+  position: relative;
+}
+.studio-file-drawer {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 156px);
+}
+.studio-file-drawer.open { display: flex; }
+
+.sfd-head {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sfd-tabs {
+  display: inline-flex;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.sfd-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sfd-tab.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.sfd-pane {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sfd-pane.active { display: flex; }
+.sfd-week-row select#csWeek,
+.sfd-foot-row select#csSubFolder {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.sfd-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.sfd-act-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sfd-act-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.sfd-file-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+.sfd-file-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sfd-file-item:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+.sfd-file-item.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.sfd-file-name {
+  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sfd-file-meta {
+  font-size: 0.68rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sfd-foot-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sfd-foot-row label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Full-Height IDE Editor + Output (75–80% Viewport) */
+.studio-ide-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#viewCode.studio-rebuilt #codeSplitWrap {
+  flex: 1;
+  min-height: calc(100vh - 156px);
+}
+#viewCode.studio-rebuilt .studio-split {
+  height: 100%;
+  min-height: calc(100vh - 160px);
+  gap: 12px;
+}
+#viewCode.studio-rebuilt .studio-split > .card-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border-radius: 16px;
+  gap: 10px;
+}
+#viewCode.studio-rebuilt .studio-split > .card-panel > h3 {
+  font-size: 0.84rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+#viewCode.studio-rebuilt .code-editor,
+#viewCode.studio-rebuilt .CodeMirror {
+  flex: 1;
+  min-height: calc(100vh - 235px) !important;
+  height: calc(100vh - 235px);
+}
+#viewCode.studio-rebuilt .console-out,
+#viewCode.studio-rebuilt .html-preview-frame {
+  flex: 1;
+  min-height: calc(100vh - 235px);
+  max-height: calc(100vh - 220px);
+}
+
+/* ---------- PART 3: STREAMLINED PRACTICE HUB (QUIZLET / STUDY4 / FCC) ---------- */
+#viewPractice.prac-rebuilt > .sec-head,
+#viewPractice.prac-rebuilt > #practiceSubtabs {
+  display: none !important;
+}
+.prac-clean-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.prac-clean-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.prac-ctab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.prac-ctab:hover { color: var(--ink); }
+.prac-ctab.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+/* Study4 3-Card Mode Lobby */
+.prac-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.prac-lobby-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s;
+}
+.prac-lobby-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.prac-lobby-ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+.prac-lobby-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.prac-lobby-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+.prac-lobby-mini-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 8px;
+}
+.prac-lobby-mini-pickers select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.prac-lobby-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.81rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.prac-sub-backbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.prac-sub-backbar.show { display: flex; }
+
+/* Quizlet Minimalist Flashcards Layout */
+#pracPane_flashcards.fc-quizlet-mode .study-grid {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  gap: 16px;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:first-child {
+  width: 100%;
+  padding: 24px 26px;
+  border-radius: 22px;
+  gap: 16px;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:first-child > h3 {
+  display: none;
+}
+#pracPane_flashcards.fc-quizlet-mode .flashcard-stage {
+  min-height: 270px;
+  border-radius: 18px;
+  padding: 28px 26px;
+  font-size: 1.08rem;
+}
+.fc-top-prog {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fc-prog-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.fc-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  width: 0%;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:nth-child(2) {
+  width: 100%;
+  display: none;
+}
+#pracPane_flashcards.fc-quizlet-mode.fc-add-open .study-grid > .card-panel:nth-child(2) {
+  display: flex;
+}
+
+/* Unified Handbook (Cheat Sheet + Snippets) */
+.handbook-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.handbook-search {
+  flex: 1 1 260px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+.handbook-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.handbook-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+.handbook-chips::-webkit-scrollbar { display: none; }
+.handbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (min-width: 1440px) {
+  .handbook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.handbook-grid .cheat-card {
+  padding: 18px;
+  border-radius: 18px;
+  gap: 10px;
+}
+.handbook-add-snip {
+  display: none;
+  margin-bottom: 16px;
+}
+.handbook-add-snip.open { display: block; }
+
+/* ---------- PART 4: CHAT-FIRST GIA SƯ AI (CHATGPT / CLAUDE / NOTEBOOKLM) ---------- */
+.ai-hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ai-hub-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ai-seg-btn:hover { color: var(--ink); }
+.ai-seg-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.ai-hub-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-hub-pane { display: none; }
+.ai-hub-pane.active { display: block; }
+
+.ai-chat-shell {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  min-height: calc(100vh - 156px);
+}
+.ai-chat-stage-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.ai-hub-chat-mount {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chat Window styled cleanly when mounted in Chat-First AI Hub */
+#chatWindow.ai-hub-stage {
+  position: static !important;
+  width: 100% !important;
+  max-width: 860px !important;
+  height: calc(100vh - 156px) !important;
+  min-height: 540px;
+  max-height: none !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  background: var(--surface) !important;
+}
+#chatWindow.ai-hub-stage .chat-header {
+  display: none !important;
+}
+#chatWindow.ai-hub-stage .chat-mode-bar {
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+#chatWindow.ai-hub-stage .chat-chips {
+  display: none !important;
+}
+
+/* Empty Welcome Stage (ChatGPT / Claude centered cards) */
+.ai-welcome-stage {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px 20px;
+  gap: 10px;
+  overflow-y: auto;
+}
+#chatWindow.ai-hub-stage.ai-is-empty .ai-welcome-stage {
+  display: flex;
+}
+#chatWindow.ai-hub-stage.ai-is-empty .chat-messages {
+  display: none;
+}
+.ai-welcome-stage h2 {
+  margin: 6px 0 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ai-welcome-stage p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+.ai-suggest-grid {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ai-suggest-card {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+.ai-suggest-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+.ai-sg-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.ai-suggest-card strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.ai-suggest-card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Spacious Messages & Rounded Multiline Composer */
+#chatWindow.ai-hub-stage .chat-messages {
+  padding: 20px 24px;
+  gap: 14px;
+  background: var(--surface);
+}
+#chatWindow.ai-hub-stage .chat-msg {
+  max-width: 82%;
+  padding: 12px 16px;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  border-radius: 18px;
+}
+.chat-input-bar textarea#chatInput {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 38px;
+  max-height: 128px;
+  outline: none;
+  overflow-y: auto;
+}
+.chat-input-bar textarea#chatInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+#chatWindow.ai-hub-stage .chat-input-bar {
+  padding: 12px 16px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  gap: 8px;
+  align-items: flex-end;
+}
+#chatWindow.ai-hub-stage .chat-send-btn {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 0.84rem;
+}
+
+/* AI History Slide-out Drawer */
+.ai-history-drawer {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 156px);
+}
+.ai-history-drawer.open { display: flex; }
+.ai-hist-head {
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+.ai-hist-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-hist-item {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ai-hist-item strong {
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-hist-item small { font-size: 0.7rem; color: var(--muted); }
+.ai-hist-foot {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Simplified Prompt Tab Advanced <details> */
+.prompt-adv-details {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.prompt-adv-details > summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+}
+.prompt-adv-details > summary::-webkit-details-marker { display: none; }
+.prompt-adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS (1440px · 1280px · 768px) ---------- */
+@media (max-width: 1120px) {
+  .prac-lobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .studio-slim-bar { flex-wrap: wrap; }
+  .studio-file-drawer.open {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 45;
+    box-shadow: var(--shadow);
+  }
+  .ai-history-drawer.open {
+    position: fixed;
+    right: 12px;
+    top: 68px;
+    bottom: 16px;
+    z-index: 120;
+    max-height: none;
+    box-shadow: var(--shadow);
+  }
+  #viewCode.studio-rebuilt .studio-split { grid-template-columns: 1fr; }
+  #viewCode.studio-rebuilt .code-editor,
+  #viewCode.studio-rebuilt .CodeMirror,
+  #viewCode.studio-rebuilt .console-out {
+    min-height: 300px !important;
+    height: 300px;
+  }
+}
+@media (max-width: 780px) {
+  .tb-brand-sub { display: none; }
+  .prac-lobby-grid { grid-template-columns: 1fr; }
+  .handbook-grid { grid-template-columns: 1fr; }
+  .ai-suggest-grid { grid-template-columns: 1fr; }
+  .prac-clean-tabs { width: 100%; overflow-x: auto; }
+  .ai-hub-seg { width: 100%; justify-content: space-between; }
+  .ai-seg-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.8rem; }
+}

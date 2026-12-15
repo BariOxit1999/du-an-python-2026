@@ -284,7 +284,12 @@
         box.innerHTML = '';
         chatHistory.forEach((m) => appendChatMsg(m.role === 'user' ? 'user' : 'bot', m.text));
       }
-      toggleChatBot(true);
+      if (document.body.dataset.view === 'prompt') {
+        if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+        if (typeof window.toggleAiHistoryDrawer === 'function') window.toggleAiHistoryDrawer(false);
+      } else {
+        toggleChatBot(true);
+      }
       showToast('Đã mở lại phiên: ' + found.title);
     } catch (_e) { showToast('Không đọc được dữ liệu phiên chat này'); }
   };
@@ -327,6 +332,10 @@
     };
     reader.readAsDataURL(file);
   }
+
+  window.pyjHasPendingVisionImage = function () {
+    return Boolean(pendingImage && pendingImage.base64);
+  };
 
   window.clearPendingChatImage = function () {
     pendingImage = null;

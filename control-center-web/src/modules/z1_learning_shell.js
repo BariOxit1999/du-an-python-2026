@@ -57,14 +57,17 @@
 
   window.openCorePracticeHub = function () {
     switchView('practice');
-    if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat');
+    if (typeof window.switchCleanPracticeTab === 'function') {
+      window.switchCleanPracticeTab('exam_hub');
+    } else if (typeof switchPracticeSubtab === 'function') {
+      switchPracticeSubtab('cheat');
+    }
   };
 
   window.openCoreAiHub = function () {
-    openRightPanelTab('copilot', true);
-    if (document.body.dataset.view !== 'prompt' && document.body.dataset.view !== 'ailab') {
-      switchView('prompt');
-    }
+    toggleRightPanel(false);
+    switchView('prompt');
+    if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
   };
 
   // --- Single Smart Search Input (Top Bar) ---
@@ -87,6 +90,15 @@
   };
 
   window.toggleAiTutorPanel = function () {
+    // Nếu đang ở màn Gia sư AI (Chat-First) thì KHÔNG mở trùng panel AI thứ 2 bên phải
+    if (document.body.dataset.view === 'prompt') {
+      toggleRightPanel(false);
+      if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+      const inp = document.getElementById('chatInput');
+      if (inp) inp.focus();
+      return;
+    }
+    if (typeof window.mountChatWindowInSlot === 'function') window.mountChatWindowInSlot('right');
     const openNow = !document.body.classList.contains('rp-collapsed');
     const copilotActive = document.getElementById('rpPane_copilot') && document.getElementById('rpPane_copilot').classList.contains('active');
     if (openNow && copilotActive) {
@@ -98,6 +110,16 @@
 
   window.openRightPanelTab = function (tabKey, ensureOpen) {
     const key = (tabKey === 'copilot' || tabKey === 'quick') ? tabKey : 'progress';
+    // Nếu đang ở tab Gia sư AI và gọi mở copilot thì đưa về khung Chat-First chính thay vì nhân đôi
+    if (key === 'copilot' && document.body.dataset.view === 'prompt') {
+      toggleRightPanel(false);
+      if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+      setTimeout(() => { const inp = document.getElementById('chatInput'); if (inp) inp.focus(); }, 90);
+      return;
+    }
+    if (key === 'copilot' && typeof window.mountChatWindowInSlot === 'function') {
+      window.mountChatWindowInSlot('right');
+    }
     document.querySelectorAll('#rightPanel .rp-tab').forEach((t) => {
       t.classList.toggle('active', t.dataset.rptab === key);
     });
@@ -568,12 +590,19 @@
     const name = (ev && ev.name) || 'catalog';
     document.body.dataset.view = name;
     highlightCoreNav(name);
-    // Auto-collapse sidebar into slim icon rail on Code Studio or phone so editor has full room
+    // Tự động đóng Right Panel khi sang Gia sư AI (tránh 2 khung AI trùng nhau) hoặc Code Studio
     if (name === 'code') {
       toggleLeftSidebar(false, true);
       toggleRightPanel(false);
-    } else if (isPhoneScreen()) {
-      toggleLeftSidebar(false, true);
+    } else if (name === 'prompt' || name === 'ailab') {
+      toggleRightPanel(false);
+      if (name === 'prompt' && typeof window.mountChatWindowInSlot === 'function') {
+        window.mountChatWindowInSlot('hub');
+      }
+      if (isPhoneScreen()) toggleLeftSidebar(false, true);
+    } else {
+      if (typeof window.mountChatWindowInSlot === 'function') window.mountChatWindowInSlot('right');
+      if (isPhoneScreen()) toggleLeftSidebar(false, true);
     }
   });
 

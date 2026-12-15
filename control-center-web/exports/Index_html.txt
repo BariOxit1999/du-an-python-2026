@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <base target="_blank">
-  <title>Python Journey — Single Control Center</title>
+  <title>Python Journey — B-Tech Hub</title>
+  <link id="pyjDynamicFavicon" rel="icon" type="image/svg+xml" href="">
   <style>
     :root {
       --bg: #f5f6fb;
@@ -3674,6 +3675,1087 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
   .week-grid { grid-template-columns: 1fr !important; }
 }
   </style>
+  <style id="pyj-css-zz_brand_screens">
+/* =============================================================================
+   B-TECH HUB BRAND IDENTITY + STREAMLINED CODE STUDIO, PRACTICE & AI TUTOR
+   100% Theme-Adaptive CSS Variables (26+ Themes + Custom Theme)
+   ============================================================================= */
+
+/* Atomic 1-frame theme switching (prevents staggered button color flashes across 26+ themes) */
+html.pyj-theme-snap *, html.pyj-theme-snap *::before, html.pyj-theme-snap *::after {
+  transition: none !important;
+}
+
+/* ---------- PART 1: ADAPTIVE B-TECH HUB BRAND MARK & WORDMARK ---------- */
+.tb-brand-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+}
+.tb-brand-svg {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+}
+.tb-brand-svg svg { display: block; width: 34px; height: 34px; }
+.tb-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+  min-width: 0;
+}
+.tb-brand-title {
+  font-size: 0.94rem !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tb-brand-sub {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.btech-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+.btech-wordmark svg { display: block; flex-shrink: 0; }
+.btech-wm-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btech-wm-b { color: var(--primary); }
+.btech-wm-tech { color: var(--ink); }
+
+.btech-wordmark-sm .btech-wm-text { font-size: 0.98rem; }
+
+/* High-contrast variant inside gradient Portfolio hero */
+.btech-wordmark-hero .btech-wm-b,
+.btech-wordmark-hero .btech-wm-tech {
+  color: var(--primary-fg);
+}
+.btech-wordmark-hero .btech-wm-b { opacity: 0.96; }
+.btech-hero-sep {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--primary-fg);
+  opacity: 0.85;
+}
+
+.admin-brand-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+/* AI Tutor B-Tech Sparkle Avatar */
+.chat-btech-avatar {
+  background: transparent !important;
+  padding: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.chat-btech-avatar svg { display: block; width: 34px; height: 34px; }
+
+/* ---------- PART 2: STREAMLINED CODE STUDIO (REPLIT / LEETCODE / COLAB) ---------- */
+#viewCode.studio-rebuilt > .sec-head,
+#viewCode.studio-rebuilt > .drive-code-bar,
+#viewCode.studio-rebuilt > #extLangBar {
+  display: none !important;
+}
+#viewCode.studio-rebuilt .studio-split .card-panel > .btn-bar {
+  display: none !important;
+}
+
+#viewCode.studio-rebuilt {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+#viewCode.studio-rebuilt.active {
+  display: flex;
+}
+
+/* Single 48px Slim Toolbar */
+.studio-slim-bar {
+  min-height: 48px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 30;
+}
+.studio-slim-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.studio-slim-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.studio-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.studio-drawer-btn:hover,
+.studio-drawer-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.studio-filename-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 110px;
+  max-width: 210px;
+  flex: 0 1 185px;
+}
+.studio-filename-wrap input#csFileName {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.16s, background 0.16s;
+}
+.studio-filename-wrap input#csFileName:hover {
+  border-color: var(--border);
+}
+.studio-filename-wrap input#csFileName:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.studio-lang-wrap select#extLangSel {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  max-width: 148px;
+  cursor: pointer;
+}
+.studio-lang-wrap select#extLangSel option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.studio-slim-right .btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Slim Dropdown Menus (Trợ giúp AI & Công cụ) */
+.studio-dd-wrap {
+  position: relative;
+}
+.studio-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 248px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 95;
+}
+.studio-dd-menu.open { display: flex; }
+.studio-dd-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.studio-dd-item:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.studio-dd-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 6px;
+}
+.studio-dd-snip-row {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.studio-dd-snip-row select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+
+/* Optional 1-line Stdin Bar for C/C++/Java/SQL */
+.studio-stdin-slot:empty { display: none; }
+.studio-stdin-slot #extStdinWrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+/* IDE Body = Collapsible Slide-Out File Drawer + Full-Height Editor & Terminal */
+.studio-ide-body {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: calc(100vh - 156px);
+  position: relative;
+}
+.studio-file-drawer {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 156px);
+}
+.studio-file-drawer.open { display: flex; }
+
+.sfd-head {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sfd-tabs {
+  display: inline-flex;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.sfd-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sfd-tab.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.sfd-pane {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sfd-pane.active { display: flex; }
+.sfd-week-row select#csWeek,
+.sfd-foot-row select#csSubFolder {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.sfd-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.sfd-act-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sfd-act-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.sfd-file-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 2px;
+}
+.sfd-file-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sfd-file-item:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+.sfd-file-item.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.sfd-file-name {
+  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sfd-file-meta {
+  font-size: 0.68rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sfd-foot-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sfd-foot-row label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Full-Height IDE Editor + Output (75–80% Viewport) */
+.studio-ide-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#viewCode.studio-rebuilt #codeSplitWrap {
+  flex: 1;
+  min-height: calc(100vh - 156px);
+}
+#viewCode.studio-rebuilt .studio-split {
+  height: 100%;
+  min-height: calc(100vh - 160px);
+  gap: 12px;
+}
+#viewCode.studio-rebuilt .studio-split > .card-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border-radius: 16px;
+  gap: 10px;
+}
+#viewCode.studio-rebuilt .studio-split > .card-panel > h3 {
+  font-size: 0.84rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+#viewCode.studio-rebuilt .code-editor,
+#viewCode.studio-rebuilt .CodeMirror {
+  flex: 1;
+  min-height: calc(100vh - 235px) !important;
+  height: calc(100vh - 235px);
+}
+#viewCode.studio-rebuilt .console-out,
+#viewCode.studio-rebuilt .html-preview-frame {
+  flex: 1;
+  min-height: calc(100vh - 235px);
+  max-height: calc(100vh - 220px);
+}
+
+/* ---------- PART 3: STREAMLINED PRACTICE HUB (QUIZLET / STUDY4 / FCC) ---------- */
+#viewPractice.prac-rebuilt > .sec-head,
+#viewPractice.prac-rebuilt > #practiceSubtabs {
+  display: none !important;
+}
+.prac-clean-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.prac-clean-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.prac-ctab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.prac-ctab:hover { color: var(--ink); }
+.prac-ctab.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+/* Study4 3-Card Mode Lobby */
+.prac-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.prac-lobby-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s var(--ease-smooth), border-color 0.2s, box-shadow 0.2s;
+}
+.prac-lobby-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.prac-lobby-ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+.prac-lobby-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.prac-lobby-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+.prac-lobby-mini-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 8px;
+}
+.prac-lobby-mini-pickers select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.prac-lobby-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.81rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.prac-sub-backbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.prac-sub-backbar.show { display: flex; }
+
+/* Quizlet Minimalist Flashcards Layout */
+#pracPane_flashcards.fc-quizlet-mode .study-grid {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  gap: 16px;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:first-child {
+  width: 100%;
+  padding: 24px 26px;
+  border-radius: 22px;
+  gap: 16px;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:first-child > h3 {
+  display: none;
+}
+#pracPane_flashcards.fc-quizlet-mode .flashcard-stage {
+  min-height: 270px;
+  border-radius: 18px;
+  padding: 28px 26px;
+  font-size: 1.08rem;
+}
+.fc-top-prog {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fc-prog-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.fc-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  width: 0%;
+}
+#pracPane_flashcards.fc-quizlet-mode .study-grid > .card-panel:nth-child(2) {
+  width: 100%;
+  display: none;
+}
+#pracPane_flashcards.fc-quizlet-mode.fc-add-open .study-grid > .card-panel:nth-child(2) {
+  display: flex;
+}
+
+/* Unified Handbook (Cheat Sheet + Snippets) */
+.handbook-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.handbook-search {
+  flex: 1 1 260px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+.handbook-search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.handbook-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+.handbook-chips::-webkit-scrollbar { display: none; }
+.handbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (min-width: 1440px) {
+  .handbook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.handbook-grid .cheat-card {
+  padding: 18px;
+  border-radius: 18px;
+  gap: 10px;
+}
+.handbook-add-snip {
+  display: none;
+  margin-bottom: 16px;
+}
+.handbook-add-snip.open { display: block; }
+
+/* ---------- PART 4: CHAT-FIRST GIA SƯ AI (CHATGPT / CLAUDE / NOTEBOOKLM) ---------- */
+.ai-hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ai-hub-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ai-seg-btn:hover { color: var(--ink); }
+.ai-seg-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+.ai-hub-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-hub-pane { display: none; }
+.ai-hub-pane.active { display: block; }
+
+.ai-chat-shell {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  min-height: calc(100vh - 156px);
+}
+.ai-chat-stage-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.ai-hub-chat-mount {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chat Window styled cleanly when mounted in Chat-First AI Hub */
+#chatWindow.ai-hub-stage {
+  position: static !important;
+  width: 100% !important;
+  max-width: 860px !important;
+  height: calc(100vh - 156px) !important;
+  min-height: 540px;
+  max-height: none !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  background: var(--surface) !important;
+}
+#chatWindow.ai-hub-stage .chat-header {
+  display: none !important;
+}
+#chatWindow.ai-hub-stage .chat-mode-bar {
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+#chatWindow.ai-hub-stage .chat-chips {
+  display: none !important;
+}
+
+/* Empty Welcome Stage (ChatGPT / Claude centered cards) */
+.ai-welcome-stage {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px 20px;
+  gap: 10px;
+  overflow-y: auto;
+}
+#chatWindow.ai-hub-stage.ai-is-empty .ai-welcome-stage {
+  display: flex;
+}
+#chatWindow.ai-hub-stage.ai-is-empty .chat-messages {
+  display: none;
+}
+.ai-welcome-stage h2 {
+  margin: 6px 0 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ai-welcome-stage p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+.ai-suggest-grid {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ai-suggest-card {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+.ai-suggest-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+.ai-sg-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.ai-suggest-card strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.ai-suggest-card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Spacious Messages & Rounded Multiline Composer */
+#chatWindow.ai-hub-stage .chat-messages {
+  padding: 20px 24px;
+  gap: 14px;
+  background: var(--surface);
+}
+#chatWindow.ai-hub-stage .chat-msg {
+  max-width: 82%;
+  padding: 12px 16px;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  border-radius: 18px;
+}
+.chat-input-bar textarea#chatInput {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  resize: none;
+  min-height: 38px;
+  max-height: 128px;
+  outline: none;
+  overflow-y: auto;
+}
+.chat-input-bar textarea#chatInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+#chatWindow.ai-hub-stage .chat-input-bar {
+  padding: 12px 16px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  gap: 8px;
+  align-items: flex-end;
+}
+#chatWindow.ai-hub-stage .chat-send-btn {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 0.84rem;
+}
+
+/* AI History Slide-out Drawer */
+.ai-history-drawer {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 156px);
+}
+.ai-history-drawer.open { display: flex; }
+.ai-hist-head {
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+.ai-hist-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-hist-item {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ai-hist-item strong {
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-hist-item small { font-size: 0.7rem; color: var(--muted); }
+.ai-hist-foot {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Simplified Prompt Tab Advanced <details> */
+.prompt-adv-details {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.prompt-adv-details > summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+}
+.prompt-adv-details > summary::-webkit-details-marker { display: none; }
+.prompt-adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS (1440px · 1280px · 768px) ---------- */
+@media (max-width: 1120px) {
+  .prac-lobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .studio-slim-bar { flex-wrap: wrap; }
+  .studio-file-drawer.open {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 45;
+    box-shadow: var(--shadow);
+  }
+  .ai-history-drawer.open {
+    position: fixed;
+    right: 12px;
+    top: 68px;
+    bottom: 16px;
+    z-index: 120;
+    max-height: none;
+    box-shadow: var(--shadow);
+  }
+  #viewCode.studio-rebuilt .studio-split { grid-template-columns: 1fr; }
+  #viewCode.studio-rebuilt .code-editor,
+  #viewCode.studio-rebuilt .CodeMirror,
+  #viewCode.studio-rebuilt .console-out {
+    min-height: 300px !important;
+    height: 300px;
+  }
+}
+@media (max-width: 780px) {
+  .tb-brand-sub { display: none; }
+  .prac-lobby-grid { grid-template-columns: 1fr; }
+  .handbook-grid { grid-template-columns: 1fr; }
+  .ai-suggest-grid { grid-template-columns: 1fr; }
+  .prac-clean-tabs { width: 100%; overflow-x: auto; }
+  .ai-hub-seg { width: 100%; justify-content: space-between; }
+  .ai-seg-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.8rem; }
+}
+  </style>
 </head>
 <body data-view="catalog" class="rp-collapsed">
   <div class="app" id="appShell">
@@ -3683,9 +4765,29 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
         <button type="button" class="tb-icon-btn" id="btnToggleLeftSidebar" onclick="toggleLeftSidebar()" title="Thu gọn / Mở rộng menu trái (Ctrl + B)" aria-label="Thu gọn hoặc mở rộng menu trái">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <button type="button" class="tb-brand-btn" onclick="switchView('catalog')" title="Về Trang chủ & Bài học">
-          <span class="tb-brand-logo">PY</span>
-          <span class="tb-brand-title">Python Journey</span>
+        <button type="button" class="tb-brand-btn" onclick="switchView('catalog')" title="Về Trang chủ &amp; Bài học — B-Tech Hub">
+          <span class="tb-brand-svg" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="btechTopGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--primary)"/>
+                  <stop offset="100%" stop-color="var(--primary-2)"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#btechTopGrad)"/>
+              <rect x="3" y="3" width="58" height="58" rx="15" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="var(--primary-fg)"/>
+              <path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="var(--primary-fg)"/>
+              <path d="M15.6 41.8L27.8 29.8H32.6" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="35.8" cy="29.8" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+              <path d="M15.2 48.0L25.0 38.4H29.4" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32.6" cy="38.4" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+            </svg>
+          </span>
+          <span class="tb-brand-stack">
+            <span class="tb-brand-title">Python Journey</span>
+            <span class="tb-brand-sub">B-Tech Hub</span>
+          </span>
         </button>
       </div>
 
@@ -3940,7 +5042,7 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
           <div class="btn-bar" style="grid-column: 1 / -1">
             <button type="button" class="btn btn-lg" onclick="scanDriveWeekFiles()">↻ Quét file Drive</button>
             <button type="button" class="btn btn-lg" onclick="openSelectedDriveFile()">📖 Đọc file vào Editor</button>
-            <button type="button" class="btn btn-primary btn-lg" id="btnSaveDrive" onclick="saveEditorToDrive()">💾 Lưu thẳng lên Drive</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btnSaveDrive" onclick="saveEditorToDrive()" title="Lưu lên Google Drive (Ctrl + S)">💾 Lưu Drive</button>
             <button type="button" class="btn btn-lg" onclick="sendCodeToPrompt()">✦ Đẩy sang Tạo Prompt AI</button>
           </div>
         </div>
@@ -3971,72 +5073,113 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
         </div>
       </section>
 
-      <!-- VIEW 4 (ĐỢT 2): TỰ TẠO PROMPT HỎI AI -->
+      <!-- VIEW 4: GIA SƯ AI (CHAT-FIRST CHATGPT/CLAUDE + TAB PHỤ TẠO PROMPT COPY 0Đ) -->
       <section id="viewPrompt" class="view">
-        <div class="sec-head" style="margin-bottom:14px">
-          <h2>Trình tạo Prompt hỏi AI (Copy 1 chạm — 0đ phí API)</h2>
-          <button class="pill-btn" onclick="switchView('catalog')">← Quay lại Danh mục</button>
+        <div class="ai-hub-topbar">
+          <div class="ai-hub-seg" role="tablist" aria-label="Chế độ Gia sư AI">
+            <button type="button" class="ai-seg-btn active" id="aiSegChat" data-aimode="chat" onclick="switchAiHubMode('chat')" role="tab">💬 Hỏi đáp trực tiếp</button>
+            <button type="button" class="ai-seg-btn" id="aiSegPrompt" data-aimode="prompt" onclick="switchAiHubMode('prompt')" role="tab">📋 Tạo Prompt (Copy 0đ)</button>
+          </div>
+          <div class="ai-hub-top-actions" id="aiHubChatActions">
+            <button type="button" class="btn" id="btnToggleAiHistory" onclick="toggleAiHistoryDrawer()" title="Mở danh sách cuộc trò chuyện đã lưu">📜 Lịch sử chat</button>
+            <button type="button" class="btn" onclick="startNewAiChatFromHub()" title="Bắt đầu cuộc trò chuyện mới">＋ Cuộc trò chuyện mới</button>
+          </div>
         </div>
 
-        <div class="prompt-layout">
-          <div class="card-panel">
-            <h3><span>1. Cấu hình câu hỏi</span></h3>
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="prWeek">Ngữ cảnh tuần học</label>
-                <select id="prWeek" onchange="buildAiPrompt()"></select>
-              </div>
-              <div class="form-field">
-                <label for="prGoal">Mục tiêu nhờ AI</label>
-                <select id="prGoal" onchange="buildAiPrompt()">
-                  <option value="explain">Giải thích từng dòng code</option>
-                  <option value="debug">Tìm &amp; sửa lỗi (Debug + Traceback)</option>
-                  <option value="pytest">Viết bộ test Pytest (Normal/Edge/Invalid)</option>
-                  <option value="review">Review &amp; tối ưu Clean Code</option>
-                  <option value="hint">Gợi ý hướng làm (không giải hộ)</option>
-                  <option value="quiz">Tạo 10 câu trắc nghiệm ôn tập</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="prStyle">Mức độ trả lời</label>
-                <select id="prStyle" onchange="buildAiPrompt()">
-                  <option value="ngắn gọn, đi thẳng trọng tâm">Ngắn gọn, đi thẳng trọng tâm</option>
-                  <option value="chi tiết từng bước dễ hiểu">Chi tiết từng bước dễ hiểu</option>
-                  <option value="kèm bảng so sánh & ví dụ chạy thử">Kèm bảng so sánh &amp; ví dụ</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="prFile">Tên file (tùy chọn)</label>
-                <input id="prFile" type="text" placeholder="VD: ex04_regex_mini_lab.py" oninput="buildAiPrompt()">
-              </div>
+        <!-- CHẾ ĐỘ 1 (MẶC ĐỊNH): HỎI ĐÁP TRỰC TIẾP CĂN GIỮA KIỂU CHATGPT / CLAUDE -->
+        <div id="aiModeChat" class="ai-hub-pane active">
+          <div class="ai-chat-shell">
+            <div class="ai-chat-stage-wrap">
+              <div id="aiHubChatMount" class="ai-hub-chat-mount"></div>
             </div>
-
-            <div class="form-field">
-              <label for="prCode">Đoạn code Python liên quan (tùy chọn)</label>
-              <textarea id="prCode" placeholder="Dán đoạn code bạn đang làm vào đây..." oninput="buildAiPrompt()"></textarea>
-            </div>
-
-            <div class="form-field">
-              <label for="prError">Thông báo lỗi / Yêu cầu cụ thể (tùy chọn)</label>
-              <textarea id="prError" style="min-height:68px" placeholder="VD: AssertionError khi nhập chuỗi rỗng, hoặc muốn giữ nguyên hàm cũ..." oninput="buildAiPrompt()"></textarea>
-            </div>
-
-            <div class="btn-bar">
-              <button type="button" class="btn btn-lg" onclick="fillPromptSample()">Nạp ví dụ mẫu</button>
-              <button type="button" class="btn btn-lg" onclick="clearPromptForm()">Xóa ô nhập</button>
-            </div>
+            <!-- Ngăn trượt Lịch sử trò chuyện (mặc định đóng) -->
+            <aside class="ai-history-drawer" id="aiHistoryDrawer" aria-label="Lịch sử cuộc trò chuyện AI">
+              <div class="ai-hist-head">
+                <strong>📜 Lịch sử trò chuyện</strong>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="btn" onclick="saveCurrentChatToSheet()" title="Lưu phiên hiện tại">💾 Lưu</button>
+                  <button type="button" class="sb-collapse-btn" onclick="toggleAiHistoryDrawer(false)" title="Đóng">✕</button>
+                </div>
+              </div>
+              <div id="aiHubHistoryList" class="ai-hist-list">
+                <div class="state-box" style="padding:14px;font-size:0.78rem">Bấm Làm mới hoặc Lưu phiên để đồng bộ lịch sử trò chuyện từ Google Sheets.</div>
+              </div>
+              <div class="ai-hist-foot">
+                <button type="button" class="btn" style="width:100%" onclick="refreshAiHubHistory()">↻ Tải lịch sử từ Sheets</button>
+              </div>
+            </aside>
           </div>
+        </div>
 
-          <div class="card-panel">
-            <h3>
-              <span>2. Prompt chuẩn sẵn sàng dán cho AI</span>
-              <span id="prCharCount" style="font-size:0.73rem;color:var(--muted);font-family:var(--mono)">0 ký tự</span>
-            </h3>
-            <div id="promptPreview" class="prompt-preview"></div>
-            <div class="btn-bar">
-              <button type="button" class="btn btn-primary btn-lg" onclick="copyAiPrompt()">Sao chép Prompt</button>
-              <a class="btn btn-lg" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini ↗</a>
-              <a class="btn btn-lg" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT ↗</a>
+        <!-- CHẾ ĐỘ 2 (TAB PHỤ): TẠO PROMPT COPY 0Đ (CHỈ 3 TRƯỜNG CHÍNH + TÙY CHỌN NÂNG CAO GẬP GỌN) -->
+        <div id="aiModePrompt" class="ai-hub-pane">
+          <div class="prompt-layout">
+            <div class="card-panel">
+              <h3><span>1. Nhập nhanh yêu cầu</span></h3>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="prWeek">Ngữ cảnh tuần học</label>
+                  <select id="prWeek" onchange="buildAiPrompt()"></select>
+                </div>
+                <div class="form-field">
+                  <label for="prGoal">Mục tiêu nhờ AI</label>
+                  <select id="prGoal" onchange="buildAiPrompt()">
+                    <option value="explain">Giải thích từng dòng code</option>
+                    <option value="debug">Tìm &amp; sửa lỗi (Debug + Traceback)</option>
+                    <option value="pytest">Viết bộ test Pytest (Normal/Edge/Invalid)</option>
+                    <option value="review">Review &amp; tối ưu Clean Code</option>
+                    <option value="hint">Gợi ý hướng làm (không giải hộ)</option>
+                    <option value="quiz">Tạo 10 câu trắc nghiệm ôn tập</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="prCode">Đoạn code Python liên quan</label>
+                <textarea id="prCode" style="min-height:130px" placeholder="Dán đoạn code bạn đang làm vào đây..." oninput="buildAiPrompt()"></textarea>
+              </div>
+
+              <details class="prompt-adv-details" id="promptAdvDetails">
+                <summary>▸ Tùy chọn nâng cao (Mức độ trả lời · Tên file · Thông báo lỗi)</summary>
+                <div class="prompt-adv-body">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="prStyle">Mức độ trả lời</label>
+                      <select id="prStyle" onchange="buildAiPrompt()">
+                        <option value="ngắn gọn, đi thẳng trọng tâm">Ngắn gọn, đi thẳng trọng tâm</option>
+                        <option value="chi tiết từng bước dễ hiểu">Chi tiết từng bước dễ hiểu</option>
+                        <option value="kèm bảng so sánh & ví dụ chạy thử">Kèm bảng so sánh &amp; ví dụ</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="prFile">Tên file (tùy chọn)</label>
+                      <input id="prFile" type="text" placeholder="VD: ex04_regex_mini_lab.py" oninput="buildAiPrompt()">
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="prError">Thông báo lỗi / Yêu cầu cụ thể (tùy chọn)</label>
+                    <textarea id="prError" style="min-height:68px" placeholder="VD: AssertionError khi nhập chuỗi rỗng, hoặc muốn giữ nguyên hàm cũ..." oninput="buildAiPrompt()"></textarea>
+                  </div>
+                </div>
+              </details>
+
+              <div class="btn-bar">
+                <button type="button" class="btn btn-lg" onclick="fillPromptSample()">Nạp ví dụ mẫu</button>
+                <button type="button" class="btn btn-lg" onclick="clearPromptForm()">Xóa ô nhập</button>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h3>
+                <span>2. Prompt sẵn sàng sao chép</span>
+                <span id="prCharCount" style="font-size:0.73rem;color:var(--muted);font-family:var(--mono)">0 ký tự</span>
+              </h3>
+              <div id="promptPreview" class="prompt-preview"></div>
+              <div class="btn-bar">
+                <button type="button" class="btn btn-primary btn-lg" onclick="copyAiPrompt()">📋 Sao chép Prompt</button>
+                <a class="btn btn-lg" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini ↗</a>
+                <a class="btn btn-lg" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -4172,7 +5315,25 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
       <footer class="author-credit-section" id="authorCreditSection" aria-label="Thông tin Credit và kênh kết nối tác giả">
         <div class="credit-inner">
           <div class="credit-bio">
-            <div class="credit-avatar">PY</div>
+            <div class="btech-wordmark" aria-label="B-Tech Hub">
+              <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="btechFootGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--primary)"/>
+                    <stop offset="100%" stop-color="var(--primary-2)"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#btechFootGrad)"/>
+                <rect x="3" y="3" width="58" height="58" rx="15" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                <path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="var(--primary-fg)"/>
+                <path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="var(--primary-fg)"/>
+                <path d="M15.6 41.8L27.8 29.8H32.6" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="35.8" cy="29.8" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+                <path d="M15.2 48.0L25.0 38.4H29.4" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32.6" cy="38.4" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+              </svg>
+              <span class="btech-wm-text"><span class="btech-wm-b">B-</span><span class="btech-wm-tech">Tech Hub</span></span>
+            </div>
             <div>
               <strong>Python Journey 2026 · Học lập trình Python qua thực hành</strong>
               <p>Thực hiện bởi <strong>Trần Ngọc Bảo</strong> · Đồng bộ trực tiếp Google Drive &amp; Apps Script · Mã nguồn mở học tập.</p>
@@ -4180,7 +5341,7 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
           </div>
           <div class="credit-channels" id="authorCreditChannels"></div>
           <div class="credit-foot-row">
-            <span>© 2026 Trần Ngọc Bảo · Python Journey Single Control Center</span>
+            <span>© 2026 Trần Ngọc Bảo · B-Tech Hub · Python Journey Control Center</span>
             <button type="button" class="credit-edit-btn" onclick="openCreditLinkEditor()">✏ Điền / sửa link của tôi</button>
           </div>
         </div>
@@ -4240,9 +5401,26 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
           <section class="chat-window docked-copilot" id="chatWindow" aria-label="AI Copilot Trợ lý Python Journey">
             <div class="chat-header">
               <div class="chat-title-wrap">
-                <div class="chat-avatar">✦</div>
+                <div class="chat-avatar chat-btech-avatar" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="btechAiGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="var(--primary)"/>
+                        <stop offset="100%" stop-color="var(--primary-2)"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#btechAiGrad)"/>
+                    <path d="M21 15H39.5C46.5 15 50.2 19 49.0 24.6C48.4 27.8 46.2 30.0 43.4 31.1C47.5 32.3 50.1 36.1 48.8 41.7C47.4 47.4 42.8 50.5 35.8 50.5H15.0L20.0 43.8H35.6C39.2 43.8 41.1 42.2 41.6 39.8C42.0 37.3 40.3 35.8 36.8 35.8H36.2V29.8H37.6C40.4 29.8 41.9 28.5 42.3 26.2C42.6 24.1 41.2 22.4 38.0 22.4H24.4L21 15Z" fill="var(--primary-fg)"/>
+                    <path d="M21.4 24.0H27.4L22.5 34.2L16.5 36.4L21.4 24.0Z" fill="var(--primary-fg)"/>
+                    <path d="M15.8 41.4L27.4 30.0H32.0" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="35.0" cy="30.0" r="2.9" stroke="var(--primary-fg)" stroke-width="2.2"/>
+                    <path d="M15.4 47.4L24.8 38.2H28.8" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="31.8" cy="38.2" r="2.9" stroke="var(--primary-fg)" stroke-width="2.2"/>
+                    <path d="M52 7L53.6 11.4L58 13L53.6 14.6L52 19L50.4 14.6L46 13L50.4 11.4L52 7Z" fill="var(--primary-fg)"/>
+                  </svg>
+                </div>
                 <div style="min-width:0">
-                  <strong>AI Copilot · Python</strong>
+                  <strong>Gia sư AI · B-Tech Hub</strong>
                   <small id="chatHeaderSub">Gemini AI Studio · Nhớ 8 lượt</small>
                 </div>
               </div>
@@ -4261,6 +5439,49 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
               </select>
             </div>
 
+            <!-- Khung chào mừng trống (hiện khi Chat-First rỗng tin nhắn) -->
+            <div class="ai-welcome-stage" id="aiWelcomeStage">
+              <div class="ai-welcome-badge" aria-hidden="true">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="btechWelcomeGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="var(--primary)"/>
+                      <stop offset="100%" stop-color="var(--primary-2)"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#btechWelcomeGrad)"/>
+                  <rect x="3" y="3" width="58" height="58" rx="17" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                  <path d="M21 15H39.5C46.5 15 50.2 19 49.0 24.6C48.4 27.8 46.2 30.0 43.4 31.1C47.5 32.3 50.1 36.1 48.8 41.7C47.4 47.4 42.8 50.5 35.8 50.5H15.0L20.0 43.8H35.6C39.2 43.8 41.1 42.2 41.6 39.8C42.0 37.3 40.3 35.8 36.8 35.8H36.2V29.8H37.6C40.4 29.8 41.9 28.5 42.3 26.2C42.6 24.1 41.2 22.4 38.0 22.4H24.4L21 15Z" fill="var(--primary-fg)"/>
+                  <path d="M21.4 24.0H27.4L22.5 34.2L16.5 36.4L21.4 24.0Z" fill="var(--primary-fg)"/>
+                  <path d="M15.8 41.4L27.4 30.0H32.0" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="35.0" cy="30.0" r="2.9" stroke="var(--primary-fg)" stroke-width="2.2"/>
+                  <path d="M15.4 47.4L24.8 38.2H28.8" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="31.8" cy="38.2" r="2.9" stroke="var(--primary-fg)" stroke-width="2.2"/>
+                  <path d="M52 7L53.6 11.4L58 13L53.6 14.6L52 19L50.4 14.6L46 13L50.4 11.4L52 7Z" fill="var(--primary-fg)"/>
+                </svg>
+              </div>
+              <h2>Chào bạn! Mình là Gia sư AI Python</h2>
+              <p>Hỏi bất kỳ bài tập tuần 01–15, dán ảnh chụp lỗi (<code>Ctrl+V</code>) hoặc chọn nhanh 1 gợi ý bên dưới.</p>
+              <div class="ai-suggest-grid">
+                <button type="button" class="ai-suggest-card" onclick="sendAiStarter('explain')">
+                  <span class="ai-sg-ic">📘</span>
+                  <div><strong>Giải thích bài tuần này</strong><small>Tóm gọn khái niệm trọng tâm kèm ví dụ dễ hiểu</small></div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="sendAiStarter('debug')">
+                  <span class="ai-sg-ic">🔧</span>
+                  <div><strong>Tìm &amp; sửa lỗi code</strong><small>Phân tích Traceback, giải thích nguyên nhân &amp; cách sửa</small></div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="sendAiStarter('quiz5')">
+                  <span class="ai-sg-ic">✅</span>
+                  <div><strong>Tạo 5 câu hỏi kiểm tra</strong><small>Ôn tập nhanh lý thuyết &amp; đọc hiểu đoạn mã tuần học</small></div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="sendAiStarter('hint')">
+                  <span class="ai-sg-ic">💡</span>
+                  <div><strong>Gợi ý hướng làm bài</strong><small>Chỉ dẫn tư duy từng bước (không giải hộ ngay)</small></div>
+                </button>
+              </div>
+            </div>
+
             <div class="chat-messages" id="chatMessages"></div>
 
             <div class="chat-chips">
@@ -4272,7 +5493,7 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
             </div>
 
             <form class="chat-input-bar" onsubmit="event.preventDefault(); sendChatFromInput();">
-              <input id="chatInput" type="text" placeholder="Hỏi Python, debug tuần 01–15, pytest..." autocomplete="off">
+              <textarea id="chatInput" rows="1" placeholder="Hỏi Python, dán ảnh chụp lỗi (Ctrl+V)... Enter gửi · Shift+Enter xuống dòng" autocomplete="off" onkeydown="onChatComposerKeydown(event)" oninput="autoResizeChatComposer(this)"></textarea>
               <button type="submit" class="chat-send-btn" id="chatSendBtn">Gửi</button>
             </form>
           </section>
@@ -4502,6 +5723,27 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
         <button type="button" class="chat-icon-btn" onclick="closeAdminModal()" title="Đóng">✕</button>
       </div>
       <div class="modal-body">
+        <div class="admin-brand-strip">
+          <div class="btech-wordmark btech-wordmark-sm" aria-label="B-Tech Hub">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="btechAdminGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--primary)"/>
+                  <stop offset="100%" stop-color="var(--primary-2)"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#btechAdminGrad)"/>
+              <path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="var(--primary-fg)"/>
+              <path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="var(--primary-fg)"/>
+              <path d="M15.6 41.8L27.8 29.8H32.6" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="35.8" cy="29.8" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+              <path d="M15.2 48.0L25.0 38.4H29.4" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32.6" cy="38.4" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>
+            </svg>
+            <span class="btech-wm-text"><span class="btech-wm-b">B-</span><span class="btech-wm-tech">Tech Hub</span></span>
+          </div>
+          <span class="badge-chip">Python Journey 2026</span>
+        </div>
         <div id="adminNotice" class="status-banner"></div>
 
         <form id="adminLoginForm" onsubmit="event.preventDefault(); submitAdminLogin();" style="display:flex;flex-direction:column;gap:12px">
@@ -4864,6 +6106,7 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
     }
 
     function applyTheme(name) {
+      document.documentElement.classList.add('pyj-theme-snap');
       const t = getThemeObject(name);
       const root = document.documentElement.style;
       root.setProperty('--bg', t.bg);
@@ -4898,6 +6141,12 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
       if (themeSelEl && themeSelEl.value !== name) themeSelEl.value = name;
       document.getElementById('customThemeBox').classList.toggle('show', name === 'My Custom Theme');
       safeLocalSet('pyj_cc_theme', name);
+      if (typeof window.updateBTechFavicon === 'function') {
+        try { window.updateBTechFavicon(t); } catch (_e) {}
+      }
+      PYJ.emit('themeApplied', { name: name, theme: t });
+      void document.documentElement.offsetHeight;
+      requestAnimationFrame(() => document.documentElement.classList.remove('pyj-theme-snap'));
     }
 
     function syncCustomInputs() {
@@ -5345,7 +6594,8 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
         { title: 'Chuyển sang Danh mục tuần', tag: 'VIEW', run: () => switchView('catalog', true) },
         { title: 'Chuyển sang Evidence Desk', tag: 'VIEW', run: () => switchView('evidence', true) },
         { title: 'Mở Code Studio (Chạy Python & HTML)', tag: 'CODE', run: () => switchView('code', true) },
-        { title: 'Mở Trình tạo Prompt hỏi AI', tag: 'AI', run: () => switchView('prompt', true) },
+        { title: 'Mở Gia sư AI — Hỏi đáp trực tiếp', tag: 'AI', run: () => { switchView('prompt', true); if (typeof switchAiHubMode === 'function') switchAiHubMode('chat'); } },
+        { title: 'Mở Trình tạo Prompt hỏi AI (Copy 0đ)', tag: 'AI', run: () => { switchView('prompt', true); if (typeof switchAiHubMode === 'function') switchAiHubMode('prompt'); } },
         { title: 'Mở Báo cáo & Xuất (Sheets · Excel · CSV · JSON)', tag: 'REPORT', run: () => switchView('report', true) },
         { title: 'Mở Liên hệ Gmail (Gửi email trực tiếp)', tag: 'MAIL', run: () => switchView('contact', true) },
         { title: 'Mở Trắc nghiệm kiểm tra bài học tuần', tag: 'QUIZ', run: () => openQuizModal() },
@@ -5445,6 +6695,7 @@ body:not(.rp-collapsed):not(.zen-mode) .elevator-dock { right: calc(var(--ws-rp-
       if (sel) sel.value = weekNum;
       buildAiPrompt();
       switchView('prompt', true);
+      if (typeof switchAiHubMode === 'function') switchAiHubMode('prompt');
     }
 
     function buildAiPrompt() {
@@ -5597,6 +6848,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       document.getElementById('prCode').value = document.getElementById('codeEditor').value;
       buildAiPrompt();
       switchView('prompt', true);
+      if (typeof switchAiHubMode === 'function') switchAiHubMode('prompt');
       showToast('Đã chuyển code sang Trình tạo Prompt AI');
     }
 
@@ -5672,15 +6924,18 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
           driveFileCache = files || [];
           if (!driveFileCache.length) {
             sel.innerHTML = '<option value="">(Chưa có file code trong tuần này)</option>';
+            PYJ.emit('driveFilesScanned', { weekNum: weekNum, files: [] });
             return;
           }
           sel.innerHTML = driveFileCache
             .map((f) => `<option value="${esc(f.id)}">${esc(f.folder)} / ${esc(f.name)} (${esc(f.updatedAt)})</option>`)
             .join('');
+          PYJ.emit('driveFilesScanned', { weekNum: weekNum, files: driveFileCache });
           showToast(`Tìm thấy ${driveFileCache.length} file trong Week ${weekNum}`);
         })
         .withFailureHandler((err) => {
           sel.innerHTML = '<option value="">Lỗi quét file Drive</option>';
+          PYJ.emit('driveFilesScanned', { weekNum: weekNum, files: [], error: err && err.message ? err.message : String(err) });
           showToast('Lỗi: ' + (err && err.message ? err.message : err));
         })
         .listWeekCodeFiles(weekNum);
@@ -5733,13 +6988,13 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       google.script.run
         .withSuccessHandler((res) => {
           btn.disabled = false;
-          btn.textContent = '💾 Lưu thẳng lên Drive';
+          btn.textContent = '💾 Lưu Drive';
           showToast(`${res.action === 'updated' ? 'Đã cập nhật' : 'Đã tạo mới'} ${res.name} trên Drive!`);
           scanDriveWeekFiles();
         })
         .withFailureHandler((err) => {
           btn.disabled = false;
-          btn.textContent = '💾 Lưu thẳng lên Drive';
+          btn.textContent = '💾 Lưu Drive';
           if (handleAdminErrorIfNeeded(err)) return;
           showToast('Lỗi lưu Drive: ' + (err && err.message ? err.message : err));
         })
@@ -5976,10 +7231,25 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
     function sendChatFromInput() {
       const inp = document.getElementById('chatInput');
+      if (!inp) return;
       const text = inp.value.trim();
-      if (!text) return;
+      if (!text && !(typeof window.pyjHasPendingVisionImage === 'function' && window.pyjHasPendingVisionImage())) return;
       inp.value = '';
+      if (inp.tagName === 'TEXTAREA') inp.style.height = 'auto';
       dispatchChatMessage(text);
+    }
+
+    function onChatComposerKeydown(ev) {
+      if (ev && ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        sendChatFromInput();
+      }
+    }
+
+    function autoResizeChatComposer(el) {
+      if (!el || el.tagName !== 'TEXTAREA') return;
+      el.style.height = 'auto';
+      el.style.height = Math.min(128, Math.max(38, el.scrollHeight)) + 'px';
     }
 
     function sendQuickChat(text) {
@@ -9951,8 +11221,20 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       '<div class="portfolio-hero">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
           '<div>' +
-            '<div style="font-size:0.76rem;font-weight:800;letter-spacing:0.1em;opacity:0.9">PORTFOLIO · PYTHON DEVELOPER LEARNER</div>' +
-            '<h1 style="margin:8px 0 6px;font-size:1.9rem">Trần Ngọc Bảo — Python Journey 2026</h1>' +
+            '<div class="btech-wordmark btech-wordmark-hero" aria-label="B-Tech Hub">' +
+              '<svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                '<rect x="2" y="2" width="60" height="60" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>' +
+                '<path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="var(--primary-fg)"/>' +
+                '<path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="var(--primary-fg)"/>' +
+                '<path d="M15.6 41.8L27.8 29.8H32.6" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="35.8" cy="29.8" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>' +
+                '<path d="M15.2 48.0L25.0 38.4H29.4" stroke="var(--primary-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<circle cx="32.6" cy="38.4" r="3.1" stroke="var(--primary-fg)" stroke-width="2.3"/>' +
+              '</svg>' +
+              '<span class="btech-wm-text"><span class="btech-wm-b">B-</span><span class="btech-wm-tech">Tech Hub</span></span>' +
+              '<span class="btech-hero-sep">· PORTFOLIO</span>' +
+            '</div>' +
+            '<h1 style="margin:10px 0 6px;font-size:1.9rem">Trần Ngọc Bảo — Python Journey 2026</h1>' +
             '<p style="margin:0;opacity:0.92;max-width:700px">Hồ sơ năng lực lập trình Python 3.12+ (15 tuần thực hành có kiểm thử tự động Pytest/AutoGrade) kết hợp Web App Single Control Center trên Google Apps Script.</p>' +
           '</div>' +
           '<button type="button" class="hero-cta" onclick="togglePortfolioMode(false)">✕ Thoát Portfolio</button>' +
@@ -11639,7 +12921,12 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         box.innerHTML = '';
         chatHistory.forEach((m) => appendChatMsg(m.role === 'user' ? 'user' : 'bot', m.text));
       }
-      toggleChatBot(true);
+      if (document.body.dataset.view === 'prompt') {
+        if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+        if (typeof window.toggleAiHistoryDrawer === 'function') window.toggleAiHistoryDrawer(false);
+      } else {
+        toggleChatBot(true);
+      }
       showToast('Đã mở lại phiên: ' + found.title);
     } catch (_e) { showToast('Không đọc được dữ liệu phiên chat này'); }
   };
@@ -11682,6 +12969,10 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     };
     reader.readAsDataURL(file);
   }
+
+  window.pyjHasPendingVisionImage = function () {
+    return Boolean(pendingImage && pendingImage.base64);
+  };
 
   window.clearPendingChatImage = function () {
     pendingImage = null;
@@ -14058,14 +15349,17 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
   window.openCorePracticeHub = function () {
     switchView('practice');
-    if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('cheat');
+    if (typeof window.switchCleanPracticeTab === 'function') {
+      window.switchCleanPracticeTab('exam_hub');
+    } else if (typeof switchPracticeSubtab === 'function') {
+      switchPracticeSubtab('cheat');
+    }
   };
 
   window.openCoreAiHub = function () {
-    openRightPanelTab('copilot', true);
-    if (document.body.dataset.view !== 'prompt' && document.body.dataset.view !== 'ailab') {
-      switchView('prompt');
-    }
+    toggleRightPanel(false);
+    switchView('prompt');
+    if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
   };
 
   // --- Single Smart Search Input (Top Bar) ---
@@ -14088,6 +15382,15 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
   };
 
   window.toggleAiTutorPanel = function () {
+    // Nếu đang ở màn Gia sư AI (Chat-First) thì KHÔNG mở trùng panel AI thứ 2 bên phải
+    if (document.body.dataset.view === 'prompt') {
+      toggleRightPanel(false);
+      if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+      const inp = document.getElementById('chatInput');
+      if (inp) inp.focus();
+      return;
+    }
+    if (typeof window.mountChatWindowInSlot === 'function') window.mountChatWindowInSlot('right');
     const openNow = !document.body.classList.contains('rp-collapsed');
     const copilotActive = document.getElementById('rpPane_copilot') && document.getElementById('rpPane_copilot').classList.contains('active');
     if (openNow && copilotActive) {
@@ -14099,6 +15402,16 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
   window.openRightPanelTab = function (tabKey, ensureOpen) {
     const key = (tabKey === 'copilot' || tabKey === 'quick') ? tabKey : 'progress';
+    // Nếu đang ở tab Gia sư AI và gọi mở copilot thì đưa về khung Chat-First chính thay vì nhân đôi
+    if (key === 'copilot' && document.body.dataset.view === 'prompt') {
+      toggleRightPanel(false);
+      if (typeof window.switchAiHubMode === 'function') window.switchAiHubMode('chat');
+      setTimeout(() => { const inp = document.getElementById('chatInput'); if (inp) inp.focus(); }, 90);
+      return;
+    }
+    if (key === 'copilot' && typeof window.mountChatWindowInSlot === 'function') {
+      window.mountChatWindowInSlot('right');
+    }
     document.querySelectorAll('#rightPanel .rp-tab').forEach((t) => {
       t.classList.toggle('active', t.dataset.rptab === key);
     });
@@ -14569,12 +15882,19 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     const name = (ev && ev.name) || 'catalog';
     document.body.dataset.view = name;
     highlightCoreNav(name);
-    // Auto-collapse sidebar into slim icon rail on Code Studio or phone so editor has full room
+    // Tự động đóng Right Panel khi sang Gia sư AI (tránh 2 khung AI trùng nhau) hoặc Code Studio
     if (name === 'code') {
       toggleLeftSidebar(false, true);
       toggleRightPanel(false);
-    } else if (isPhoneScreen()) {
-      toggleLeftSidebar(false, true);
+    } else if (name === 'prompt' || name === 'ailab') {
+      toggleRightPanel(false);
+      if (name === 'prompt' && typeof window.mountChatWindowInSlot === 'function') {
+        window.mountChatWindowInSlot('hub');
+      }
+      if (isPhoneScreen()) toggleLeftSidebar(false, true);
+    } else {
+      if (typeof window.mountChatWindowInSlot === 'function') window.mountChatWindowInSlot('right');
+      if (isPhoneScreen()) toggleLeftSidebar(false, true);
     }
   });
 
@@ -14868,6 +16188,912 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
       { title: 'Chuyển nhanh sang Chế độ Học tập Gọn nhẹ (Mặc định)', tag: 'LITE', run: () => applyFeaturePreset('lite') },
       { title: 'Chuyển nhanh sang Chế độ Đầy đủ Pro (Bật tất cả 80+ tính năng)', tag: 'PRO', run: () => applyFeaturePreset('pro') }
     ];
+  });
+})();
+  </script>
+  <script id="pyj-mod-zz_brand_screens">
+// =============================================================================
+// B-TECH HUB BRAND FAVICON + STREAMLINED CODE STUDIO, PRACTICE & CHAT-FIRST AI
+// Chạy sau toàn bộ module m1/m2/z1/z2 để tái cấu trúc gọn đẹp mà không mất 1 tính năng nào
+// =============================================================================
+(function () {
+  const GH_OWNER = 'BariOxit1999';
+  const GH_REPO = 'du-an-python-2026';
+
+  // ===========================================================================
+  // PART 1: DYNAMIC THEME-ADAPTIVE B-TECH HUB FAVICON
+  // ===========================================================================
+  window.updateBTechFavicon = function (themeObj) {
+    try {
+      const link = document.getElementById('pyjDynamicFavicon');
+      if (!link) return;
+      const cs = getComputedStyle(document.documentElement);
+      const p1 = (themeObj && themeObj.primary) || cs.getPropertyValue('--primary').trim() || '#6c47ff';
+      const p2 = (themeObj && themeObj.primary_2) || cs.getPropertyValue('--primary-2').trim() || '#8b6dff';
+      const fg = (themeObj && themeObj.primary_fg) || cs.getPropertyValue('--primary-fg').trim() || '#ffffff';
+
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">' +
+          '<defs><linearGradient id="g" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">' +
+            '<stop offset="0%" stop-color="' + p1 + '"/>' +
+            '<stop offset="100%" stop-color="' + p2 + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>' +
+          '<path d="M21 14H40.5C47.8 14 51.8 18.2 50.6 24.1C49.9 27.6 47.6 29.9 44.6 31.1C49.0 32.4 51.8 36.4 50.4 42.3C48.9 48.2 44.0 51.5 36.5 51.5H14.5L19.8 44.3H36.3C40.1 44.3 42.2 42.6 42.7 40.0C43.2 37.4 41.3 35.8 37.6 35.8H37.0V29.6H38.5C41.5 29.6 43.1 28.2 43.5 25.8C43.9 23.5 42.3 21.8 39.0 21.8H24.6L21 14Z" fill="' + fg + '"/>' +
+          '<path d="M21.4 23.6H27.8L22.6 34.4L16.2 36.8L21.4 23.6Z" fill="' + fg + '"/>' +
+          '<path d="M15.6 41.8L27.8 29.8H32.6" stroke="' + fg + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="35.8" cy="29.8" r="3.1" stroke="' + fg + '" stroke-width="2.3"/>' +
+          '<path d="M15.2 48.0L25.0 38.4H29.4" stroke="' + fg + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="32.6" cy="38.4" r="3.1" stroke="' + fg + '" stroke-width="2.3"/>' +
+        '</svg>';
+      link.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    } catch (_e) {}
+  };
+
+  // ===========================================================================
+  // PART 2: STREAMLINED CODE STUDIO (REPLIT / LEETCODE / COLAB)
+  // ===========================================================================
+  let studioDrawerTab = 'drive';
+  let studioGhPath = '';
+  let studioActiveFileId = '';
+  let lastScannedDriveFiles = [];
+
+  window.toggleStudioFileDrawer = function (force) {
+    const dr = document.getElementById('studioFileDrawer');
+    const btn = document.getElementById('btnStudioFileDrawer');
+    if (!dr) return;
+    const next = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+    dr.classList.toggle('open', next);
+    if (btn) btn.classList.toggle('active', next);
+    if (next && studioDrawerTab === 'github') {
+      const ghList = document.getElementById('studioGhTreeList');
+      if (ghList && !ghList.dataset.loaded) loadStudioGitHubTree('');
+    }
+  };
+
+  window.switchStudioDrawerTab = function (tab) {
+    studioDrawerTab = tab === 'github' ? 'github' : 'drive';
+    document.querySelectorAll('#studioFileDrawer .sfd-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.sfdtab === studioDrawerTab);
+    });
+    document.querySelectorAll('#studioFileDrawer .sfd-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'sfdPane_' + studioDrawerTab);
+    });
+    if (studioDrawerTab === 'github') {
+      const ghList = document.getElementById('studioGhTreeList');
+      if (ghList && !ghList.dataset.loaded) loadStudioGitHubTree(studioGhPath);
+    }
+  };
+
+  window.toggleStudioDropdown = function (ev, which) {
+    if (ev) { ev.stopPropagation(); }
+    const aiMenu = document.getElementById('studioAiMenu');
+    const toolsMenu = document.getElementById('studioToolsMenu');
+    const target = which === 'ai' ? aiMenu : toolsMenu;
+    const other = which === 'ai' ? toolsMenu : aiMenu;
+    if (other) other.classList.remove('open');
+    if (target) target.classList.toggle('open');
+  };
+
+  window.closeStudioDropdowns = function () {
+    const aiMenu = document.getElementById('studioAiMenu');
+    const toolsMenu = document.getElementById('studioToolsMenu');
+    if (aiMenu) aiMenu.classList.remove('open');
+    if (toolsMenu) toolsMenu.classList.remove('open');
+  };
+
+  window.renderStudioDriveFileList = function (files, errMsg) {
+    const host = document.getElementById('studioDriveFileList');
+    if (!host) return;
+    lastScannedDriveFiles = Array.isArray(files) ? files : [];
+    if (errMsg) {
+      host.innerHTML = '<div class="state-box error" style="padding:12px;font-size:0.76rem">Lỗi quét Drive: ' + esc(errMsg) + '</div>';
+      return;
+    }
+    if (!lastScannedDriveFiles.length) {
+      host.innerHTML =
+        '<div class="state-box" style="padding:14px 10px;font-size:0.76rem">' +
+          'Chưa có tệp nào được quét.<br>Bấm <strong>↻ Quét</strong> để tải tệp của tuần từ Google Drive.' +
+        '</div>';
+      return;
+    }
+    host.innerHTML = lastScannedDriveFiles.map((f) => {
+      const activeCls = f.id === studioActiveFileId ? ' active' : '';
+      return (
+        '<button type="button" class="sfd-file-item' + activeCls + '" onclick="openStudioDrawerDriveFile(\'' + esc(f.id) + '\')">' +
+          '<span class="sfd-file-name">📄 ' + esc(f.name) + '</span>' +
+          '<span class="sfd-file-meta"><span>' + esc(f.folder || '') + '</span><span>' + esc(f.updatedAt || '') + '</span></span>' +
+        '</button>'
+      );
+    }).join('');
+  };
+
+  window.openStudioDrawerDriveFile = function (fileId) {
+    studioActiveFileId = fileId;
+    const sel = document.getElementById('csDriveFile');
+    if (sel) sel.value = fileId;
+    renderStudioDriveFileList(lastScannedDriveFiles);
+    if (typeof openSelectedDriveFile === 'function') openSelectedDriveFile();
+    if ((window.innerWidth || 1440) <= 900) toggleStudioFileDrawer(false);
+  };
+
+  window.loadStudioGitHubTree = async function (subPath) {
+    studioGhPath = String(subPath || '').replace(/^\/+|\/+$/g, '');
+    const listEl = document.getElementById('studioGhTreeList');
+    const pathEl = document.getElementById('studioGhPath');
+    if (pathEl) pathEl.textContent = '/' + (studioGhPath || 'root');
+    if (!listEl) return;
+    listEl.innerHTML = '<div class="state-box" style="padding:12px;font-size:0.76rem">Đang đọc cây thư mục GitHub...</div>';
+    try {
+      const resp = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + studioGhPath);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const items = await resp.json();
+      if (!Array.isArray(items)) throw new Error('Không phải thư mục');
+      items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : (a.type === 'dir' ? -1 : 1)));
+      const rows = [];
+      if (studioGhPath) {
+        const parent = studioGhPath.split('/').slice(0, -1).join('/');
+        rows.push('<button type="button" class="sfd-file-item" onclick="loadStudioGitHubTree(\'' + esc(parent) + '\')"><span class="sfd-file-name">⬆ .. (Quay lên)</span></button>');
+      }
+      items.forEach((it) => {
+        if (it.type === 'dir') {
+          rows.push('<button type="button" class="sfd-file-item" onclick="loadStudioGitHubTree(\'' + esc(it.path) + '\')"><span class="sfd-file-name">📁 ' + esc(it.name) + '</span><span class="sfd-file-meta"><span>Thư mục</span><span>→</span></span></button>');
+        } else if (/\.(py|md|html|htm|css|js|json|txt|gs)$/i.test(it.name)) {
+          rows.push('<button type="button" class="sfd-file-item" onclick="openStudioGhFile(\'' + esc(it.path) + '\')"><span class="sfd-file-name">📄 ' + esc(it.name) + '</span><span class="sfd-file-meta"><span>GitHub</span><span>Mở ▶</span></span></button>');
+        }
+      });
+      listEl.dataset.loaded = '1';
+      listEl.innerHTML = rows.join('') || '<div class="state-box" style="padding:12px;font-size:0.76rem">Không có tệp mã nguồn ở đây.</div>';
+    } catch (err) {
+      listEl.innerHTML = '<div class="state-box error" style="padding:12px;font-size:0.76rem">Không đọc được GitHub: ' + esc(err && err.message ? err.message : err) + '</div>';
+    }
+  };
+
+  window.refreshStudioGitHubTree = function () {
+    loadStudioGitHubTree(studioGhPath);
+  };
+
+  window.openStudioGhFile = function (path) {
+    if (typeof loadGitHubFileToStudio === 'function') loadGitHubFileToStudio(path);
+    if ((window.innerWidth || 1440) <= 900) toggleStudioFileDrawer(false);
+  };
+
+  window.openRegexFromStudio = function () {
+    closeStudioDropdowns();
+    switchView('practice', true);
+    if (typeof switchPracticeSubtab === 'function') switchPracticeSubtab('regex');
+  };
+
+  function mountCleanCodeStudio() {
+    const viewCode = document.getElementById('viewCode');
+    if (!viewCode || viewCode.classList.contains('studio-rebuilt')) return;
+
+    // 1. Build Slim 48px Toolbar + Optional Stdin + Collapsible File Drawer + IDE Canvas
+    const slimBar = document.createElement('div');
+    slimBar.id = 'studioSlimBar';
+    slimBar.className = 'studio-slim-bar';
+    slimBar.innerHTML =
+      '<div class="studio-slim-left">' +
+        '<button type="button" class="studio-drawer-btn" id="btnStudioFileDrawer" onclick="toggleStudioFileDrawer()" title="Mở / Đóng danh sách tệp Google Drive &amp; GitHub">📁 Tệp Drive / GitHub</button>' +
+        '<div class="studio-filename-wrap" id="studioNameSlot"></div>' +
+        '<div class="studio-lang-wrap" id="studioLangSlot"></div>' +
+      '</div>' +
+      '<div class="studio-slim-right">' +
+        '<span id="studioRunSlot"></span>' +
+        '<span id="studioSaveSlot"></span>' +
+        '<div class="studio-dd-wrap">' +
+          '<button type="button" class="btn" onclick="toggleStudioDropdown(event, \'ai\')" title="Trợ giúp AI cho đoạn mã đang mở">✨ Trợ giúp AI ▾</button>' +
+          '<div class="studio-dd-menu" id="studioAiMenu">' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); runAiRubricReview();"><span>📋 AI Review theo Rubric</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); runAiGeneratePytest();"><span>🧪 Sinh file Pytest</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); askAiFixTraceback();"><span>🔧 Sửa lỗi Traceback</span></button>' +
+            '<div class="studio-dd-sep"></div>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); sendCodeToPrompt();"><span>✦ Đẩy sang Tạo Prompt AI</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="studio-dd-wrap">' +
+          '<button type="button" class="btn" onclick="toggleStudioDropdown(event, \'tools\')" title="Công cụ lập trình nâng cao">⚙ Công cụ ▾</button>' +
+          '<div class="studio-dd-menu" id="studioToolsMenu">' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleCodeSplitView();"><span>◫ Chia đôi Đề bài (Split)</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); openDiffFromCodeStudio();"><span>⚖ So sánh Diff</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleMiniAutoGrade();"><span>🧪 Mini AutoGrade</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleCodeMirrorEditor();"><span>✨ Bật / Tắt CodeMirror 5</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="openRegexFromStudio();"><span>🔎 Phòng test Regex</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); autoIndentCodeEditor();"><span>📐 Căn lề chuẩn 4 spaces</span></button>' +
+            '<div class="studio-dd-sep"></div>' +
+            '<div class="studio-dd-snip-row" id="studioToolsSnipSlot"></div>' +
+            '<div class="studio-dd-sep"></div>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); loadCodeTemplate();"><span>📄 Nạp code mẫu</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); clearConsole();"><span>🧹 Xóa Output</span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    const stdinSlot = document.createElement('div');
+    stdinSlot.id = 'studioStdinSlot';
+    stdinSlot.className = 'studio-stdin-slot';
+
+    const ideBody = document.createElement('div');
+    ideBody.id = 'studioIdeBody';
+    ideBody.className = 'studio-ide-body';
+    ideBody.innerHTML =
+      '<aside class="studio-file-drawer" id="studioFileDrawer" aria-label="Tệp Google Drive và GitHub">' +
+        '<div class="sfd-head">' +
+          '<div class="sfd-tabs">' +
+            '<button type="button" class="sfd-tab active" data-sfdtab="drive" onclick="switchStudioDrawerTab(\'drive\')">Google Drive</button>' +
+            '<button type="button" class="sfd-tab" data-sfdtab="github" onclick="switchStudioDrawerTab(\'github\')">GitHub</button>' +
+          '</div>' +
+          '<button type="button" class="sb-collapse-btn" onclick="toggleStudioFileDrawer(false)" title="Đóng ngăn tệp">✕</button>' +
+        '</div>' +
+        '<div class="sfd-pane active" id="sfdPane_drive">' +
+          '<div class="sfd-week-row" id="sfdWeekSlot"></div>' +
+          '<div class="sfd-actions">' +
+            '<button type="button" class="sfd-act-btn" onclick="scanDriveWeekFiles()" title="Quét lại tệp tuần này">↻ Quét lại</button>' +
+            '<button type="button" class="sfd-act-btn" onclick="adminCreateSubFolder()" title="Tạo thư mục con (Admin)">+ Thư mục</button>' +
+            '<button type="button" class="sfd-act-btn" onclick="adminRenameDriveFile()" title="Đổi tên tệp đang chọn (Admin)">✏ Đổi tên</button>' +
+            '<button type="button" class="sfd-act-btn" onclick="adminTrashDriveFile()" title="Chuyển vào thùng rác (Admin)">🗑 Xóa tệp</button>' +
+          '</div>' +
+          '<div class="sfd-file-list" id="studioDriveFileList"></div>' +
+          '<div class="sfd-foot-row" id="sfdSubSlot"><label for="csSubFolder">Thư mục lưu trên Drive</label></div>' +
+        '</div>' +
+        '<div class="sfd-pane" id="sfdPane_github">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
+            '<code id="studioGhPath" style="font-size:0.74rem;color:var(--primary);overflow:hidden;text-overflow:ellipsis">/root</code>' +
+            '<button type="button" class="sfd-act-btn" style="padding:4px 8px" onclick="refreshStudioGitHubTree()">↻</button>' +
+          '</div>' +
+          '<div class="sfd-file-list" id="studioGhTreeList"></div>' +
+        '</div>' +
+      '</aside>' +
+      '<div class="studio-ide-canvas" id="studioIdeCanvas"></div>';
+
+    // Insert cleanly at top of #viewCode
+    viewCode.insertBefore(ideBody, viewCode.firstChild);
+    viewCode.insertBefore(stdinSlot, ideBody);
+    viewCode.insertBefore(slimBar, stdinSlot);
+
+    // 2. Relocate live interactive nodes without losing any ID or handler
+    const fnInp = document.getElementById('csFileName');
+    const nameSlot = document.getElementById('studioNameSlot');
+    if (fnInp && nameSlot) {
+      fnInp.title = 'Bấm vào để sửa tên tệp trực tiếp';
+      nameSlot.appendChild(fnInp);
+    }
+
+    const langSel = document.getElementById('extLangSel');
+    const langSlot = document.getElementById('studioLangSlot');
+    if (langSel && langSlot) {
+      const shortLabels = {
+        python: 'Python 3',
+        html: 'HTML Live',
+        c: 'C (Piston)',
+        cpp: 'C++ (Piston)',
+        java: 'Java (Piston)',
+        csharp: 'C# (Piston)',
+        sql: 'SQL (Piston)'
+      };
+      Array.prototype.forEach.call(langSel.options, (opt) => {
+        if (shortLabels[opt.value]) opt.textContent = shortLabels[opt.value];
+      });
+      langSlot.appendChild(langSel);
+    }
+
+    const runBtn = document.getElementById('btnRunCode');
+    const runSlot = document.getElementById('studioRunSlot');
+    if (runBtn && runSlot) {
+      runBtn.textContent = '▶ Chạy Code';
+      runBtn.title = 'Chạy Code (Ctrl + Enter)';
+      runSlot.appendChild(runBtn);
+    }
+
+    const saveBtn = document.getElementById('btnSaveDrive');
+    const saveSlot = document.getElementById('studioSaveSlot');
+    if (saveBtn && saveSlot) {
+      saveBtn.textContent = '💾 Lưu Drive';
+      saveBtn.classList.remove('btn-primary');
+      saveBtn.title = 'Lưu tệp thẳng lên Google Drive (Ctrl + S)';
+      saveSlot.appendChild(saveBtn);
+    }
+
+    const stdinWrap = document.getElementById('extStdinWrap');
+    if (stdinWrap) stdinSlot.appendChild(stdinWrap);
+
+    const csWeek = document.getElementById('csWeek');
+    const weekSlot = document.getElementById('sfdWeekSlot');
+    if (csWeek && weekSlot) weekSlot.appendChild(csWeek);
+
+    const csSub = document.getElementById('csSubFolder');
+    const subSlot = document.getElementById('sfdSubSlot');
+    if (csSub && subSlot) subSlot.appendChild(csSub);
+
+    const snipSel = document.getElementById('codeSnippetQuickSel');
+    const snipSlot = document.getElementById('studioToolsSnipSlot');
+    if (snipSel && snipSlot) {
+      snipSel.addEventListener('change', () => closeStudioDropdowns());
+      snipSlot.appendChild(snipSel);
+    }
+
+    const canvas = document.getElementById('studioIdeCanvas');
+    const splitWrap = document.getElementById('codeSplitWrap') || viewCode.querySelector('.studio-split');
+    if (canvas && splitWrap) canvas.appendChild(splitWrap);
+
+    renderStudioDriveFileList([]);
+    viewCode.classList.add('studio-rebuilt');
+  }
+
+  // ===========================================================================
+  // PART 3: STREAMLINED PRACTICE HUB (3 CLEAN TABS — STUDY4 / QUIZLET / FCC)
+  // ===========================================================================
+  let activeCleanPracTab = 'exam_hub';
+  let activeHandbookChip = 'all';
+
+  const HANDBOOK_CHIP_MAP = {
+    all: null,
+    basic: ['Print/Types', 'Conditions', 'Loop', 'Function'],
+    ds: ['List/Tuple', 'Dict/Set'],
+    io: ['Strings/Regex', 'File I/O', 'Exception'],
+    oop: ['Pytest', 'OOP']
+  };
+
+  function syncFlashcardProgress() {
+    const fill = document.getElementById('fcCleanProgFill');
+    const txt = document.getElementById('fcStatsBadge');
+    if (!fill) return;
+    try {
+      const saved = JSON.parse(safeLocalGet('pyj_m1c_flashcards', '[]') || '[]');
+      const total = Array.isArray(saved) && saved.length ? saved.length : 12;
+      const now = Date.now();
+      const mastered = Array.isArray(saved) && saved.length
+        ? saved.filter((c) => (c.nextDue || 0) > now).length
+        : 0;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+      fill.style.width = pct + '%';
+      const pctEl = document.getElementById('fcCleanProgPct');
+      if (pctEl) pctEl.textContent = mastered + '/' + total + ' thẻ đã nhớ (' + pct + '%)';
+      if (txt && !txt.textContent) txt.textContent = 'Cần ôn hôm nay: ' + (total - mastered) + ' / ' + total + ' thẻ';
+    } catch (_e) {}
+  }
+
+  function syncLobbyVaultCount() {
+    const badge = document.getElementById('pracLobbyVaultBadge');
+    if (!badge) return;
+    try {
+      const raw = JSON.parse(safeLocalGet('pyj_m1c_wrong_vault', '[]') || '[]');
+      const active = Array.isArray(raw) ? raw.filter((v) => !v.resolved).length : 0;
+      badge.textContent = active > 0 ? (active + ' câu cần ôn lại') : '0 câu sai — rất tốt!';
+    } catch (_e) {
+      badge.textContent = '0 câu cần ôn';
+    }
+  }
+
+  window.toggleFlashcardAddForm = function () {
+    const pane = document.getElementById('pracPane_flashcards');
+    const btn = document.getElementById('btnToggleFcAdd');
+    if (!pane) return;
+    const isOpen = pane.classList.toggle('fc-add-open');
+    if (btn) btn.textContent = isOpen ? '✕ Đóng khung thêm thẻ' : '＋ Thêm thẻ mới';
+  };
+
+  window.startLobbyWeekQuiz = function () {
+    const wk = document.getElementById('pracLobbyQuizWeek') ? document.getElementById('pracLobbyQuizWeek').value : '01';
+    const cnt = document.getElementById('pracLobbyQuizCount') ? document.getElementById('pracLobbyQuizCount').value : '5';
+    const qCnt = document.getElementById('quizCount');
+    if (qCnt) qCnt.value = cnt;
+    if (typeof openQuizModal === 'function') openQuizModal(wk);
+  };
+
+  window.openLobbySubMode = function (subKey, titleLabel) {
+    const lobby = document.getElementById('pracExamLobby');
+    const backBar = document.getElementById('pracSubBackBar');
+    const backLbl = document.getElementById('pracSubBackTitle');
+    if (lobby) lobby.style.display = 'none';
+    if (backBar) backBar.classList.add('show');
+    if (backLbl) backLbl.textContent = titleLabel || 'Chế độ ôn luyện';
+    document.querySelectorAll('#viewPractice .practice-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'pracPane_' + subKey);
+    });
+  };
+
+  window.returnToPracticeLobby = function () {
+    switchCleanPracticeTab('exam_hub');
+  };
+
+  window.setHandbookChip = function (chipKey) {
+    activeHandbookChip = chipKey || 'all';
+    document.querySelectorAll('#handbookChips .yt-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.hbchip === activeHandbookChip);
+    });
+    renderCleanHandbook();
+  };
+
+  window.toggleHandbookAddSnippet = function () {
+    const wrap = document.getElementById('handbookAddSnipWrap');
+    const btn = document.getElementById('btnHbAddSnip');
+    if (!wrap) return;
+    const open = wrap.classList.toggle('open');
+    if (btn) btn.textContent = open ? '✕ Đóng thêm Snippet' : '＋ Thêm Snippet';
+  };
+
+  window.renderCleanHandbook = function () {
+    const grid = document.getElementById('handbookUnifiedGrid');
+    if (!grid) return;
+    const q = (document.getElementById('handbookSearchInp') ? document.getElementById('handbookSearchInp').value : '').trim().toLowerCase();
+
+    // Ensure source cheat & snippet panes have rendered so we reuse their exact live cards/handlers
+    if (typeof filterCheatSheet === 'function') {
+      const csInp = document.getElementById('cheatSearchInp');
+      const csCat = document.getElementById('cheatCatSel');
+      if (csInp) csInp.value = '';
+      if (csCat) csCat.value = 'all';
+      filterCheatSheet();
+    }
+
+    const cards = [];
+    if (activeHandbookChip !== 'snippets') {
+      const allowedCats = HANDBOOK_CHIP_MAP[activeHandbookChip] || null;
+      const srcCheat = document.getElementById('cheatGridArea');
+      if (srcCheat) {
+        srcCheat.querySelectorAll('.cheat-card').forEach((node) => {
+          const catEl = node.querySelector('.badge-chip');
+          const catTxt = catEl ? catEl.textContent.trim() : '';
+          if (allowedCats && allowedCats.indexOf(catTxt) === -1) return;
+          if (q && node.textContent.toLowerCase().indexOf(q) === -1) return;
+          cards.push(node.outerHTML);
+        });
+      }
+    }
+
+    if (activeHandbookChip === 'all' || activeHandbookChip === 'snippets') {
+      const srcSnip = document.getElementById('snippetListArea');
+      if (srcSnip) {
+        srcSnip.querySelectorAll('.cheat-card').forEach((node) => {
+          if (q && node.textContent.toLowerCase().indexOf(q) === -1) return;
+          cards.push(node.outerHTML);
+        });
+      }
+    }
+
+    grid.innerHTML = cards.length
+      ? cards.join('')
+      : '<div class="state-box" style="grid-column:1/-1">Không tìm thấy cú pháp hoặc đoạn mã mẫu phù hợp.</div>';
+  };
+
+  window.switchCleanPracticeTab = function (tabKey) {
+    activeCleanPracTab = tabKey || 'exam_hub';
+    const header = document.getElementById('pracCleanHeader');
+    const lobby = document.getElementById('pracExamLobby');
+    const handbook = document.getElementById('pracCleanHandbook');
+    const backBar = document.getElementById('pracSubBackBar');
+
+    if (header) header.style.display = 'flex';
+    if (backBar) backBar.classList.remove('show');
+    document.querySelectorAll('#pracCleanTabs .prac-ctab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ctab === activeCleanPracTab);
+    });
+    document.querySelectorAll('#viewPractice .practice-pane').forEach((p) => p.classList.remove('active'));
+    if (lobby) lobby.style.display = 'none';
+    if (handbook) handbook.style.display = 'none';
+
+    if (activeCleanPracTab === 'exam_hub') {
+      syncLobbyVaultCount();
+      if (lobby) lobby.style.display = 'block';
+    } else if (activeCleanPracTab === 'flashcards') {
+      const fcPane = document.getElementById('pracPane_flashcards');
+      if (fcPane) fcPane.classList.add('active');
+      syncFlashcardProgress();
+    } else if (activeCleanPracTab === 'handbook') {
+      if (handbook) handbook.style.display = 'block';
+      renderCleanHandbook();
+    }
+  };
+
+  function mountCleanPracticeHub() {
+    const viewPrac = document.getElementById('viewPractice');
+    if (!viewPrac || viewPrac.classList.contains('prac-rebuilt')) return;
+
+    const weekOpts = getActiveWeeks().map((w) => '<option value="' + esc(w.num) + '">Tuần ' + esc(w.num) + ' — ' + esc(w.title) + '</option>').join('');
+
+    // 1. Top 3-tab Navigation Header
+    const cleanHead = document.createElement('div');
+    cleanHead.id = 'pracCleanHeader';
+    cleanHead.className = 'prac-clean-header';
+    cleanHead.innerHTML =
+      '<div class="prac-clean-tabs" id="pracCleanTabs" role="tablist" aria-label="3 mục ôn luyện chính">' +
+        '<button type="button" class="prac-ctab active" data-ctab="exam_hub" onclick="switchCleanPracticeTab(\'exam_hub\')" role="tab">📝 Luyện đề &amp; Kiểm tra</button>' +
+        '<button type="button" class="prac-ctab" data-ctab="flashcards" onclick="switchCleanPracticeTab(\'flashcards\')" role="tab">🃏 Thẻ ghi nhớ (Flashcards)</button>' +
+        '<button type="button" class="prac-ctab" data-ctab="handbook" onclick="switchCleanPracticeTab(\'handbook\')" role="tab">📘 Sổ tay cú pháp</button>' +
+      '</div>';
+
+    // 2. Contextual Back Bar for Sub-views (Exam / Vault / Azota / Focused Tools)
+    const backBar = document.createElement('div');
+    backBar.id = 'pracSubBackBar';
+    backBar.className = 'prac-sub-backbar';
+    backBar.innerHTML =
+      '<strong id="pracSubBackTitle" style="font-size:0.9rem">Luyện đề &amp; Kiểm tra</strong>' +
+      '<button type="button" class="btn" id="btnPracBack" onclick="returnToPracticeLobby()">← Quay lại Luyện đề</button>';
+
+    // 3. Tab 1: Study4 3-Card Mode Lobby
+    const lobby = document.createElement('div');
+    lobby.id = 'pracExamLobby';
+    lobby.innerHTML =
+      '<div class="prac-lobby-grid">' +
+        '<article class="prac-lobby-card">' +
+          '<div class="prac-lobby-ic">✦</div>' +
+          '<h3>Trắc nghiệm theo tuần</h3>' +
+          '<p>Chọn nhanh 1 tuần học và số câu hỏi (3–10 câu), tạo đề bằng AI Gemini hoặc kho Offline, chấm điểm thang 10 kèm giải thích.</p>' +
+          '<div class="prac-lobby-mini-pickers">' +
+            '<select id="pracLobbyQuizWeek" aria-label="Chọn tuần kiểm tra">' + weekOpts + '</select>' +
+            '<select id="pracLobbyQuizCount" aria-label="Số câu hỏi"><option value="3">3 câu</option><option value="5" selected>5 câu</option><option value="8">8 câu</option><option value="10">10 câu</option></select>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary btn-lg" onclick="startLobbyWeekQuiz()">Bắt đầu làm bài ▶</button>' +
+        '</article>' +
+
+        '<article class="prac-lobby-card">' +
+          '<div class="prac-lobby-ic">⏱</div>' +
+          '<h3>Phòng thi bấm giờ</h3>' +
+          '<p>Trộn nhiều tuần cùng lúc, đảo ngẫu nhiên thứ tự đáp án A/B/C/D, đếm ngược 10–30 phút và tự nộp bài chấm điểm khi hết giờ.</p>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge-chip">Trộn đa tuần</span><span class="badge-chip">Đếm ngược</span></div>' +
+          '<button type="button" class="btn btn-primary btn-lg" onclick="openLobbySubMode(\'exam\', \'⏱ Phòng thi bấm giờ\')">Vào phòng thi ▶</button>' +
+        '</article>' +
+
+        '<article class="prac-lobby-card">' +
+          '<div class="prac-lobby-ic">🧠</div>' +
+          '<h3>Kho câu làm sai</h3>' +
+          '<p>Tự động gom mọi câu bạn từng trả lời nhầm trong các bài kiểm tra để ôn lại trọng điểm và đánh dấu khi đã nắm vững.</p>' +
+          '<div><span class="badge-chip" id="pracLobbyVaultBadge">0 câu cần ôn</span></div>' +
+          '<button type="button" class="btn btn-lg" onclick="openLobbySubMode(\'vault\', \'🧠 Kho câu làm sai\')">Ôn lại câu sai ▶</button>' +
+        '</article>' +
+      '</div>' +
+      '<div class="prac-lobby-foot">' +
+        '<span>Cần xuất bộ đề sạch để nhập lên hệ thống kiểm tra ngoài?</span>' +
+        '<button type="button" class="btn" onclick="openLobbySubMode(\'azota\', \'📄 Xuất bộ đề chuẩn Azota\')">📄 Xuất đề chuẩn Azota (.txt)</button>' +
+      '</div>';
+
+    // 4. Tab 3: Unified Handbook (Cheat Sheet + Snippets)
+    const handbook = document.createElement('div');
+    handbook.id = 'pracCleanHandbook';
+    handbook.style.display = 'none';
+    handbook.innerHTML =
+      '<div class="handbook-toolbar">' +
+        '<input id="handbookSearchInp" class="handbook-search" type="search" placeholder="Tìm nhanh cú pháp Python, OOP, Regex, Pytest, CSV/JSON..." oninput="renderCleanHandbook()" autocomplete="off">' +
+        '<button type="button" class="btn btn-lg" id="btnHbAddSnip" onclick="toggleHandbookAddSnippet()">＋ Thêm Snippet</button>' +
+      '</div>' +
+      '<div class="handbook-chips" id="handbookChips" role="tablist" aria-label="Lọc sổ tay cú pháp">' +
+        '<button type="button" class="yt-chip active" data-hbchip="all" onclick="setHandbookChip(\'all\')">Tất cả</button>' +
+        '<button type="button" class="yt-chip" data-hbchip="basic" onclick="setHandbookChip(\'basic\')">Cơ bản</button>' +
+        '<button type="button" class="yt-chip" data-hbchip="ds" onclick="setHandbookChip(\'ds\')">Cấu trúc dữ liệu</button>' +
+        '<button type="button" class="yt-chip" data-hbchip="io" onclick="setHandbookChip(\'io\')">Regex &amp; File</button>' +
+        '<button type="button" class="yt-chip" data-hbchip="oop" onclick="setHandbookChip(\'oop\')">OOP &amp; Pytest</button>' +
+        '<button type="button" class="yt-chip" data-hbchip="snippets" onclick="setHandbookChip(\'snippets\')">Snippets của tôi</button>' +
+      '</div>' +
+      '<div class="handbook-add-snip" id="handbookAddSnipWrap"></div>' +
+      '<div class="handbook-grid" id="handbookUnifiedGrid"></div>';
+
+    // Insert cleanly at top of #viewPractice
+    viewPrac.insertBefore(handbook, viewPrac.firstChild);
+    viewPrac.insertBefore(lobby, handbook);
+    viewPrac.insertBefore(backBar, lobby);
+    viewPrac.insertBefore(cleanHead, backBar);
+
+    // Move custom snippet creator panel from #pracPane_snippets into collapsible #handbookAddSnipWrap
+    const snipPane = document.getElementById('pracPane_snippets');
+    const snipCreator = snipPane ? snipPane.querySelector('.card-panel') : null;
+    const addSnipWrap = document.getElementById('handbookAddSnipWrap');
+    if (snipCreator && addSnipWrap) {
+      addSnipWrap.appendChild(snipCreator);
+      const origAddSnip = window.addCustomSnippet;
+      if (typeof origAddSnip === 'function') {
+        window.addCustomSnippet = function () {
+          origAddSnip();
+          renderCleanHandbook();
+        };
+      }
+      const origDelSnip = window.deleteCustomSnippet;
+      if (typeof origDelSnip === 'function') {
+        window.deleteCustomSnippet = function (id) {
+          origDelSnip(id);
+          renderCleanHandbook();
+        };
+      }
+    }
+
+    // Transform Tab 2 (#pracPane_flashcards) into Quizlet Minimalist Centered Stage
+    const fcPane = document.getElementById('pracPane_flashcards');
+    if (fcPane) {
+      fcPane.classList.add('fc-quizlet-mode');
+      const firstCard = fcPane.querySelector('.study-grid > .card-panel:first-child');
+      if (firstCard && !document.getElementById('fcCleanTopBar')) {
+        const topProg = document.createElement('div');
+        topProg.id = 'fcCleanTopBar';
+        topProg.className = 'fc-top-prog';
+        topProg.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+            '<span id="fcCleanProgPct" style="font-size:0.78rem;font-weight:700;color:var(--muted)">0/12 thẻ đã nhớ (0%)</span>' +
+            '<button type="button" class="btn" id="btnToggleFcAdd" onclick="toggleFlashcardAddForm()">＋ Thêm thẻ mới</button>' +
+          '</div>' +
+          '<div class="fc-prog-track"><div class="fc-prog-fill" id="fcCleanProgFill"></div></div>';
+        firstCard.insertBefore(topProg, firstCard.firstChild);
+      }
+      const origRate = window.rateFlashcard;
+      if (typeof origRate === 'function') {
+        window.rateFlashcard = function (lvl) {
+          origRate(lvl);
+          syncFlashcardProgress();
+        };
+      }
+      const origAddFc = window.addCustomFlashcard;
+      if (typeof origAddFc === 'function') {
+        window.addCustomFlashcard = function () {
+          origAddFc();
+          syncFlashcardProgress();
+          fcPane.classList.remove('fc-add-open');
+          const b = document.getElementById('btnToggleFcAdd');
+          if (b) b.textContent = '＋ Thêm thẻ mới';
+        };
+      }
+    }
+
+    // Wrap switchPracticeSubtab so deep links (Regex Lab, Heatmap, Skill Tree, Azota, Vault, Exam, Snippets) all route cleanly!
+    const origSwitchPrac = window.switchPracticeSubtab;
+    window.switchPracticeSubtab = function (key) {
+      if (typeof origSwitchPrac === 'function') origSwitchPrac(key);
+      const header = document.getElementById('pracCleanHeader');
+      const lobbyEl = document.getElementById('pracExamLobby');
+      const hbEl = document.getElementById('pracCleanHandbook');
+      const backEl = document.getElementById('pracSubBackBar');
+      const backTitle = document.getElementById('pracSubBackTitle');
+      const backBtn = document.getElementById('btnPracBack');
+
+      if (key === 'exam_hub') {
+        switchCleanPracticeTab('exam_hub');
+        return;
+      }
+      if (key === 'flashcards') {
+        switchCleanPracticeTab('flashcards');
+        return;
+      }
+      if (key === 'cheat' || key === 'handbook') {
+        switchCleanPracticeTab('handbook');
+        setHandbookChip('all');
+        return;
+      }
+      if (key === 'snippets') {
+        switchCleanPracticeTab('handbook');
+        setHandbookChip('snippets');
+        return;
+      }
+      if (key === 'exam' || key === 'vault' || key === 'azota') {
+        if (header) header.style.display = 'flex';
+        document.querySelectorAll('#pracCleanTabs .prac-ctab').forEach((b) => b.classList.toggle('active', b.dataset.ctab === 'exam_hub'));
+        if (hbEl) hbEl.style.display = 'none';
+        const titles = { exam: '⏱ Phòng thi bấm giờ', vault: '🧠 Kho câu làm sai', azota: '📄 Xuất đề chuẩn Azota' };
+        if (backBtn) { backBtn.textContent = '← Quay lại Luyện đề'; backBtn.setAttribute('onclick', 'returnToPracticeLobby()'); }
+        openLobbySubMode(key, titles[key]);
+        return;
+      }
+      // Separated tools (Regex Lab -> DevTools/Code Studio; Heatmap & Skill Tree -> Analytics)
+      if (key === 'regex' || key === 'heatmap' || key === 'skilltree') {
+        if (header) header.style.display = 'none';
+        if (lobbyEl) lobbyEl.style.display = 'none';
+        if (hbEl) hbEl.style.display = 'none';
+        const toolTitles = {
+          regex: '🔎 Phòng test Regex (Công cụ lập trình nâng cao)',
+          heatmap: '🔥 Chuỗi ngày học & Bản đồ nhiệt 365 ngày',
+          skilltree: '🌿 Sơ đồ Cây kỹ năng 15 tuần'
+        };
+        if (backTitle) backTitle.textContent = toolTitles[key] || 'Công cụ mở rộng';
+        if (backBtn) {
+          if (key === 'regex') {
+            backBtn.textContent = '← Quay lại Code Studio';
+            backBtn.setAttribute('onclick', "switchView('code', true)");
+          } else {
+            backBtn.textContent = '← Về Trang chủ';
+            backBtn.setAttribute('onclick', "switchView('catalog', true)");
+          }
+        }
+        if (backEl) backEl.classList.add('show');
+        document.querySelectorAll('#viewPractice .practice-pane').forEach((p) => {
+          p.classList.toggle('active', p.id === 'pracPane_' + key);
+        });
+      }
+    };
+
+    viewPrac.classList.add('prac-rebuilt');
+    switchCleanPracticeTab('exam_hub');
+  }
+
+  // ===========================================================================
+  // PART 4: CHAT-FIRST GIA SƯ AI (CHATGPT / CLAUDE / NOTEBOOKLM)
+  // ===========================================================================
+  let activeAiHubMode = 'chat';
+
+  function syncAiEmptyState() {
+    const cw = document.getElementById('chatWindow');
+    if (!cw) return;
+    const hasUserOrHistory = (Array.isArray(chatHistory) && chatHistory.length > 0) ||
+      Boolean(document.querySelector('#chatMessages .chat-msg.user'));
+    cw.classList.toggle('ai-is-empty', !hasUserOrHistory);
+  }
+
+  window.mountChatWindowInSlot = function (slot) {
+    const cw = document.getElementById('chatWindow');
+    const hubMount = document.getElementById('aiHubChatMount');
+    const rightMount = document.getElementById('rpPane_copilot');
+    if (!cw) return;
+
+    if (slot === 'hub' && hubMount) {
+      if (cw.parentNode !== hubMount) hubMount.appendChild(cw);
+      cw.classList.add('ai-hub-stage');
+      syncAiEmptyState();
+    } else if (rightMount) {
+      if (cw.parentNode !== rightMount) rightMount.appendChild(cw);
+      cw.classList.remove('ai-hub-stage');
+      cw.classList.remove('ai-is-empty');
+    }
+  };
+
+  window.switchAiHubMode = function (mode) {
+    activeAiHubMode = mode === 'prompt' ? 'prompt' : 'chat';
+    document.querySelectorAll('#viewPrompt .ai-seg-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.aimode === activeAiHubMode);
+    });
+    const paneChat = document.getElementById('aiModeChat');
+    const panePrompt = document.getElementById('aiModePrompt');
+    const topActs = document.getElementById('aiHubChatActions');
+    if (paneChat) paneChat.classList.toggle('active', activeAiHubMode === 'chat');
+    if (panePrompt) panePrompt.classList.toggle('active', activeAiHubMode === 'prompt');
+    if (topActs) topActs.style.display = activeAiHubMode === 'chat' ? 'flex' : 'none';
+
+    if (typeof toggleRightPanel === 'function') toggleRightPanel(false);
+    if (activeAiHubMode === 'chat') {
+      mountChatWindowInSlot('hub');
+      syncAiEmptyState();
+    } else {
+      toggleAiHistoryDrawer(false);
+      if (typeof buildAiPrompt === 'function') buildAiPrompt();
+    }
+  };
+
+  window.startNewAiChatFromHub = function () {
+    if (typeof clearChatBot === 'function') clearChatBot();
+    const box = document.getElementById('chatMessages');
+    if (box) box.innerHTML = '';
+    chatHistory = [];
+    syncAiEmptyState();
+    const inp = document.getElementById('chatInput');
+    if (inp) inp.focus();
+    showToast('Đã tạo cuộc trò chuyện mới');
+  };
+
+  window.sendAiStarter = function (kind) {
+    const sel = document.getElementById('chatWeekCtx');
+    const wkVal = sel ? sel.value : 'all';
+    const wkLabel = (wkVal && wkVal !== 'all') ? ('Tuần ' + wkVal) : 'chương trình Python Journey hiện tại';
+    const studioCode = document.getElementById('codeEditor') ? document.getElementById('codeEditor').value.trim() : '';
+
+    let promptText = '';
+    if (kind === 'explain') {
+      promptText = 'Hãy giải thích ngắn gọn, dễ hiểu các khái niệm trọng tâm của ' + wkLabel + ' kèm 1 ví dụ Python minh họa.';
+    } else if (kind === 'debug') {
+      promptText = studioCode
+        ? ('Hãy kiểm tra giúp mình đoạn code Python đang mở ở Code Studio xem có lỗi logic hay bug nào không:\n\n' + studioCode.slice(0, 1200))
+        : ('Mình đang gặp lỗi khi làm bài ' + wkLabel + '. Hãy hướng dẫn mình cách đọc Traceback và 3 lỗi phổ biến nhất cần kiểm tra trước.');
+    } else if (kind === 'quiz5') {
+      promptText = 'Hãy tạo 5 câu hỏi trắc nghiệm ngắn (A/B/C/D) để kiểm tra kiến thức ' + wkLabel + ', cuối cùng mới hiện đáp án và giải thích ngắn.';
+    } else {
+      promptText = 'KHÔNG giải hộ ngay. Hãy gợi ý hướng tư duy từng bước để mình tự hoàn thành bài tập ' + wkLabel + '.';
+    }
+    if (typeof dispatchChatMessage === 'function') dispatchChatMessage(promptText);
+  };
+
+  window.toggleAiHistoryDrawer = function (force) {
+    const dr = document.getElementById('aiHistoryDrawer');
+    const btn = document.getElementById('btnToggleAiHistory');
+    if (!dr) return;
+    const next = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+    dr.classList.toggle('open', next);
+    if (btn) btn.classList.toggle('active', next);
+    if (next) refreshAiHubHistory();
+  };
+
+  window.refreshAiHubHistory = function () {
+    const listEl = document.getElementById('aiHubHistoryList');
+    if (!listEl) return;
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      listEl.innerHTML =
+        '<div class="state-box" style="padding:14px;font-size:0.77rem">' +
+          'Lịch sử chat nhiều phiên đồng bộ với Google Sheets (<code>AI_Chats</code>) khi chạy trên Web App Google Apps Script.' +
+        '</div>';
+      return;
+    }
+    listEl.innerHTML = '<div class="state-box" style="padding:12px;font-size:0.77rem">Đang tải lịch sử trò chuyện...</div>';
+    if (typeof loadChatSessionsList === 'function') loadChatSessionsList();
+    google.script.run
+      .withSuccessHandler((res) => {
+        const list = (res && Array.isArray(res.sessions)) ? res.sessions : (Array.isArray(res) ? res : []);
+        if (!list.length) {
+          listEl.innerHTML = '<div class="state-box" style="padding:14px;font-size:0.77rem">Chưa có phiên chat nào được lưu. Bấm nút <strong>💾 Lưu</strong> ở trên để lưu lại cuộc trò chuyện này.</div>';
+          return;
+        }
+        listEl.innerHTML = list.map((s) => (
+          '<div class="ai-hist-item">' +
+            '<strong title="' + esc(s.title) + '">' + esc(s.title) + '</strong>' +
+            '<small>' + esc(s.updatedAt || '') + (s.count ? (' · ' + s.count + ' tin') : '') + '</small>' +
+            '<div class="btn-bar" style="gap:4px;margin-top:2px">' +
+              '<button type="button" class="btn btn-primary" style="padding:3px 9px;font-size:0.72rem" onclick="openSavedChatSession(\'' + esc(s.id) + '\')">Mở</button>' +
+              '<button type="button" class="btn" style="padding:3px 8px;font-size:0.72rem" onclick="renameSavedChatSession(\'' + esc(s.id) + '\')">Đổi tên</button>' +
+              '<button type="button" class="btn" style="padding:3px 8px;font-size:0.72rem" onclick="deleteSavedChatSession(\'' + esc(s.id) + '\')">Xóa</button>' +
+            '</div>' +
+          '</div>'
+        )).join('');
+      })
+      .withFailureHandler((err) => {
+        listEl.innerHTML = '<div class="state-box error" style="padding:12px;font-size:0.76rem">Lỗi tải lịch sử: ' + esc(err && err.message ? err.message : err) + '</div>';
+      })
+      .listAiChatSessions();
+  };
+
+  function mountCleanAiHub() {
+    const msgBox = document.getElementById('chatMessages');
+    if (msgBox && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => syncAiEmptyState());
+      obs.observe(msgBox, { childList: true });
+    }
+
+    const origClear = window.clearChatBot;
+    if (typeof origClear === 'function') {
+      window.clearChatBot = function () {
+        origClear();
+        if (document.body.dataset.view === 'prompt') {
+          const box = document.getElementById('chatMessages');
+          if (box) box.innerHTML = '';
+        }
+        syncAiEmptyState();
+      };
+    }
+
+    // Outside click & Escape handler for Studio dropdowns
+    document.addEventListener('click', function (e) {
+      const slim = document.getElementById('studioSlimBar');
+      if (slim && !slim.contains(e.target)) closeStudioDropdowns();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeStudioDropdowns();
+        toggleAiHistoryDrawer(false);
+      }
+    });
+  }
+
+  // ===========================================================================
+  // BOOT & EVENT WIRING
+  // ===========================================================================
+  PYJ.on('driveFilesScanned', function (info) {
+    renderStudioDriveFileList((info && info.files) || [], info && info.error);
+  });
+
+  PYJ.on('dataLoaded', function () {
+    const sel = document.getElementById('pracLobbyQuizWeek');
+    if (sel) {
+      const prev = sel.value || '01';
+      sel.innerHTML = getActiveWeeks().map((w) => '<option value="' + esc(w.num) + '">Tuần ' + esc(w.num) + ' — ' + esc(w.title) + '</option>').join('');
+      sel.value = prev;
+    }
+    syncLobbyVaultCount();
+  });
+
+  PYJ.on('quizSubmitted', function () {
+    syncLobbyVaultCount();
+  });
+
+  PYJ.on('themeApplied', function (ev) {
+    updateBTechFavicon(ev && ev.theme);
+  });
+
+  PYJ.on('afterBoot', function () {
+    updateBTechFavicon();
+    mountCleanCodeStudio();
+    mountCleanPracticeHub();
+    mountCleanAiHub();
   });
 })();
   </script>
