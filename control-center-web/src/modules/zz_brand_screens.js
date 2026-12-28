@@ -205,7 +205,7 @@
             '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleMiniAutoGrade();"><span>🧪 Mini AutoGrade</span></button>' +
             '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleCodeMirrorEditor();"><span>✨ Bật / Tắt CodeMirror 5</span></button>' +
             '<button type="button" class="studio-dd-item" onclick="openRegexFromStudio();"><span>🔎 Phòng test Regex</span></button>' +
-            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); autoIndentCodeEditor();"><span>📐 Căn lề chuẩn 4 spaces</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); formatCodeStudioIndent();"><span>📐 Căn lề chuẩn 4 spaces</span></button>' +
             '<div class="studio-dd-sep"></div>' +
             '<div class="studio-dd-snip-row" id="studioToolsSnipSlot"></div>' +
             '<div class="studio-dd-sep"></div>' +

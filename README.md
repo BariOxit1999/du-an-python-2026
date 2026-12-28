@@ -67,7 +67,7 @@ du-an-python-2026/
 | **06** | GĐ 2 · Cấu trúc dữ liệu | Loops (`for` · `while`) | Range/Zip → Countdown → Comprehension PASS | ✅ Hoàn thành | Practice 3/3 PASS · Solution checks PASS |
 | **07** | GĐ 2 · Cấu trúc dữ liệu | Functions & Decomposition | Return → Params → Scope → Toolkit PASS | ✅ Hoàn thành | Practice 4/4 PASS · Personal Utility Toolkit |
 | **08** | GĐ 2 · Cấu trúc dữ liệu | Dictionaries & Sets | Freq → Nested → Set Ops → Decision PASS | ✅ Hoàn thành | Practice 4/4 PASS · Decision Dashboard |
-| **09** | GĐ 2 · Cấu trúc dữ liệu | Midterm Project (2 Tracks) | Student Manager + VuaCóc Bot V1 → PASS | ✅ Hoàn thành | Reference & Catalog (20 nguồn / 10 tiêu chí) PASS |
+| **09** | GĐ 2 · Cấu trúc dữ liệu | Midterm Project (2 Tracks) | Student Manager + VuaCóc Bot V1 → PASS | ✅ Hoàn thành | Reference & Catalog (20 nguồn cốt lõi + phụ lục 13 đề tài Commerce & Marketing / 10 tiêu chí) PASS |
 | **10** | GĐ 3 · Dữ liệu & Hệ thống | Files I/O (TXT · CSV · JSON) | Pathlib → DictWriter → Replay Schema PASS | ✅ Hoàn thành | Practice 3/3 PASS · Solution checks PASS |
 | **11** | GĐ 3 · Dữ liệu & Hệ thống | Exceptions & Debugging | Try/Except → Else/Finally → Arena Pytest PASS | ✅ Hoàn thành | Practice 4/4 PASS · Local Arena & Replay Pytest PASS |
 | **12** | GĐ 3 · Dữ liệu & Hệ thống | Testing with Pytest | Starter 4/4 Mutants → Multi-file 6/6 Faults PASS | ✅ Hoàn thành | Student self-check PASS · Reference tests PASS |
@@ -83,6 +83,7 @@ du-an-python-2026/
 - **Giao diện & UX hiện đại:** Bố cục 3 cột full-width, **26+ bộ Theme** (8 Sáng/Pastel + 18 Tối + Custom Theme chia sẻ mã màu), Auto Theme theo giờ/OS, Zen Mode (`Alt+Z`), Song ngữ `VI/EN`, Command Palette (`Ctrl+K`), bảng phím tắt (`?`), Onboarding Tour 5 bước, Trung tâm Thông báo, Offline Snapshot Cache mở trang tức thì.
 - **Quản lý học tập cá nhân:** Đồng hồ Pomodoro + Web Audio, Ghi chú theo tuần autosave, Ghim yêu thích, Đếm ngược hạn nộp bài, Âm thanh tập trung (White/Pink/Rain + YouTube Lo-fi), Bộ lọc đa tiêu chí, Goal Tracker, Nhật ký sửa lỗi (Bug Journal), Tạo mã QR (`QRCode.js` lazy-load), Tự sinh `PROGRESS.md`.
 - **Ôn luyện & Công cụ lập trình:** Cheat Sheet tương tác, Flashcards SM-2, Kho câu làm sai, Phòng thi bấm giờ (trộn đề & đáp án), Xuất đề chuẩn Azota (`.txt`), Snippet Manager, Regex Playground trực quan, Streak & Heatmap 365 ngày, Cây kỹ năng 15 tuần.
+- **Phòng Lab 13 đề tài Commerce & Marketing (W09–W15):** Tích hợp phụ lục 13 nguồn mở (`C01–C06` Thương mại & `M01–M07` Marketing) kèm code mẫu Python 3.12+ chạy ngay trên Code Studio, gợi ý sinh test `pytest` bằng Gia sư AI, Sandbox offline kiểm chứng công thức Marketing (`Conversion Rate`, `CTR`, `CPA`, `A/B test`) và luồng Giỏ hàng VND nguyên / State Machine đơn hàng cùng lộ trình nâng cấp W09→W15 & checklist 5 quy tắc đạo đức.
 - **Biểu đồ & Trưng bày chuyên nghiệp:** 3 biểu đồ Chart.js + Radar 5 trụ cột (lazy-load), Xuất báo cáo Google Sheets / Excel `.xlsx` / CSV UTF-8 BOM / PDF A4-A5 (`html2pdf.js`), Chế độ Trình chiếu Slide, Kế hoạch vs Thực tế, Chế độ Hồ sơ năng lực (Portfolio), Trực quan hóa Thuật toán, Trình đọc Markdown (`Marked.js`) & PDF Drive, Diff Viewer và Chia đôi Đề bài – Code Studio.
 
 ### Nâng cấp chuyên sâu — Gói 2 (`#41–#80`)

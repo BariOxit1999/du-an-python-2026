@@ -2656,7 +2656,7 @@
       { num: '06', folderName: 'week-06-loops', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Loops (for · while)', flow: 'Range/Zip → Countdown → Comprehension PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '07', folderName: 'week-07-functions-scope', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Functions & Decomposition', flow: 'Return → Params → Scope → Toolkit PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Personal Utility Toolkit.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '08', folderName: 'week-08-dicts-sets', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Dictionaries & Sets', flow: 'Freq → Nested → Set Ops → Decision PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Decision Dashboard.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
-      { num: '09', folderName: 'week-09-midterm-project', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Midterm Project (2 Tracks)', flow: 'Student Manager + VuaCoc Bot V1 → PASS', status: 'Hoàn thành', note: 'Reference & Catalog (20 nguồn / 10 tiêu chí) PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
+      { num: '09', folderName: 'week-09-midterm-project', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Midterm Project (2 Tracks)', flow: 'Student Manager + VuaCoc Bot V1 → PASS', status: 'Hoàn thành', note: 'Reference & Catalog (20 nguồn cốt lõi + phụ lục 13 đề tài Commerce & Marketing C01–C06, M01–M07 / 10 tiêu chí) PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '10', folderName: 'week-10-files-csv-json', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Files I/O (TXT · CSV · JSON)', flow: 'Pathlib → DictWriter → Replay Schema PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '11', folderName: 'week-11-exceptions-debugging', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Exceptions & Debugging', flow: 'Try/Except → Else/Finally → Arena Pytest PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Local Arena & Replay Pytest PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '12', folderName: 'week-12-testing-pytest', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Testing with Pytest', flow: 'Starter 4/4 Mutants → Multi-file 6/6 Faults PASS', status: 'Hoàn thành', note: 'Student self-check PASS · Reference tests PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
@@ -3130,7 +3130,8 @@
 
     function buildAiPrompt() {
       const sel = document.getElementById('prWeek');
-      const weekLabel = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : 'Python Journey';
+      const opt = (sel && sel.options && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex] : null;
+      const weekLabel = (opt && opt.text) ? opt.text : 'Python Journey';
       const goalKey = document.getElementById('prGoal').value;
       const style = document.getElementById('prStyle').value;
       const fileName = document.getElementById('prFile').value.trim();

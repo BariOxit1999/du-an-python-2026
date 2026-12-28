@@ -12,7 +12,8 @@
     focus: false,
     devTools: false,
     community: false,
-    adminTools: false
+    adminTools: false,
+    w09Lab: false
   };
 
   const PRO_PRESET = {
@@ -21,7 +22,8 @@
     focus: true,
     devTools: true,
     community: true,
-    adminTools: true
+    adminTools: true,
+    w09Lab: true
   };
 
   const FEATURE_GROUPS = [
@@ -88,6 +90,16 @@
         { label: 'Kanban · Calendar · Docs', icon: '🗂', run: () => switchView('workspace') },
         { label: 'AI Studio nâng cao', icon: '✦', run: () => switchView('ailab') },
         { label: 'Sức khỏe & Nhật ký Admin', icon: '🛡', run: () => { switchView('devops'); if (typeof switchDevOpsSubtab === 'function') switchDevOpsSubtab('health'); } }
+      ]
+    },
+    {
+      key: 'w09Lab',
+      title: 'Lab Dự án W09-W15 (Commerce & Marketing)',
+      desc: 'Phụ lục 13 đề tài nguồn mở C01–C06 & M01–M07, code mẫu Python Pyodide, Sandbox công thức Marketing/Đơn hàng và lộ trình W09→W15.',
+      items: [
+        { label: 'Lab 13 đề tài W09–W15', icon: '🧪', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('catalog'); else switchView('w09lab'); } },
+        { label: 'Sandbox Marketing & Đơn hàng', icon: '⚖', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('sandbox'); } },
+        { label: 'Lộ trình W09→W15 & Đạo đức', icon: '🗺', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('roadmap'); } }
       ]
     }
   ];
@@ -164,7 +176,7 @@
     const topBtn = document.getElementById('btnOpenCustomizer');
     if (topBtn) {
       topBtn.title = enabledCount > 0
-        ? ('Tùy chỉnh tiện ích (đang bật ' + enabledCount + '/6 nhóm mở rộng)')
+        ? ('Tùy chỉnh tiện ích (đang bật ' + enabledCount + '/' + FEATURE_GROUPS.length + ' nhóm mở rộng)')
         : 'Tùy chỉnh tiện ích (Chế độ Học tập Gọn nhẹ)';
     }
 
@@ -211,7 +223,7 @@
         '</button>' +
         '<button type="button" class="preset-card ' + (proActive ? 'active' : '') + '" onclick="applyFeaturePreset(\'pro\')">' +
           '<strong>🚀 Đầy đủ (Pro / Tất cả 80+ tính năng)</strong>' +
-          '<small>Bật ngay toàn bộ 6 nhóm mở rộng: Báo cáo, Biểu đồ, Tập trung, DevTools, Cộng đồng &amp; Quản trị.</small>' +
+          '<small>Bật ngay toàn bộ ' + FEATURE_GROUPS.length + ' nhóm mở rộng: Báo cáo, Biểu đồ, Tập trung, DevTools, Cộng đồng, Quản trị &amp; Lab W09–W15.</small>' +
         '</button>' +
       '</div>' +
       '<div class="feat-toggle-list">' + togglesHtml + '</div>' +
@@ -238,7 +250,7 @@
     saveVisibility();
     applyVisibilityToUI();
     renderCustomizerModal();
-    showToast(preset === 'pro' ? 'Đã bật Chế độ Đầy đủ (Pro — toàn bộ 6 nhóm tiện ích)!' : 'Đã chuyển về Chế độ Học tập Gọn nhẹ!');
+    showToast(preset === 'pro' ? ('Đã bật Chế độ Đầy đủ (Pro — toàn bộ ' + FEATURE_GROUPS.length + ' nhóm tiện ích)!') : 'Đã chuyển về Chế độ Học tập Gọn nhẹ!');
   };
 
   window.toggleFeatureGroup = function (key, checked) {
@@ -261,7 +273,7 @@
 
   PYJ.cmdProviders.push(function () {
     return [
-      { title: 'Mở Tùy chỉnh tiện ích (Ẩn / Hiện 6 nhóm tính năng)', tag: 'UI', run: () => openFeatureCustomizer() },
+      { title: 'Mở Tùy chỉnh tiện ích (Ẩn / Hiện ' + FEATURE_GROUPS.length + ' nhóm tính năng)', tag: 'UI', run: () => openFeatureCustomizer() },
       { title: 'Chuyển nhanh sang Chế độ Học tập Gọn nhẹ (Mặc định)', tag: 'LITE', run: () => applyFeaturePreset('lite') },
       { title: 'Chuyển nhanh sang Chế độ Đầy đủ Pro (Bật tất cả 80+ tính năng)', tag: 'PRO', run: () => applyFeaturePreset('pro') }
     ];

@@ -370,7 +370,11 @@
     const folderUrl = links.folder || 'https://github.com/BariOxit1999/du-an-python-2026';
 
     if (activeDetailTab === 'overview') {
+      const w09LabTile = (w.num === '09' || w.num === '15')
+        ? '<button type="button" class="ld-tile ld-tile-lab" onclick="openW09CommerceLab(\'catalog\')"><strong>🧪 Phòng Lab 13 đề tài Commerce &amp; Marketing</strong><small>Phụ lục C01–C06 &amp; M01–M07 · Code mẫu Python Pyodide · Sandbox công thức &amp; Lộ trình W09→W15</small></button>'
+        : '';
       const linkCards = [
+        w09LabTile,
         '<a class="ld-tile" href="' + esc(folderUrl) + '" target="_blank" rel="noopener"><strong>📂 Mở thư mục Google Drive ↗</strong><small>Xem toàn bộ tệp gốc của Tuần ' + esc(w.num) + '</small></a>',
         '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openDocReaderModal(\'' + esc(w.num) + '\')"><strong>📖 Đọc nhanh README / Tài liệu</strong><small>Xem trực tiếp Markdown &amp; PDF ngay trong trang</small></button>',
         links.exercises ? '<a class="ld-tile" href="' + esc(links.exercises) + '" target="_blank" rel="noopener"><strong>✏ Thư mục Bài tập (Exercises) ↗</strong><small>Mở danh sách bài tập thực hành</small></a>' : '',
@@ -402,8 +406,12 @@
     }
 
     if (activeDetailTab === 'practice') {
+      const w09LabPracticeTile = (w.num === '09' || w.num === '15')
+        ? '<button type="button" class="ld-tile ld-tile-lab" onclick="openW09CommerceLab(\'catalog\')"><strong>🧪 Phòng Lab 13 đề tài Commerce &amp; Marketing</strong><small>Chọn đề tài C01–C06 / M01–M07, nạp code mẫu Python &amp; thử Sandbox công thức offline</small></button>'
+        : '';
       body.innerHTML =
         '<div class="ld-action-grid">' +
+          w09LabPracticeTile +
           '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openCodeForWeek(\'' + esc(w.num) + '\')"><strong>▶ Mở trong Thực hành Code</strong><small>Chạy Python 3 ngay trên trình duyệt &amp; đọc/lưu file Tuần ' + esc(w.num) + '</small></button>' +
           '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openQuizModal(\'' + esc(w.num) + '\')"><strong>✓ Làm Trắc nghiệm Tuần ' + esc(w.num) + '</strong><small>Chọn 3–10 câu hỏi (AI Gemini hoặc Offline), chấm điểm thang 10</small></button>' +
           '<button type="button" class="ld-tile" onclick="askAiAboutDetailWeek()"><strong>✦ Hỏi Gia sư AI về tuần này</strong><small>Mở ngay AI Copilot với ngữ cảnh Tuần ' + esc(w.num) + '</small></button>' +

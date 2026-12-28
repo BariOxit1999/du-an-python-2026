@@ -2499,6 +2499,546 @@ body.portfolio-mode .app { grid-template-columns: 1fr !important; max-width: 112
   .cart-row { grid-template-columns: 1fr auto; }
 }
   </style>
+  <style id="pyj-css-m3_w09_comm_lab">
+/* =============================================================================
+   WEEK 09-15 LAB: MA NGUON MO THUONG MAI & MARKETING (13 DE TAI C01-C06 & M01-M07)
+   100% Theme-Adaptive CSS Variables (26+ Themes + B-Tech Hub Minimalist System)
+   ============================================================================= */
+
+#viewW09Lab {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.w09-head-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.w09-head-title h2 {
+  margin: 0 0 4px;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.w09-head-title p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  max-width: 72ch;
+  line-height: 1.5;
+}
+
+.w09-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.w09-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.w09-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.w09-tab-btn:hover { color: var(--ink); }
+.w09-tab-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.w09-selected-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.w09-selected-pill strong { color: var(--primary); }
+
+.w09-pane { display: none; }
+.w09-pane.active { display: block; }
+
+/* Ethics & Synthetic Data Notice Strip */
+.w09-notice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.w09-notice-strip strong { color: var(--ink); }
+
+/* Tab 1: Single Horizontal Filter Bar + Search + Clean 2-Action Cards */
+.w09-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.w09-chip-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  flex: 1 1 auto;
+}
+.w09-chip-strip::-webkit-scrollbar { display: none; }
+.w09-search-inp {
+  width: 240px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  outline: none;
+}
+.w09-search-inp:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.w09-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.w09-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-smooth), border-color 0.18s, box-shadow 0.18s;
+}
+.w09-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.w09-card.is-picked {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 44%);
+}
+.w09-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.w09-code-pill {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.w09-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.w09-badge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.w09-badge.track-b {
+  background: var(--ok-bg);
+  border-color: transparent;
+  color: var(--ok);
+}
+.w09-badge.track-c {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+}
+.w09-card-repo {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.w09-card-mvp {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+.w09-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.w09-card-foot .btn-primary { flex: 1; justify-content: center; }
+
+/* Topic Detail Modal */
+.modal-box.w09-detail-box { max-width: 720px; }
+.w09-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.w09-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.w09-edge-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.w09-license-warn {
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 0.79rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.w09-license-warn a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.w09-license-warn a:hover { text-decoration: underline; }
+.w09-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* Tab 2: Interactive Offline Sandbox (Marketing Metrics + Commerce Simulators) */
+.w09-sandbox-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.w09-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.w09-num-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.w09-ab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.w09-ab-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w09-ab-box > strong { font-size: 0.82rem; color: var(--ink); }
+.w09-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-metric-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.w09-metric-card.is-err {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.09);
+}
+.w09-metric-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.w09-metric-val {
+  font-family: var(--mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.w09-metric-card.is-err .w09-metric-val { color: #dc2626; }
+.w09-metric-formula {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.w09-metric-alert {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dc2626;
+  margin-top: 2px;
+}
+.w09-academic-note {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--ink);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+/* Commerce Cart & Order State Machine Simulator */
+.w09-sku-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.w09-sku-table th,
+.w09-sku-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.w09-sku-table th {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.w09-state-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.w09-st-node {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+.w09-st-node.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+.w09-st-node.is-cancel.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+.w09-log-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.w09-log-ok { color: var(--ok); }
+.w09-log-err { color: #dc2626; font-weight: 700; }
+
+/* Tab 3: W09 -> W15 Roadmap & 5 Ethics Checklist */
+.w09-road-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 18px;
+}
+.w09-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-stage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.w09-stage-item.done {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.w09-stage-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.w09-stage-meta strong {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.w09-stage-meta span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.w09-stage-ev {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.w09-ethics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-ethic-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.w09-ethic-card.done {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.w09-ethic-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.w09-ethic-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.w09-ethic-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Week 09/15 Detail Drawer Entry Tile Highlight */
+.ld-tile.ld-tile-lab {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.ld-tile.ld-tile-lab strong { color: var(--primary); }
+
+@media (max-width: 1200px) {
+  .w09-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w09-sim-grid,
+  .w09-road-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 780px) {
+  .w09-topic-grid,
+  .w09-detail-grid,
+  .w09-num-grid,
+  .w09-ab-grid { grid-template-columns: 1fr; }
+  .w09-seg-tabs { width: 100%; overflow-x: auto; }
+  .w09-tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.78rem; }
+  .w09-search-inp { width: 100%; }
+}
+  </style>
   <style id="pyj-css-z_workspace_shell">
 /* ==========================================================================
    FRIENDLY LEARNING HUB SHELL — AZOTA + STUDY4 + PARROTO + YOUTUBE + PINTEREST + CANVA
@@ -6226,7 +6766,7 @@ html.pyj-theme-snap *, html.pyj-theme-snap *::before, html.pyj-theme-snap *::aft
       { num: '06', folderName: 'week-06-loops', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Loops (for · while)', flow: 'Range/Zip → Countdown → Comprehension PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '07', folderName: 'week-07-functions-scope', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Functions & Decomposition', flow: 'Return → Params → Scope → Toolkit PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Personal Utility Toolkit.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '08', folderName: 'week-08-dicts-sets', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Dictionaries & Sets', flow: 'Freq → Nested → Set Ops → Decision PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Decision Dashboard.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
-      { num: '09', folderName: 'week-09-midterm-project', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Midterm Project (2 Tracks)', flow: 'Student Manager + VuaCoc Bot V1 → PASS', status: 'Hoàn thành', note: 'Reference & Catalog (20 nguồn / 10 tiêu chí) PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
+      { num: '09', folderName: 'week-09-midterm-project', phase: 'Giai đoạn 2 · Cấu trúc dữ liệu', title: 'Midterm Project (2 Tracks)', flow: 'Student Manager + VuaCoc Bot V1 → PASS', status: 'Hoàn thành', note: 'Reference & Catalog (20 nguồn cốt lõi + phụ lục 13 đề tài Commerce & Marketing C01–C06, M01–M07 / 10 tiêu chí) PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '10', folderName: 'week-10-files-csv-json', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Files I/O (TXT · CSV · JSON)', flow: 'Pathlib → DictWriter → Replay Schema PASS', status: 'Hoàn thành', note: 'Practice 3/3 PASS · Solution checks PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '11', folderName: 'week-11-exceptions-debugging', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Exceptions & Debugging', flow: 'Try/Except → Else/Finally → Arena Pytest PASS', status: 'Hoàn thành', note: 'Practice 4/4 PASS · Local Arena & Replay Pytest PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
       { num: '12', folderName: 'week-12-testing-pytest', phase: 'Giai đoạn 3 · Dữ liệu & Hệ thống', title: 'Testing with Pytest', flow: 'Starter 4/4 Mutants → Multi-file 6/6 Faults PASS', status: 'Hoàn thành', note: 'Student self-check PASS · Reference tests PASS.', updatedAt: 'Offline catalog', links: { folder: 'https://github.com/BariOxit1999/du-an-python-2026' } },
@@ -6700,7 +7240,8 @@ html.pyj-theme-snap *, html.pyj-theme-snap *::before, html.pyj-theme-snap *::aft
 
     function buildAiPrompt() {
       const sel = document.getElementById('prWeek');
-      const weekLabel = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : 'Python Journey';
+      const opt = (sel && sel.options && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex] : null;
+      const weekLabel = (opt && opt.text) ? opt.text : 'Python Journey';
       const goalKey = document.getElementById('prGoal').value;
       const style = document.getElementById('prStyle').value;
       const fileName = document.getElementById('prFile').value.trim();
@@ -15289,6 +15830,1618 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
   });
 })();
   </script>
+  <script id="pyj-mod-m3a_w09_comm_data">
+// =============================================================================
+// PHỤ LỤC WEEK 09-15: DỮ LIỆU 13 ĐỀ TÀI THƯƠNG MẠI & MARKETING (C01-C06, M01-M07)
+// Kèm 13 bộ code mẫu Python 3.12+ thuần (dữ liệu giả lập, VND số nguyên, có assert)
+// Nguồn đối chiếu: python-journey-main/weeks/week-09-midterm-project/project-ideas/commerce-marketing-open-source.md
+// =============================================================================
+(function () {
+  const TOPICS = [
+    {
+      id: 'C01',
+      name: 'Saleor',
+      repoUrl: 'https://github.com/saleor/saleor',
+      domain: 'commerce',
+      topic: 'Commerce API',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Giỏ hàng & kiểm tra tồn kho (VND số nguyên)',
+      input: 'Danh sách SKU, đơn giá VND (int), tồn kho; giỏ gồm (SKU, số lượng).',
+      output: 'Hóa đơn tạm tính, tổng tiền (VND nguyên), số lượng tồn dự kiến.',
+      edges: [
+        'SKU không tồn tại trong danh mục',
+        'Số lượng <= 0 (0 hoặc số âm)',
+        'Mua vượt số lượng tồn kho hiện có',
+        'Không trừ tồn kho khi đơn hàng bị lỗi (giữ nguyên trạng thái kho)'
+      ],
+      afterW09: 'W10 lưu JSON; W13 mô phỏng API nội bộ; W15 xây service + tests/CLI. Không gọi Saleor thật.',
+      starterFile: 'c01_saleor_cart_mvp.py',
+      starterCode: [
+        '"""C01 (Saleor-inspired) — Giỏ hàng & kiểm tra tồn kho (dữ liệu giả lập, VND int)."""',
+        '',
+        'def checkout_cart(catalog: dict[str, dict[str, int]], cart: list[tuple[str, int]]) -> dict:',
+        '    """Tính hóa đơn tạm tính và chỉ trừ tồn khi toàn bộ giỏ hợp lệ."""',
+        '    if not cart:',
+        '        return {"ok": False, "error": "Giỏ hàng rỗng", "stock": {k: v["stock"] for k, v in catalog.items()}}',
+        '    demand: dict[str, int] = {}',
+        '    for sku, qty in cart:',
+        '        if sku not in catalog:',
+        '            return {"ok": False, "error": f"SKU lạ: {sku}", "stock": {k: v["stock"] for k, v in catalog.items()}}',
+        '        if not isinstance(qty, int) or isinstance(qty, bool) or qty <= 0:',
+        '            return {"ok": False, "error": f"Số lượng không hợp lệ cho {sku}: {qty}", "stock": {k: v["stock"] for k, v in catalog.items()}}',
+        '        demand[sku] = demand.get(sku, 0) + qty',
+        '    for sku, total_qty in demand.items():',
+        '        if total_qty > catalog[sku]["stock"]:',
+        '            return {"ok": False, "error": f"Vượt tồn kho {sku} (cần {total_qty}, còn {catalog[sku][\'stock\']})", "stock": {k: v["stock"] for k, v in catalog.items()}}',
+        '    lines = []',
+        '    total_vnd = 0',
+        '    next_stock = {k: v["stock"] for k, v in catalog.items()}',
+        '    for sku, total_qty in demand.items():',
+        '        price = catalog[sku]["price_vnd"]',
+        '        line_total = price * total_qty',
+        '        total_vnd += line_total',
+        '        next_stock[sku] -= total_qty',
+        '        lines.append({"sku": sku, "qty": total_qty, "line_vnd": line_total})',
+        '    return {"ok": True, "lines": lines, "total_vnd": total_vnd, "stock": next_stock}',
+        '',
+        'MOCK_CATALOG = {',
+        '    "BOOK-PY": {"price_vnd": 120000, "stock": 5},',
+        '    "MUG-DEV": {"price_vnd": 85000, "stock": 2},',
+        '}',
+        'res_ok = checkout_cart(MOCK_CATALOG, [("BOOK-PY", 2), ("MUG-DEV", 1)])',
+        'assert res_ok["ok"] and res_ok["total_vnd"] == 325000 and res_ok["stock"]["BOOK-PY"] == 3',
+        'res_bad_sku = checkout_cart(MOCK_CATALOG, [("UNKNOWN", 1)])',
+        'assert not res_bad_sku["ok"] and res_bad_sku["stock"]["BOOK-PY"] == 5',
+        'res_over = checkout_cart(MOCK_CATALOG, [("MUG-DEV", 9)])',
+        'assert not res_over["ok"] and res_over["stock"]["MUG-DEV"] == 2',
+        'assert not checkout_cart(MOCK_CATALOG, [("BOOK-PY", 0)])["ok"]',
+        'print("C01 PASS — Hóa đơn hợp lệ:", res_ok)'
+      ].join('\n')
+    },
+    {
+      id: 'C02',
+      name: 'Django Oscar',
+      repoUrl: 'https://github.com/django-oscar/django-oscar',
+      domain: 'commerce',
+      topic: 'E-commerce / promotion',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Công cụ mã khuyến mãi giỏ hàng (ngưỡng tối thiểu, VND int)',
+      input: 'Giỏ hàng và mã khuyến mãi giả lập, quy định ngưỡng đơn tối thiểu.',
+      output: 'Chiết khấu hợp lệ và số tiền phải trả (VND nguyên).',
+      edges: [
+        'Mã hết hạn hoặc không tồn tại',
+        'Tổng tiền giỏ hàng bằng 0 hoặc âm',
+        'Chưa đạt ngưỡng đơn tối thiểu',
+        'Mức giảm lớn hơn tiền hàng (chặn âm, tiền trả tối thiểu 0đ hoặc từ chối)'
+      ],
+      afterW09: 'W13 tìm hiểu cấu trúc views/service; W15 kiểm thử nhiều chính sách giảm giá kết hợp.',
+      starterFile: 'c02_oscar_promo_mvp.py',
+      starterCode: [
+        '"""C02 (Django Oscar-inspired) — Mã khuyến mãi giỏ hàng (dữ liệu giả lập, VND int)."""',
+        '',
+        'MOCK_PROMOS = {',
+        '    "GIAM20K": {"type": "fixed", "value": 20000, "min_vnd": 100000, "active": True},',
+        '    "SALE10":  {"type": "percent", "value": 10, "min_vnd": 50000, "active": True},',
+        '    "BIG500K": {"type": "fixed", "value": 500000, "min_vnd": 100000, "active": True},',
+        '    "OLD2025": {"type": "fixed", "value": 30000, "min_vnd": 50000, "active": False},',
+        '}',
+        '',
+        'def apply_promo(subtotal_vnd: int, code: str) -> dict:',
+        '    if not isinstance(subtotal_vnd, int) or isinstance(subtotal_vnd, bool) or subtotal_vnd <= 0:',
+        '        return {"ok": False, "error": "Tổng tiền hàng phải > 0 VND", "discount_vnd": 0, "payable_vnd": max(0, subtotal_vnd if isinstance(subtotal_vnd, int) else 0)}',
+        '    promo = MOCK_PROMOS.get(code.strip().upper())',
+        '    if not promo:',
+        '        return {"ok": False, "error": "Mã khuyến mãi không tồn tại", "discount_vnd": 0, "payable_vnd": subtotal_vnd}',
+        '    if not promo["active"]:',
+        '        return {"ok": False, "error": "Mã khuyến mãi đã hết hạn", "discount_vnd": 0, "payable_vnd": subtotal_vnd}',
+        '    if subtotal_vnd < promo["min_vnd"]:',
+        '        return {"ok": False, "error": f"Chưa đạt ngưỡng tối thiểu {promo[\'min_vnd\']:,} VND", "discount_vnd": 0, "payable_vnd": subtotal_vnd}',
+        '    raw_disc = (subtotal_vnd * promo["value"]) // 100 if promo["type"] == "percent" else promo["value"]',
+        '    capped_disc = min(raw_disc, subtotal_vnd)',
+        '    return {"ok": True, "discount_vnd": capped_disc, "payable_vnd": subtotal_vnd - capped_disc, "capped": raw_disc > subtotal_vnd}',
+        '',
+        'r1 = apply_promo(150000, "GIAM20K")',
+        'assert r1["ok"] and r1["discount_vnd"] == 20000 and r1["payable_vnd"] == 130000',
+        'r_cap = apply_promo(150000, "BIG500K")',
+        'assert r_cap["ok"] and r_cap["payable_vnd"] == 0 and r_cap["capped"]',
+        'assert not apply_promo(0, "GIAM20K")["ok"]',
+        'assert not apply_promo(150000, "OLD2025")["ok"]',
+        'assert not apply_promo(150000, "FAKE")["ok"]',
+        'print("C02 PASS — Giảm chuẩn:", r1, "| Giới hạn tiền hàng:", r_cap)'
+      ].join('\n')
+    },
+    {
+      id: 'C03',
+      name: 'ERPNext',
+      repoUrl: 'https://github.com/frappe/erpnext',
+      domain: 'commerce',
+      topic: 'ERP / inventory',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Quản lý kho & đề xuất nhập hàng tự động',
+      input: 'Danh sách tồn kho, mức tồn tối thiểu và dự báo bán hàng giả lập.',
+      output: 'Danh sách SKU cần nhập thêm và số lượng gợi ý.',
+      edges: [
+        'SKU bị trùng lặp trong dữ liệu đầu vào',
+        'Số tồn kho hoặc mức tối thiểu bị âm',
+        'Số lượng bán ghi nhận vượt quá tồn kho hiện có'
+      ],
+      afterW09: 'W10 lưu CSV/JSON tồn kho; W15 quản lý purchase orders giả lập và báo cáo nhập hàng.',
+      starterFile: 'c03_erpnext_inventory_mvp.py',
+      starterCode: [
+        '"""C03 (ERPNext-inspired) — Quản lý kho & đề xuất nhập hàng (dữ liệu giả lập)."""',
+        '',
+        'def plan_restock(items: list[dict]) -> dict:',
+        '    seen: set[str] = set()',
+        '    errors: list[str] = []',
+        '    suggestions: list[dict] = []',
+        '    for row in items:',
+        '        sku = str(row.get("sku", "")).strip()',
+        '        if not sku or sku in seen:',
+        '            errors.append(f"SKU rỗng hoặc trùng: {sku}")',
+        '            continue',
+        '        seen.add(sku)',
+        '        stock, min_lvl, sold, forecast = row["stock"], row["min_level"], row.get("sold", 0), row["forecast"]',
+        '        if stock < 0 or min_lvl < 0 or forecast < 0 or sold < 0:',
+        '            errors.append(f"Giá trị âm tại {sku}")',
+        '            continue',
+        '        if sold > stock:',
+        '            errors.append(f"Bán vượt tồn kho tại {sku} ({sold} > {stock})")',
+        '            continue',
+        '        remain = stock - sold',
+        '        target = min_lvl + forecast',
+        '        if remain < target:',
+        '            suggestions.append({"sku": sku, "remain": remain, "order_qty": target - remain})',
+        '    return {"suggestions": suggestions, "errors": errors}',
+        '',
+        'MOCK_ITEMS = [',
+        '    {"sku": "PEN-01", "stock": 20, "min_level": 10, "sold": 14, "forecast": 15},',
+        '    {"sku": "NOTE-02", "stock": 50, "min_level": 10, "sold": 5, "forecast": 10},',
+        '    {"sku": "PEN-01", "stock": 10, "min_level": 5, "sold": 0, "forecast": 5},',
+        '    {"sku": "BAD-NEG", "stock": -2, "min_level": 5, "sold": 0, "forecast": 5},',
+        '    {"sku": "OVER-SOLD", "stock": 4, "min_level": 5, "sold": 9, "forecast": 5},',
+        ']',
+        'out = plan_restock(MOCK_ITEMS)',
+        'assert len(out["suggestions"]) == 1 and out["suggestions"][0]["order_qty"] == 19',
+        'assert len(out["errors"]) == 3',
+        'print("C03 PASS — Gợi ý nhập:", out["suggestions"], "| Lỗi phát hiện:", len(out["errors"]))'
+      ].join('\n')
+    },
+    {
+      id: 'C04',
+      name: 'Odoo',
+      repoUrl: 'https://github.com/odoo/odoo',
+      domain: 'commerce',
+      topic: 'CRM / sales operations',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Theo dõi pipeline khách hàng tiềm năng (CRM)',
+      input: 'Leads giả lập gồm mã lead, nguồn, giai đoạn và giá trị dự kiến (VND int).',
+      output: 'Số lead từng giai đoạn và tổng giá trị cơ hội.',
+      edges: [
+        'Trạng thái / giai đoạn lạ không thuộc pipeline chuẩn',
+        'Lead bị trùng mã định danh',
+        'Giá trị cơ hội âm (không dùng dữ liệu khách hàng thật)'
+      ],
+      afterW09: 'W10 lưu CSV; W13 xây adapter nội bộ; W15 phát triển CRM mini-project có pytest.',
+      starterFile: 'c04_odoo_crm_pipeline_mvp.py',
+      starterCode: [
+        '"""C04 (Odoo-inspired) — Pipeline khách hàng tiềm năng CRM (dữ liệu giả lập, VND int)."""',
+        '',
+        'VALID_STAGES = ("new", "qualified", "proposal", "won", "lost")',
+        '',
+        'def summarize_pipeline(leads: list[dict]) -> dict:',
+        '    seen_ids: set[str] = set()',
+        '    by_stage = {st: {"count": 0, "value_vnd": 0} for st in VALID_STAGES}',
+        '    rejected: list[str] = []',
+        '    for ld in leads:',
+        '        lid = str(ld.get("id", "")).strip()',
+        '        stage = str(ld.get("stage", "")).strip().lower()',
+        '        val = ld.get("value_vnd", -1)',
+        '        if not lid or lid in seen_ids:',
+        '            rejected.append(f"Lead trùng/rỗng: {lid}")',
+        '            continue',
+        '        if stage not in by_stage:',
+        '            rejected.append(f"Giai đoạn lạ ({lid}): {stage}")',
+        '            continue',
+        '        if not isinstance(val, int) or isinstance(val, bool) or val < 0:',
+        '            rejected.append(f"Giá trị âm/không hợp lệ ({lid}): {val}")',
+        '            continue',
+        '        seen_ids.add(lid)',
+        '        by_stage[stage]["count"] += 1',
+        '        by_stage[stage]["value_vnd"] += val',
+        '    total_open = sum(by_stage[s]["value_vnd"] for s in ("new", "qualified", "proposal"))',
+        '    return {"by_stage": by_stage, "open_pipeline_vnd": total_open, "rejected": rejected}',
+        '',
+        'MOCK_LEADS = [',
+        '    {"id": "L01", "stage": "qualified", "value_vnd": 15000000},',
+        '    {"id": "L02", "stage": "proposal", "value_vnd": 25000000},',
+        '    {"id": "L01", "stage": "won", "value_vnd": 10000000},',
+        '    {"id": "L03", "stage": "magic", "value_vnd": 5000000},',
+        '    {"id": "L04", "stage": "new", "value_vnd": -200000},',
+        ']',
+        'rep = summarize_pipeline(MOCK_LEADS)',
+        'assert rep["open_pipeline_vnd"] == 40000000 and len(rep["rejected"]) == 3',
+        'print("C04 PASS — Pipeline mở:", f"{rep[\'open_pipeline_vnd\']:,} VND | Loại:", len(rep["rejected"]))'
+      ].join('\n')
+    },
+    {
+      id: 'C05',
+      name: 'Pretix',
+      repoUrl: 'https://github.com/pretix/pretix',
+      domain: 'commerce',
+      topic: 'Event commerce / tickets',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Đăng ký vé sự kiện không thanh toán',
+      input: 'Sức chứa từng hạng vé, mã đăng ký giả lập và số ghế yêu cầu.',
+      output: 'Số vé còn lại, trạng thái xác nhận đăng ký hoặc từ chối.',
+      edges: [
+        'Đặt vượt quá sức chứa còn lại',
+        'Số vé yêu cầu <= 0 (0 hoặc âm)',
+        'Double booking bằng ID đăng ký trùng lặp'
+      ],
+      afterW09: 'W10 lưu JSON persistence; W12 kiểm thử biên với pytest; W15 demo ticket app offline.',
+      starterFile: 'c05_pretix_tickets_mvp.py',
+      starterCode: [
+        '"""C05 (Pretix-inspired) — Đăng ký vé sự kiện offline không thanh toán (dữ liệu giả lập)."""',
+        '',
+        'def register_tickets(capacity: dict[str, int], requests: list[dict]) -> dict:',
+        '    remain = dict(capacity)',
+        '    booked_ids: set[str] = set()',
+        '    results: list[dict] = []',
+        '    for req in requests:',
+        '        rid, tier, seats = req["reg_id"], req["tier"], req["seats"]',
+        '        if rid in booked_ids:',
+        '            results.append({"reg_id": rid, "ok": False, "reason": "Trùng ID (double booking)"})',
+        '            continue',
+        '        if tier not in remain:',
+        '            results.append({"reg_id": rid, "ok": False, "reason": "Hạng vé không tồn tại"})',
+        '            continue',
+        '        if not isinstance(seats, int) or isinstance(seats, bool) or seats <= 0:',
+        '            results.append({"reg_id": rid, "ok": False, "reason": "Số vé phải > 0"})',
+        '            continue',
+        '        if seats > remain[tier]:',
+        '            results.append({"reg_id": rid, "ok": False, "reason": "Vượt sức chứa còn lại"})',
+        '            continue',
+        '        remain[tier] -= seats',
+        '        booked_ids.add(rid)',
+        '        results.append({"reg_id": rid, "ok": True, "tier": tier, "seats": seats})',
+        '    return {"remaining": remain, "results": results}',
+        '',
+        'out = register_tickets({"STD": 5, "VIP": 2}, [',
+        '    {"reg_id": "R1", "tier": "STD", "seats": 3},',
+        '    {"reg_id": "R1", "tier": "STD", "seats": 1},',
+        '    {"reg_id": "R2", "tier": "STD", "seats": 4},',
+        '    {"reg_id": "R3", "tier": "VIP", "seats": -1},',
+        '])',
+        'assert out["remaining"]["STD"] == 2 and out["results"][0]["ok"]',
+        'assert all(not r["ok"] for r in out["results"][1:])',
+        'print("C05 PASS — Vé còn:", out["remaining"])'
+      ].join('\n')
+    },
+    {
+      id: 'C06',
+      name: 'Medusa',
+      repoUrl: 'https://github.com/medusajs/medusa',
+      domain: 'commerce',
+      topic: 'Headless commerce comparison',
+      lang: 'TypeScript',
+      track: 'C',
+      mvp: 'Bộ máy chuyển trạng thái đơn hàng (Order State Machine)',
+      input: 'Đơn hàng và các trạng thái giả lập: new / paid / packed / shipped / cancelled.',
+      output: 'Trạng thái mới hợp lệ và nhật ký hành động (audit log).',
+      edges: [
+        'Chuyển ngược shipped -> new',
+        'Chuyển giao hàng (packed/shipped) khi đơn chưa paid',
+        'Hủy đơn trùng nhiều lần (cancelled -> cancelled) hoặc hủy đơn đã shipped'
+      ],
+      afterW09: 'W13 đối chiếu kiến trúc headless commerce API; không yêu cầu học TypeScript hay cài Medusa.',
+      starterFile: 'c06_medusa_order_fsm_mvp.py',
+      starterCode: [
+        '"""C06 (Medusa-inspired) — Bộ máy trạng thái đơn hàng (dữ liệu giả lập)."""',
+        '',
+        'ALLOWED_TRANSITIONS: dict[str, set[str]] = {',
+        '    "new": {"paid", "cancelled"},',
+        '    "paid": {"packed", "cancelled"},',
+        '    "packed": {"shipped", "cancelled"},',
+        '    "shipped": set(),',
+        '    "cancelled": set(),',
+        '}',
+        '',
+        'def transition_order(order: dict, next_state: str) -> tuple[bool, str]:',
+        '    cur = order["state"]',
+        '    if next_state not in ALLOWED_TRANSITIONS:',
+        '        return False, f"Trạng thái lạ: {next_state}"',
+        '    if next_state not in ALLOWED_TRANSITIONS[cur]:',
+        '        return False, f"Từ chối chuyển bất hợp lệ: {cur} -> {next_state}"',
+        '    order["state"] = next_state',
+        '    order["log"].append(f"{cur} -> {next_state}")',
+        '    return True, f"Hợp lệ: {cur} -> {next_state}"',
+        '',
+        'ord1 = {"id": "ORD-01", "state": "new", "log": []}',
+        'assert not transition_order(ord1, "shipped")[0]  # Chưa paid',
+        'assert transition_order(ord1, "paid")[0]',
+        'assert transition_order(ord1, "packed")[0]',
+        'assert transition_order(ord1, "shipped")[0]',
+        'assert not transition_order(ord1, "new")[0]      # Không quay ngược',
+        'ord2 = {"id": "ORD-02", "state": "new", "log": []}',
+        'assert transition_order(ord2, "cancelled")[0]',
+        'assert not transition_order(ord2, "cancelled")[0]  # Không hủy trùng',
+        'print("C06 PASS — Nhật ký ORD-01:", ord1["log"])'
+      ].join('\n')
+    },
+    {
+      id: 'M01',
+      name: 'Wagtail',
+      repoUrl: 'https://github.com/wagtail/wagtail',
+      domain: 'marketing',
+      topic: 'Content marketing / CMS',
+      lang: 'Python',
+      track: 'B',
+      mvp: 'Lịch biên tập bài viết & trạng thái duyệt nội dung',
+      input: 'Danh sách bài viết giả lập: slug, chủ đề, ngày dự kiến (YYYY-MM-DD), trạng thái.',
+      output: 'Lịch đăng hợp lệ, danh sách bài trễ hạn và thống kê theo chủ đề.',
+      edges: [
+        'Trùng slug giữa các bài viết',
+        'Ngày dự kiến sai định dạng hoặc không có thật (vd 2026-02-30)',
+        'Cố đăng (published) khi bài viết chưa qua bước duyệt (approved)'
+      ],
+      afterW09: 'W10 lưu JSON; W13 làm quen mô hình web CMS; W15 portfolio về content operations.',
+      starterFile: 'm01_wagtail_editorial_mvp.py',
+      starterCode: [
+        '"""M01 (Wagtail-inspired) — Lịch biên tập bài viết & duyệt nội dung (dữ liệu giả lập)."""',
+        'from datetime import date',
+        '',
+        'def build_editorial_schedule(posts: list[dict], today_iso: str) -> dict:',
+        '    today = date.fromisoformat(today_iso)',
+        '    slugs: set[str] = set()',
+        '    schedule, overdue, errors = [], [], []',
+        '    by_topic: dict[str, int] = {}',
+        '    for p in posts:',
+        '        slug = p["slug"].strip().lower()',
+        '        if not slug or slug in slugs:',
+        '            errors.append(f"Trùng/rỗng slug: {slug}")',
+        '            continue',
+        '        try:',
+        '            pub_dt = date.fromisoformat(p["due_date"])',
+        '        except ValueError:',
+        '            errors.append(f"Ngày không hợp lệ ({slug}): {p[\'due_date\']}")',
+        '            continue',
+        '        if p["status"] == "published" and not p.get("approved", False):',
+        '            errors.append(f"Cấm đăng khi chưa duyệt: {slug}")',
+        '            continue',
+        '        slugs.add(slug)',
+        '        schedule.append(p)',
+        '        by_topic[p["topic"]] = by_topic.get(p["topic"], 0) + 1',
+        '        if p["status"] != "published" and pub_dt < today:',
+        '            overdue.append(slug)',
+        '    return {"schedule": schedule, "overdue": overdue, "by_topic": by_topic, "errors": errors}',
+        '',
+        'MOCK_POSTS = [',
+        '    {"slug": "python-tips", "topic": "Python", "due_date": "2026-10-01", "status": "draft", "approved": False},',
+        '    {"slug": "python-tips", "topic": "Python", "due_date": "2026-10-15", "status": "approved", "approved": True},',
+        '    {"slug": "bad-date", "topic": "QA", "due_date": "2026-02-30", "status": "draft", "approved": False},',
+        '    {"slug": "unapproved-pub", "topic": "SEO", "due_date": "2026-10-20", "status": "published", "approved": False},',
+        ']',
+        'res = build_editorial_schedule(MOCK_POSTS, "2026-10-10")',
+        'assert res["overdue"] == ["python-tips"] and len(res["errors"]) == 3',
+        'print("M01 PASS — Trễ hạn:", res["overdue"], "| Lỗi bị chặn:", len(res["errors"]))'
+      ].join('\n')
+    },
+    {
+      id: 'M02',
+      name: 'PostHog',
+      repoUrl: 'https://github.com/PostHog/posthog',
+      domain: 'marketing',
+      topic: 'Product analytics / funnel',
+      lang: 'Python + đa ngôn ngữ',
+      track: 'C',
+      mvp: 'Đo phễu chuyển đổi visit → signup → purchase (anonymous ID mẫu)',
+      input: 'Danh sách sự kiện giả lập (anon_id, event) với 3 bước: visit, signup, purchase.',
+      output: 'Số anonymous ID ở từng bước phễu và tỷ lệ chuyển đổi minh bạch (trả N/A nếu mẫu 0).',
+      edges: [
+        'Sự kiện bị trùng lặp cho cùng 1 anonymous ID',
+        'Thiếu bước trung gian (có purchase nhưng không có visit/signup)',
+        'Mẫu bằng 0 (trả N/A, tuyệt đối không chia 0; không theo dõi người dùng thật)'
+      ],
+      afterW09: 'W10 đọc CSV; W15 dashboard cohort/funnel với dữ liệu giả lập được phép.',
+      starterFile: 'm02_posthog_funnel_mvp.py',
+      starterCode: [
+        '"""M02 (PostHog-inspired) — Đo phễu visit -> signup -> purchase (dữ liệu giả lập, không tracking thật)."""',
+        '',
+        'def compute_funnel(events: list[tuple[str, str]]) -> dict:',
+        '    user_steps: dict[str, set[str]] = {}',
+        '    for anon_id, ev in events:',
+        '        user_steps.setdefault(anon_id, set()).add(ev)',
+        '    visits = {u for u, s in user_steps.items() if "visit" in s}',
+        '    signups = {u for u in visits if "signup" in user_steps[u]}',
+        '    purchases = {u for u in signups if "purchase" in user_steps[u]}',
+        '    skipped = [u for u, s in user_steps.items() if ("purchase" in s and "signup" not in s)]',
+        '    rate = round(len(purchases) / len(visits) * 100, 2) if visits else None',
+        '    return {',
+        '        "visit": len(visits), "signup": len(signups), "purchase": len(purchases),',
+        '        "conversion_pct": rate if rate is not None else "N/A", "skipped_step_ids": skipped',
+        '    }',
+        '',
+        'MOCK_EVENTS = [',
+        '    ("u1", "visit"), ("u1", "visit"), ("u1", "signup"), ("u1", "purchase"),',
+        '    ("u2", "visit"), ("u2", "signup"),',
+        '    ("u3", "purchase"),  # Thiếu bước visit/signup',
+        ']',
+        'f1 = compute_funnel(MOCK_EVENTS)',
+        'assert f1["visit"] == 2 and f1["purchase"] == 1 and f1["conversion_pct"] == 50.0',
+        'assert f1["skipped_step_ids"] == ["u3"]',
+        'assert compute_funnel([])["conversion_pct"] == "N/A"',
+        'print("M02 PASS — Phễu giả lập:", f1)'
+      ].join('\n')
+    },
+    {
+      id: 'M03',
+      name: 'Umami',
+      repoUrl: 'https://github.com/umami-software/umami',
+      domain: 'marketing',
+      topic: 'Privacy-first marketing analytics',
+      lang: 'TypeScript',
+      track: 'B',
+      mvp: 'Báo cáo hiệu quả chiến dịch UTM (không cookie/tracking thật)',
+      input: 'Dữ liệu giả lập: campaign, channel, visits, conversions.',
+      output: 'Bảng conversion rate từng kênh và xác định kênh hiệu quả nhất (dữ liệu hợp lệ).',
+      edges: [
+        'visits = 0 (trả N/A, không chia 0)',
+        'Trùng tên chiến dịch (duplicate campaign)',
+        'Dữ liệu bất hợp lệ: conversions > visits hoặc số âm'
+      ],
+      afterW09: 'W10 import CSV; W15 dashboard marketing privacy-first không dùng cookie hay user tracking.',
+      starterFile: 'm03_umami_utm_mvp.py',
+      starterCode: [
+        '"""M03 (Umami-inspired) — Báo cáo chiến dịch UTM (dữ liệu giả lập, privacy-first)."""',
+        '',
+        'def analyze_utm(rows: list[dict]) -> dict:',
+        '    seen: set[str] = set()',
+        '    report, alerts = [], []',
+        '    for r in rows:',
+        '        key = f"{r[\'campaign\']}::{r[\'channel\']}"',
+        '        if key in seen:',
+        '            alerts.append(f"Trùng chiến dịch: {key}")',
+        '            continue',
+        '        seen.add(key)',
+        '        v, c = r["visits"], r["conversions"]',
+        '        if v < 0 or c < 0:',
+        '            alerts.append(f"Số âm tại {key}")',
+        '            continue',
+        '        if c > v:',
+        '            alerts.append(f"Lỗi conversions > visits tại {key} ({c} > {v})")',
+        '            continue',
+        '        rate = round(c / v * 100, 2) if v > 0 else None',
+        '        report.append({"campaign": r["campaign"], "channel": r["channel"], "rate_pct": rate if rate is not None else "N/A"})',
+        '    valid = [x for x in report if isinstance(x["rate_pct"], (int, float))]',
+        '    best = max(valid, key=lambda x: x["rate_pct"]) if valid else None',
+        '    return {"report": report, "best": best, "alerts": alerts}',
+        '',
+        'MOCK_UTM = [',
+        '    {"campaign": "back2school", "channel": "search", "visits": 200, "conversions": 18},',
+        '    {"campaign": "back2school", "channel": "social", "visits": 0, "conversions": 0},',
+        '    {"campaign": "back2school", "channel": "search", "visits": 50, "conversions": 5},',
+        '    {"campaign": "bad_case", "channel": "email", "visits": 10, "conversions": 15},',
+        ']',
+        'out = analyze_utm(MOCK_UTM)',
+        'assert out["best"]["channel"] == "search" and out["report"][1]["rate_pct"] == "N/A"',
+        'assert len(out["alerts"]) == 2',
+        'print("M03 PASS — Kênh tốt nhất:", out["best"], "| Cảnh báo:", out["alerts"])'
+      ].join('\n')
+    },
+    {
+      id: 'M04',
+      name: 'Mautic',
+      repoUrl: 'https://github.com/mautic/mautic',
+      domain: 'marketing',
+      topic: 'Marketing automation / CRM',
+      lang: 'PHP',
+      track: 'C',
+      mvp: 'Phân nhóm khách hàng theo quy tắc & gợi ý chiến dịch (không gửi thư)',
+      input: 'Hồ sơ khách hàng tổng hợp/giả lập: sở thích, lịch sử mua (VND int), trạng thái opt-in.',
+      output: 'Nhóm khách hàng phân loại theo quy tắc và chiến dịch gợi ý (chỉ mô phỏng, không gửi thư).',
+      edges: [
+        'Khách hàng chưa đồng ý nhận tin (opt_in = False)',
+        'Hồ sơ thiếu dữ liệu bắt buộc',
+        'Khách hàng đã hủy đăng ký (unsubscribed = True) phải bị loại hoàn toàn'
+      ],
+      afterW09: 'W15 xây journey simulator kèm audit log; tuyệt đối không gọi là "AI huấn luyện" và không gửi spam.',
+      starterFile: 'm04_mautic_segment_mvp.py',
+      starterCode: [
+        '"""M04 (Mautic-inspired) — Phân nhóm khách hàng rule-based (dữ liệu giả lập, không gửi thư)."""',
+        '',
+        'def segment_profiles(profiles: list[dict]) -> dict:',
+        '    segments: dict[str, list[str]] = {"vip_loyalty": [], "new_welcome": [], "general_tips": []}',
+        '    skipped: list[str] = []',
+        '    for p in profiles:',
+        '        pid = p.get("id")',
+        '        if not pid or "spent_vnd" not in p:',
+        '            skipped.append(f"Thiếu dữ liệu: {pid}")',
+        '            continue',
+        '        if not p.get("opt_in", False) or p.get("unsubscribed", False):',
+        '            skipped.append(f"Không đủ quyền consent/đã hủy: {pid}")',
+        '            continue',
+        '        if p["spent_vnd"] >= 2000000:',
+        '            segments["vip_loyalty"].append(pid)',
+        '        elif p["spent_vnd"] == 0:',
+        '            segments["new_welcome"].append(pid)',
+        '        else:',
+        '            segments["general_tips"].append(pid)',
+        '    return {"segments": segments, "skipped": skipped}',
+        '',
+        'MOCK_PROFILES = [',
+        '    {"id": "P1", "spent_vnd": 3500000, "opt_in": True, "unsubscribed": False},',
+        '    {"id": "P2", "spent_vnd": 0, "opt_in": True, "unsubscribed": False},',
+        '    {"id": "P3", "spent_vnd": 500000, "opt_in": False, "unsubscribed": False},',
+        '    {"id": "P4", "spent_vnd": 1000000, "opt_in": True, "unsubscribed": True},',
+        '    {"id": "P5", "opt_in": True},',
+        ']',
+        'res = segment_profiles(MOCK_PROFILES)',
+        'assert res["segments"]["vip_loyalty"] == ["P1"] and len(res["skipped"]) == 3',
+        'print("M04 PASS — Phân nhóm rule-based:", res["segments"], "| Bỏ qua:", len(res["skipped"]))'
+      ].join('\n')
+    },
+    {
+      id: 'M05',
+      name: 'listmonk',
+      repoUrl: 'https://github.com/knadh/listmonk',
+      domain: 'marketing',
+      topic: 'Newsletter / mailing lists',
+      lang: 'Go',
+      track: 'B',
+      mvp: 'Quản lý danh sách nhận bản tin có consent (không gửi email thật)',
+      input: 'Danh sách email giả lập (@example.com) kèm trạng thái opt-in / unsubscribe.',
+      output: 'Danh sách đủ điều kiện nhận bản tin và thống kê consent.',
+      edges: [
+        'Email trùng lặp (không phân biệt hoa/thường)',
+        'Người dùng đã unsubscribe phải giữ trạng thái từ chối',
+        'Chưa có consent rõ ràng (opt_in = False); không gửi email thật'
+      ],
+      afterW09: 'W10 nhập/xuất CSV; W15 xây kiểm soát unsubscribe và audit logs.',
+      starterFile: 'm05_listmonk_consent_mvp.py',
+      starterCode: [
+        '"""M05 (listmonk-inspired) — Quản lý danh sách bản tin có consent (email giả lập @example.com)."""',
+        '',
+        'def filter_newsletter_list(records: list[dict]) -> dict:',
+        '    seen: set[str] = set()',
+        '    eligible, duplicates, excluded = [], [], []',
+        '    for r in records:',
+        '        email = str(r.get("email", "")).strip().lower()',
+        '        if not email or "@" not in email:',
+        '            excluded.append((email, "email_invalid"))',
+        '            continue',
+        '        if email in seen:',
+        '            duplicates.append(email)',
+        '            continue',
+        '        seen.add(email)',
+        '        if r.get("unsubscribed", False):',
+        '            excluded.append((email, "unsubscribed"))',
+        '        elif not r.get("consent", False):',
+        '            excluded.append((email, "no_consent"))',
+        '        else:',
+        '            eligible.append(email)',
+        '    return {"eligible": eligible, "duplicates": duplicates, "excluded": excluded}',
+        '',
+        'MOCK_MAILS = [',
+        '    {"email": "Alice@example.com", "consent": True, "unsubscribed": False},',
+        '    {"email": "alice@example.com", "consent": True, "unsubscribed": False},',
+        '    {"email": "bob@example.com", "consent": True, "unsubscribed": True},',
+        '    {"email": "chi@example.com", "consent": False, "unsubscribed": False},',
+        ']',
+        'res = filter_newsletter_list(MOCK_MAILS)',
+        'assert res["eligible"] == ["alice@example.com"] and len(res["duplicates"]) == 1 and len(res["excluded"]) == 2',
+        'print("M05 PASS — Đủ điều kiện:", res["eligible"], "| Trùng:", res["duplicates"])'
+      ].join('\n')
+    },
+    {
+      id: 'M06',
+      name: 'Matomo',
+      repoUrl: 'https://github.com/matomo-org/matomo',
+      domain: 'marketing',
+      topic: 'Web analytics / privacy',
+      lang: 'PHP',
+      track: 'C',
+      mvp: 'Tổng hợp lượt truy cập theo nguồn giới thiệu không IP/cookie',
+      input: 'Dữ liệu tổng hợp giả lập theo ngày, kênh giới thiệu, page_views và sessions (không IP/cookie).',
+      output: 'Báo cáo tổng lượt xem, sessions và xu hướng theo nguồn (không suy số người từ page views).',
+      edges: [
+        'Thiếu ngày hoặc ngày rỗng',
+        'Số lượt xem hoặc sessions bị âm',
+        'Dữ liệu rỗng; không được suy diễn số người dùng thật từ page_views'
+      ],
+      afterW09: 'W15 phân tích analytics kiểm soát quyền riêng tư và giải thích rõ giới hạn chỉ số.',
+      starterFile: 'm06_matomo_referrers_mvp.py',
+      starterCode: [
+        '"""M06 (Matomo-inspired) — Tổng hợp nguồn truy cập không IP/cookie (dữ liệu giả lập)."""',
+        '',
+        'def aggregate_referrers(rows: list[dict]) -> dict:',
+        '    if not rows:',
+        '        return {"by_source": {}, "errors": ["Danh sách dữ liệu rỗng"], "note": "Không suy số người từ page_views"}',
+        '    by_source: dict[str, dict[str, int]] = {}',
+        '    errors: list[str] = []',
+        '    for idx, r in enumerate(rows, 1):',
+        '        if not str(r.get("date", "")).strip():',
+        '            errors.append(f"Dòng {idx}: thiếu ngày")',
+        '            continue',
+        '        pv, sess = r.get("page_views", -1), r.get("sessions", -1)',
+        '        if pv < 0 or sess < 0:',
+        '            errors.append(f"Dòng {idx}: số âm")',
+        '            continue',
+        '        src = r.get("source", "direct")',
+        '        bucket = by_source.setdefault(src, {"page_views": 0, "sessions": 0})',
+        '        bucket["page_views"] += pv',
+        '        bucket["sessions"] += sess',
+        '    return {"by_source": by_source, "errors": errors, "note": "Không suy số người thật từ page_views"}',
+        '',
+        'MOCK_TRAFFIC = [',
+        '    {"date": "2026-10-01", "source": "github", "page_views": 120, "sessions": 45},',
+        '    {"date": "2026-10-02", "source": "github", "page_views": 80, "sessions": 30},',
+        '    {"date": "", "source": "search", "page_views": 50, "sessions": 20},',
+        '    {"date": "2026-10-02", "source": "direct", "page_views": -5, "sessions": 10},',
+        ']',
+        'rep = aggregate_referrers(MOCK_TRAFFIC)',
+        'assert rep["by_source"]["github"]["page_views"] == 200 and len(rep["errors"]) == 2',
+        'assert aggregate_referrers([])["by_source"] == {}',
+        'print("M06 PASS — Nguồn truy cập:", rep["by_source"], "| Lưu ý:", rep["note"])'
+      ].join('\n')
+    },
+    {
+      id: 'M07',
+      name: 'GrowthBook',
+      repoUrl: 'https://github.com/growthbook/growthbook',
+      domain: 'marketing',
+      topic: 'A/B testing / experimentation',
+      lang: 'TypeScript',
+      track: 'C',
+      mvp: 'Báo cáo A/B test giả lập hai biến thể (không kết luận thắng tuyệt đối)',
+      input: 'Mỗi biến thể A / B: số mẫu thử (sample_size) và số chuyển đổi (conversions) giả lập.',
+      output: 'Tỷ lệ chuyển đổi từng biến thể, chênh lệch điểm phần trăm (pp) và lưu ý chưa kiểm định thống kê.',
+      edges: [
+        'sample_size = 0 (trả N/A, không chia 0)',
+        'conversions > sample_size hoặc số âm',
+        'Thiếu dữ liệu biến thể; tuyệt đối không tuyên bố "thắng tuyệt đối" khi chưa kiểm định thống kê'
+      ],
+      afterW09: 'W15 nghiên cứu phân nhóm assignment, guardrails và kiểm định thống kê sau khi đủ nền tảng.',
+      starterFile: 'm07_growthbook_ab_mvp.py',
+      starterCode: [
+        '"""M07 (GrowthBook-inspired) — Báo cáo A/B test giả lập (chưa kiểm định thống kê)."""',
+        '',
+        'def compare_ab(variant_a: dict, variant_b: dict) -> dict:',
+        '    def calc(v: dict, label: str):',
+        '        n, c = v.get("sample_size"), v.get("conversions")',
+        '        if n is None or c is None or n < 0 or c < 0:',
+        '            return None, f"Biến thể {label}: thiếu dữ liệu hoặc số âm"',
+        '        if n == 0:',
+        '            return "N/A", None',
+        '        if c > n:',
+        '            return None, f"Biến thể {label}: conversions ({c}) > sample_size ({n})"',
+        '        return round(c / n * 100, 2), None',
+        '    ra, ea = calc(variant_a, "A")',
+        '    rb, eb = calc(variant_b, "B")',
+        '    errs = [e for e in (ea, eb) if e]',
+        '    diff_pp = round(rb - ra, 2) if isinstance(ra, float) and isinstance(rb, float) else "N/A"',
+        '    return {',
+        '        "rate_a_pct": ra, "rate_b_pct": rb, "diff_b_minus_a_pp": diff_pp, "errors": errs,',
+        '        "caveat": "Chênh lệch trên mẫu giả lập — chưa đủ cơ sở tuyên bố thắng tuyệt đối khi chưa kiểm định thống kê."',
+        '    }',
+        '',
+        'ok_res = compare_ab({"sample_size": 500, "conversions": 40}, {"sample_size": 500, "conversions": 48})',
+        'assert ok_res["rate_a_pct"] == 8.0 and ok_res["rate_b_pct"] == 9.6 and ok_res["diff_b_minus_a_pp"] == 1.6',
+        'zero_res = compare_ab({"sample_size": 0, "conversions": 0}, {"sample_size": 100, "conversions": 10})',
+        'assert zero_res["rate_a_pct"] == "N/A" and zero_res["diff_b_minus_a_pp"] == "N/A"',
+        'bad_res = compare_ab({"sample_size": 50, "conversions": 60}, {"sample_size": 50, "conversions": 5})',
+        'assert len(bad_res["errors"]) == 1',
+        'print("M07 PASS — So sánh A/B giả lập:", ok_res)'
+      ].join('\n')
+    }
+  ];
+
+  const ROADMAP_STAGES = [
+    {
+      key: 'w09',
+      stage: 'W09 — MVP Logic thuần (Offline)',
+      desc: 'Xây dựng logic cốt lõi chỉ dùng list / dict / set / function, chạy offline Python 3.12+.',
+      evidence: 'Demo input/output thường & biên, README rõ ràng, commit có ý nghĩa.'
+    },
+    {
+      key: 'w10_11',
+      stage: 'W10–W11 — Lưu trữ CSV/JSON & Xử lý lỗi',
+      desc: 'Đọc/ghi dữ liệu bằng pathlib + UTF-8; bắt và báo lỗi sạch khi dữ liệu thiếu, sai kiểu hoặc hỏng.',
+      evidence: 'Snapshot dữ liệu mẫu, kiểm tra missing/corrupt input, nhật ký debug.'
+    },
+    {
+      key: 'w12',
+      stage: 'W12 — Kiểm thử hồi quy với pytest',
+      desc: 'Viết bộ test tự động bao phủ normal cases, edge cases và invalid cases (pytest.raises).',
+      evidence: 'Tối thiểu 5 test case có ý nghĩa chạy PASS hoàn toàn.'
+    },
+    {
+      key: 'w13',
+      stage: 'W13 — Tách Module, CLI & Adapter cục bộ',
+      desc: 'Tổ chức package sạch (core độc lập framework), bổ sung giao diện dòng lệnh CLI / adapter cục bộ.',
+      evidence: 'Chạy được từ CLI với tham số rõ, không phụ thuộc server ngoài.'
+    },
+    {
+      key: 'w14',
+      stage: 'W14 — Áp dụng OOP & Composition hợp lý',
+      desc: 'Tái cấu trúc thành phần bằng class/composition khi thực sự tăng độ rõ ràng và dễ test.',
+      evidence: 'Giải thích được đánh đổi giữa class và function trong tài liệu.'
+    },
+    {
+      key: 'w15',
+      stage: 'W15 — Hoàn thiện Capstone & Bảo vệ',
+      desc: 'Tích hợp toàn diện, hoàn tất README, bộ test hồi quy và chuẩn bị kịch bản demo bảo vệ.',
+      evidence: 'Tuân thủ duy nhất tiêu chuẩn FINAL_PROJECT.md (không tạo tiêu chí phụ).'
+    }
+  ];
+
+  const ETHICS_RULES = [
+    {
+      key: 'e1_license',
+      title: '1. Đọc để học ≠ tự ý sao chép mã nguồn mở',
+      desc: 'Trước khi fork, sửa hay phân phối mã bên thứ ba, luôn đọc kỹ tệp LICENSE, dependency licenses và notices theo đúng phiên bản. Metadata NOASSERTION không có nghĩa là miễn giấy phép.'
+    },
+    {
+      key: 'e2_consent',
+      title: '2. Marketing có đồng ý (Consent & Privacy-First)',
+      desc: 'Chỉ dùng email/hồ sơ giả lập (synthetic/mock). Tuyệt đối không gửi email thật, không thu thập IP, cookie, mã định danh cá nhân hay gắn tracking thật; luôn tôn trọng opt-out/unsubscribe.'
+    },
+    {
+      key: 'e3_nopayment',
+      title: '3. Không xử lý thanh toán thật',
+      desc: 'Không lưu thông tin thẻ, không gọi cổng thanh toán production, không đặt API key hay webhook thật vào mã nguồn. Tiền VND dùng số nguyên (int) và chỉ mô phỏng luồng trạng thái.'
+    },
+    {
+      key: 'e4_honest_metrics',
+      title: '4. Không thao túng hoặc diễn giải quá mức chỉ số',
+      desc: 'Công khai rõ dữ liệu giả lập, công thức, mẫu số, ca biên (trả N/A khi chia 0) và giới hạn; không gọi mô hình rule-based là "AI đã huấn luyện", không tuyên bố biến thể A/B "thắng tuyệt đối" khi chưa kiểm định.'
+    },
+    {
+      key: 'e5_upstream_optional',
+      title: '5. Cài hệ thống upstream là tự chọn sau W09',
+      desc: 'Đánh giá dựa trên khả năng hiểu, sửa và kiểm thử mã Python tự viết (cùng rubric 10 điểm), không chấm điểm theo độ lớn của framework hay Docker.'
+    }
+  ];
+
+  window.PYJ_W09_DATA = {
+    topics: TOPICS,
+    roadmap: ROADMAP_STAGES,
+    ethics: ETHICS_RULES
+  };
+})();
+  </script>
+  <script id="pyj-mod-m3b_w09_comm_lab">
+// =============================================================================
+// PHÒNG LAB DỰ ÁN W09-W15: 13 ĐỀ TÀI THƯƠNG MẠI & MARKETING + SANDBOX OFFLINE
+// Không thêm nút lên Trang chủ hay Top Bar — mở từ Ngăn Chi tiết W09/W15,
+// Ctrl+K, hoặc công tắc Tùy chỉnh tiện ích (mặc định Ẩn ở chế độ Gọn nhẹ)
+// =============================================================================
+(function () {
+  const STATE_KEY = 'pyj_w09_lab_state';
+
+  let activeTab = 'catalog';
+  let activeFilter = 'all';
+  let activeDetailId = '';
+  let labState = { selectedId: '', roadmap: {}, ethics: {} };
+
+  // Synthetic mock inventory (VND integer only)
+  const INIT_MOCK_SKUS = [
+    { sku: 'BOOK-PY', name: 'Sách Python 3.12+ (giả lập)', price: 120000, stock: 5 },
+    { sku: 'MUG-DEV', name: 'Cốc B-Tech Hub (giả lập)', price: 85000, stock: 2 },
+    { sku: 'BAG-TECH', name: 'Túi Laptop (giả lập)', price: 240000, stock: 3 }
+  ];
+  const MOCK_PROMO_RULES = {
+    '': { label: 'Không dùng mã', disc: 0, min: 0, active: true },
+    GIAM20K: { label: 'GIAM20K (-20.000đ, đơn >= 100.000đ)', disc: 20000, min: 100000, active: true },
+    GIAM500K: { label: 'GIAM500K (-500.000đ — thử giảm vượt tiền hàng)', disc: 500000, min: 50000, active: true },
+    HETHAN: { label: 'HETHAN (Mã hết hạn — thử ca lỗi)', disc: 30000, min: 50000, active: false },
+    KHONGTONTAI: null
+  };
+  const ORDER_FSM = {
+    new: ['paid', 'cancelled'],
+    paid: ['packed', 'cancelled'],
+    packed: ['shipped', 'cancelled'],
+    shipped: [],
+    cancelled: []
+  };
+
+  let simSkus = [];
+  let cartLogs = [];
+  let orderState = 'new';
+  let fsmLogs = [];
+
+  function getData() {
+    return window.PYJ_W09_DATA || { topics: [], roadmap: [], ethics: [] };
+  }
+
+  function loadLabState() {
+    try {
+      const raw = safeLocalGet(STATE_KEY, '');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          labState = {
+            selectedId: String(parsed.selectedId || ''),
+            roadmap: (parsed.roadmap && typeof parsed.roadmap === 'object') ? parsed.roadmap : {},
+            ethics: (parsed.ethics && typeof parsed.ethics === 'object') ? parsed.ethics : {}
+          };
+          return;
+        }
+      }
+    } catch (_e) {}
+    labState = { selectedId: '', roadmap: {}, ethics: {} };
+  }
+
+  function saveLabState() {
+    safeLocalSet(STATE_KEY, JSON.stringify(labState));
+  }
+
+  function fmtVnd(n) {
+    return Math.trunc(Number(n) || 0).toLocaleString('vi-VN') + ' VND';
+  }
+
+  function findTopic(id) {
+    return getData().topics.find((t) => t.id === id) || null;
+  }
+
+  function updateSelectedPill() {
+    const pill = document.getElementById('w09SelectedPill');
+    if (!pill) return;
+    const t = findTopic(labState.selectedId);
+    pill.innerHTML = t
+      ? ('Đang theo dõi: <strong>' + esc(t.id) + ' · ' + esc(t.name) + '</strong>')
+      : 'Chưa chọn đề tài theo dõi';
+  }
+
+  // ===========================================================================
+  // PUBLIC NAVIGATION & TAB SWITCHER
+  // ===========================================================================
+  window.openW09CommerceLab = function (tabKey) {
+    if (typeof closeWeekDetailDrawer === 'function') closeWeekDetailDrawer();
+    switchView('w09lab', true);
+    switchW09LabTab(tabKey || activeTab || 'catalog');
+  };
+
+  window.switchW09LabTab = function (tabKey) {
+    activeTab = (tabKey === 'sandbox' || tabKey === 'roadmap') ? tabKey : 'catalog';
+    document.querySelectorAll('#w09LabTabs .w09-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.w09tab === activeTab);
+    });
+    document.querySelectorAll('#viewW09Lab .w09-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === 'w09Pane_' + activeTab);
+    });
+    if (activeTab === 'catalog') renderW09TopicGrid();
+    if (activeTab === 'sandbox') {
+      recalcW09Marketing();
+      renderW09CartTable();
+      renderW09OrderFsm();
+    }
+    if (activeTab === 'roadmap') renderW09RoadmapTab();
+  };
+
+  // ===========================================================================
+  // TAB 1: DANH MỤC 13 ĐỀ TÀI (C01-C06 & M01-M07) + NGĂN CHI TIẾT
+  // ===========================================================================
+  window.setW09Filter = function (chipKey) {
+    activeFilter = chipKey || 'all';
+    document.querySelectorAll('#w09ChipStrip .yt-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.w09chip === activeFilter);
+    });
+    renderW09TopicGrid();
+  };
+
+  window.renderW09TopicGrid = function () {
+    const grid = document.getElementById('w09TopicGrid');
+    if (!grid) return;
+    const q = (document.getElementById('w09SearchInp') ? document.getElementById('w09SearchInp').value : '').trim().toLowerCase();
+    const list = getData().topics.filter((t) => {
+      if (activeFilter === 'commerce' && t.domain !== 'commerce') return false;
+      if (activeFilter === 'marketing' && t.domain !== 'marketing') return false;
+      if (activeFilter === 'trackB' && t.track !== 'B') return false;
+      if (activeFilter === 'trackC' && t.track !== 'C') return false;
+      if (!q) return true;
+      const hay = (t.id + ' ' + t.name + ' ' + t.topic + ' ' + t.lang + ' ' + t.mvp + ' ' + t.edges.join(' ')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="state-box" style="grid-column:1/-1">Không có đề tài phù hợp với bộ lọc hoặc từ khóa vừa nhập.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map((t) => {
+      const picked = labState.selectedId === t.id;
+      const domainLabel = t.domain === 'commerce' ? 'Thương mại' : 'Marketing';
+      const trackCls = t.track === 'B' ? 'track-b' : 'track-c';
+      return (
+        '<article class="w09-card' + (picked ? ' is-picked' : '') + '" onclick="openW09TopicDetail(\'' + esc(t.id) + '\')">' +
+          '<div class="w09-card-top">' +
+            '<span class="w09-code-pill">' + esc(t.id) + '</span>' +
+            '<div class="w09-badges">' +
+              '<span class="w09-badge">' + esc(domainLabel) + '</span>' +
+              '<span class="w09-badge ' + trackCls + '">Hướng ' + esc(t.track) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<h3 class="w09-card-repo">' + esc(t.name) + '</h3>' +
+          '<p class="w09-card-mvp">' + esc(t.mvp) + '</p>' +
+          '<div class="w09-card-foot">' +
+            '<button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openW09TopicDetail(\'' + esc(t.id) + '\')">Xem chi tiết</button>' +
+            '<button type="button" class="btn" onclick="event.stopPropagation(); selectW09TrackedTopic(\'' + esc(t.id) + '\')" title="' + (picked ? 'Đang theo dõi đề tài này' : 'Chọn làm dự án theo dõi sang Tab 3') + '">' + (picked ? '📌 Đang chọn' : '📌') + '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  };
+
+  window.openW09TopicDetail = function (topicId) {
+    const t = findTopic(topicId);
+    if (!t) return;
+    activeDetailId = t.id;
+    const titleEl = document.getElementById('w09DetailTitle');
+    const subEl = document.getElementById('w09DetailSub');
+    const bodyEl = document.getElementById('w09DetailBody');
+    if (titleEl) titleEl.textContent = t.id + ' · ' + t.name + ' — ' + t.mvp;
+    if (subEl) subEl.textContent = (t.domain === 'commerce' ? 'Thương mại (Commerce)' : 'Marketing (MarTech)') + ' · Hệ sinh thái gốc: ' + t.lang + ' · Hướng ' + t.track;
+
+    const picked = labState.selectedId === t.id;
+    const trackExplain = t.track === 'B'
+      ? 'Hướng B: Dễ nối sang công nghệ gốc sau W10–W15 nếu muốn (vẫn làm MVP bằng Python thuần ở W09).'
+      : 'Hướng C: Nền tảng lớn hoặc khác ngôn ngữ — chỉ nghiên cứu kiến trúc và làm MVP bằng Python 3.12+ thuần.';
+
+    if (bodyEl) {
+      bodyEl.innerHTML =
+        '<div class="w09-detail-meta">' +
+          '<span class="w09-code-pill">' + esc(t.id) + '</span>' +
+          '<span class="w09-badge">' + esc(t.topic) + '</span>' +
+          '<span class="w09-badge">Ngôn ngữ gốc: ' + esc(t.lang) + '</span>' +
+          '<span class="w09-badge ' + (t.track === 'B' ? 'track-b' : 'track-c') + '">Hướng ' + esc(t.track) + '</span>' +
+        '</div>' +
+        '<p style="margin:0;font-size:0.8rem;color:var(--muted)">' + esc(trackExplain) + '</p>' +
+
+        '<div class="w09-detail-grid">' +
+          '<div class="info-row"><strong>Đầu vào (Input — dữ liệu giả lập)</strong><span>' + esc(t.input) + '</span></div>' +
+          '<div class="info-row"><strong>Đầu ra (Output kỳ vọng)</strong><span>' + esc(t.output) + '</span></div>' +
+        '</div>' +
+
+        '<div class="info-row">' +
+          '<strong>Danh sách ca biên &amp; ca sai cần chứng minh</strong>' +
+          '<ul class="w09-edge-list">' + t.edges.map((e) => '<li>' + esc(e) + '</li>').join('') + '</ul>' +
+        '</div>' +
+
+        '<div class="info-row">' +
+          '<strong>Gợi ý mở rộng sau Week 09 (tùy chọn)</strong>' +
+          '<span>' + esc(t.afterW09) + '</span>' +
+        '</div>' +
+
+        '<div class="w09-license-warn">' +
+          '<strong>Kho mã nguồn mở tham khảo:</strong> ' +
+          '<a href="' + esc(t.repoUrl) + '" target="_blank" rel="noopener">' + esc(t.repoUrl) + ' ↗</a><br>' +
+          '<strong>Lưu ý giấy phép:</strong> Luôn đọc kỹ tệp <code>LICENSE</code>, dependency licenses và notices đúng phiên bản trước khi fork/dùng lại mã nguồn. Metadata <code>NOASSERTION</code> trên GitHub <strong>không</strong> có nghĩa là miễn giấy phép.' +
+        '</div>' +
+
+        '<div class="w09-detail-actions">' +
+          '<button type="button" class="btn btn-primary btn-lg" onclick="openW09StarterInStudio(\'' + esc(t.id) + '\')">▶ Mở code mẫu Python trong Code Studio</button>' +
+          '<button type="button" class="btn btn-lg" onclick="askAiPytestForW09Topic(\'' + esc(t.id) + '\')">✨ Nhờ Gia sư AI sinh bộ test Pytest</button>' +
+          '<button type="button" class="btn btn-lg" onclick="selectW09TrackedTopic(\'' + esc(t.id) + '\', true)">' + (picked ? '✓ Đang theo dõi (Xem Tab 3)' : '📌 Chọn làm dự án theo dõi') + '</button>' +
+        '</div>';
+    }
+
+    const bd = document.getElementById('w09DetailBackdrop');
+    if (bd) bd.classList.add('open');
+  };
+
+  window.closeW09TopicDetail = function () {
+    const bd = document.getElementById('w09DetailBackdrop');
+    if (bd) bd.classList.remove('open');
+  };
+
+  window.openW09StarterInStudio = function (topicId) {
+    const t = findTopic(topicId || activeDetailId);
+    if (!t) return;
+    closeW09TopicDetail();
+    const wkSel = document.getElementById('csWeek');
+    const fnInp = document.getElementById('csFileName');
+    const ed = document.getElementById('codeEditor');
+    const extSel = document.getElementById('extLangSel');
+    if (wkSel) wkSel.value = '09';
+    if (fnInp) fnInp.value = t.starterFile;
+    if (ed) ed.value = t.starterCode;
+    if (extSel) extSel.value = 'python';
+    if (typeof setCodeMode === 'function') setCodeMode('python');
+    if (typeof window.pyjSyncEditorToCm === 'function') window.pyjSyncEditorToCm();
+    if (typeof updateEditorStats === 'function') updateEditorStats();
+    switchView('code', true);
+    showToast('Đã nạp starter ' + t.id + ' (' + t.name + ') vào Code Studio — bấm ▶ Chạy Code!');
+  };
+
+  window.askAiPytestForW09Topic = function (topicId) {
+    const t = findTopic(topicId || activeDetailId);
+    if (!t) return;
+    closeW09TopicDetail();
+    const promptText = [
+      'Hãy viết bộ kiểm thử pytest hoàn chỉnh cho đề tài Week 09 ' + t.id + ' (' + t.name + ' — ' + t.mvp + ').',
+      'Yêu cầu bắt buộc theo Rubric 10 điểm (Python 3.12+ offline, dữ liệu giả lập synthetic/mock):',
+      '• Viết ít nhất 5 test case có ý nghĩa gồm: Normal case, Edge case và Invalid input (dùng pytest.raises hoặc kiểm tra kết quả từ chối sạch).',
+      '• Bắt buộc bao phủ các ca biên: ' + t.edges.join('; ') + '.',
+      t.domain === 'commerce'
+        ? '• Lưu ý: mọi giá tiền VND phải dùng số nguyên int (không dùng float), không gọi cổng thanh toán thật.'
+        : '• Lưu ý: công thức chia 0 phải trả N/A (không ZeroDivisionError), tôn trọng consent/privacy, không theo dõi IP/cookie thật và không kết luận A/B thắng tuyệt đối khi chưa kiểm định.',
+      '',
+      'Mã starter MVP tham chiếu:',
+      t.starterCode
+    ].join('\n');
+
+    // Đồng bộ sẵn vào tab Tạo Prompt (Copy 0đ) để học viên copy dùng ngoài web nếu cần
+    const prWeek = document.getElementById('prWeek');
+    const prGoal = document.getElementById('prGoal');
+    const prFile = document.getElementById('prFile');
+    const prCode = document.getElementById('prCode');
+    const prError = document.getElementById('prError');
+    if (prWeek) prWeek.value = '09';
+    if (prGoal) prGoal.value = 'pytest';
+    if (prFile) prFile.value = t.starterFile;
+    if (prCode) prCode.value = t.starterCode;
+    if (prError) prError.value = 'Viết tối thiểu 5 test case pytest (normal/edge/invalid) cho ' + t.id + ' bám sát rubric 10 điểm. Ca biên: ' + t.edges.join('; ');
+    if (typeof buildAiPrompt === 'function') buildAiPrompt();
+
+    const chatCtx = document.getElementById('chatWeekCtx');
+    if (chatCtx) chatCtx.value = '09';
+    if (typeof openCoreAiHub === 'function') {
+      openCoreAiHub();
+    } else {
+      switchView('prompt', true);
+    }
+    if (typeof dispatchChatMessage === 'function') {
+      dispatchChatMessage(promptText);
+    }
+    showToast('Đã gửi yêu cầu sinh bộ test Pytest cho ' + t.id + ' tới Gia sư AI!');
+  };
+
+  window.selectW09TrackedTopic = function (topicId, jumpRoadmap) {
+    const t = findTopic(topicId);
+    if (!t) return;
+    labState.selectedId = t.id;
+    saveLabState();
+    updateSelectedPill();
+    renderW09TopicGrid();
+    if (jumpRoadmap) {
+      closeW09TopicDetail();
+      switchW09LabTab('roadmap');
+    } else if (document.getElementById('w09DetailBackdrop') && document.getElementById('w09DetailBackdrop').classList.contains('open')) {
+      openW09TopicDetail(t.id);
+    }
+    showToast('Đã chọn theo dõi dự án ' + t.id + ' · ' + t.name + ' xuyên khóa W09–W15!');
+  };
+
+  // ===========================================================================
+  // TAB 2: PHÒNG THỬ NGHIỆM CÔNG THỨC & CA BIÊN (OFFLINE 100%, SYNTHETIC DATA)
+  // ===========================================================================
+  window.loadW09MktPreset = function (kind) {
+    const vals = kind === 'edge'
+      ? { imp: 0, clk: 15, vis: 0, conv: 12, cost: 500000, aN: 0, aC: 0, bN: 50, bC: 65 }
+      : { imp: 10000, clk: 420, vis: 400, conv: 32, cost: 1600000, aN: 500, aC: 40, bN: 500, bC: 48 };
+    const map = [
+      ['w09MktImp', vals.imp], ['w09MktClk', vals.clk], ['w09MktVis', vals.vis],
+      ['w09MktConv', vals.conv], ['w09MktCost', vals.cost],
+      ['w09AbAN', vals.aN], ['w09AbAC', vals.aC], ['w09AbBN', vals.bN], ['w09AbBC', vals.bC]
+    ];
+    map.forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = String(v); });
+    recalcW09Marketing();
+    showToast(kind === 'edge' ? 'Đã nạp mẫu ca biên & dữ liệu lỗi (mẫu số 0, conversions > visits)' : 'Đã nạp bộ dữ liệu Marketing giả lập hợp lệ');
+  };
+
+  function readIntField(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const raw = String(el.value || '').trim();
+    if (raw === '') return 0;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.trunc(n) : NaN;
+  }
+
+  window.recalcW09Marketing = function () {
+    const out = document.getElementById('w09MktOutput');
+    if (!out) return;
+    const imp = readIntField('w09MktImp');
+    const clk = readIntField('w09MktClk');
+    const vis = readIntField('w09MktVis');
+    const conv = readIntField('w09MktConv');
+    const cost = readIntField('w09MktCost');
+    const aN = readIntField('w09AbAN');
+    const aC = readIntField('w09AbAC');
+    const bN = readIntField('w09AbBN');
+    const bC = readIntField('w09AbBC');
+
+    // 1. Conversion Rate = conversions / visits * 100
+    let crVal = 'N/A';
+    let crErr = '';
+    if (vis < 0 || conv < 0) crErr = 'Cảnh báo: Visits hoặc Conversions không được âm.';
+    else if (vis === 0) {
+      crVal = 'N/A';
+      if (conv > 0) crErr = 'Cảnh báo: conversions (' + conv + ') > visits (0) — dữ liệu bất hợp lệ, không chia 0.';
+    } else if (conv > vis) {
+      crVal = 'Cảnh báo lỗi';
+      crErr = 'Cảnh báo: conversions (' + conv + ') > visits (' + vis + ') — cần kiểm tra lại dữ liệu nguồn.';
+    } else {
+      crVal = ((conv / vis) * 100).toFixed(2) + '%';
+    }
+
+    // 2. CTR = clicks / impressions * 100
+    let ctrVal = 'N/A';
+    let ctrErr = '';
+    if (imp < 0 || clk < 0) ctrErr = 'Cảnh báo: Impressions hoặc Clicks không được âm.';
+    else if (imp === 0) {
+      ctrVal = 'N/A';
+      if (clk > 0) ctrErr = 'Cảnh báo: clicks (' + clk + ') > impressions (0) — không chia 0.';
+    } else if (clk > imp) {
+      ctrVal = 'Cảnh báo lỗi';
+      ctrErr = 'Cảnh báo: clicks (' + clk + ') > impressions (' + imp + ') — dữ liệu bất hợp lệ.';
+    } else {
+      ctrVal = ((clk / imp) * 100).toFixed(2) + '%';
+    }
+
+    // 3. CPA = campaign_cost / conversions (VND integer)
+    let cpaVal = 'N/A';
+    let cpaErr = '';
+    if (cost < 0 || conv < 0) cpaErr = 'Cảnh báo: Chi phí VND hoặc Conversions không được âm.';
+    else if (conv === 0) cpaVal = 'N/A';
+    else cpaVal = fmtVnd(Math.round(cost / conv));
+
+    // 4. A/B Test (M07)
+    function calcVariant(n, c, label) {
+      if (n < 0 || c < 0) return { text: 'Lỗi', num: null, err: 'Biến thể ' + label + ': không nhận số âm.' };
+      if (n === 0) return { text: 'N/A', num: null, err: c > 0 ? ('Biến thể ' + label + ': conversions (' + c + ') > sample_size (0).') : '' };
+      if (c > n) return { text: 'Lỗi', num: null, err: 'Biến thể ' + label + ': conversions (' + c + ') > sample_size (' + n + ').' };
+      const r = (c / n) * 100;
+      return { text: r.toFixed(2) + '%', num: r, err: '' };
+    }
+    const rA = calcVariant(aN, aC, 'A');
+    const rB = calcVariant(bN, bC, 'B');
+    const abErrs = [rA.err, rB.err].filter(Boolean);
+    const diffTxt = (rA.num !== null && rB.num !== null)
+      ? ((rB.num - rA.num >= 0 ? '+' : '') + (rB.num - rA.num).toFixed(2) + ' điểm % (pp)')
+      : 'N/A';
+
+    out.innerHTML =
+      '<div class="w09-metric-card' + (crErr ? ' is-err' : '') + '">' +
+        '<div class="w09-metric-top"><strong>Conversion Rate (M02 / M03)</strong><span class="w09-metric-val">' + esc(crVal) + '</span></div>' +
+        '<div class="w09-metric-formula">Công thức: conversions (' + conv + ') / visits (' + vis + ') × 100 · Trả N/A khi visits = 0</div>' +
+        (crErr ? '<div class="w09-metric-alert">' + esc(crErr) + '</div>' : '') +
+      '</div>' +
+
+      '<div class="w09-metric-card' + (ctrErr ? ' is-err' : '') + '">' +
+        '<div class="w09-metric-top"><strong>CTR — Tỷ lệ nhấp</strong><span class="w09-metric-val">' + esc(ctrVal) + '</span></div>' +
+        '<div class="w09-metric-formula">Công thức: clicks (' + clk + ') / impressions (' + imp + ') × 100 · Không suy từ sessions</div>' +
+        (ctrErr ? '<div class="w09-metric-alert">' + esc(ctrErr) + '</div>' : '') +
+      '</div>' +
+
+      '<div class="w09-metric-card' + (cpaErr ? ' is-err' : '') + '">' +
+        '<div class="w09-metric-top"><strong>CPA — Chi phí mỗi chuyển đổi (VND nguyên)</strong><span class="w09-metric-val">' + esc(cpaVal) + '</span></div>' +
+        '<div class="w09-metric-formula">Công thức: campaign_cost (' + fmtVnd(cost) + ') / conversions (' + conv + ') · Làm tròn VND nguyên</div>' +
+        (cpaErr ? '<div class="w09-metric-alert">' + esc(cpaErr) + '</div>' : '') +
+      '</div>' +
+
+      '<div class="w09-metric-card' + (abErrs.length ? ' is-err' : '') + '">' +
+        '<div class="w09-metric-top"><strong>A/B Test giả lập (M07 · GrowthBook)</strong><span class="w09-metric-val">' + esc(diffTxt) + '</span></div>' +
+        '<div class="w09-metric-formula">Biến thể A: ' + esc(rA.text) + ' (n=' + aN + ') · Biến thể B: ' + esc(rB.text) + ' (n=' + bN + ')</div>' +
+        (abErrs.length ? '<div class="w09-metric-alert">' + esc(abErrs.join(' | ')) + '</div>' : '') +
+      '</div>' +
+
+      '<div class="w09-academic-note">' +
+        '<strong>Ghi chú học thuật (M07):</strong> Đây là chênh lệch trên <strong>mẫu giả lập</strong>, chưa đủ cơ sở tuyên bố biến thể A hay B "thắng tuyệt đối" nếu chưa chạy kiểm định thống kê thích hợp.' +
+      '</div>';
+  };
+
+  // --- Commerce Cart & Coupon Simulator (C01 / C02 — VND int, Atomic Stock) ---
+  function initCartSimState() {
+    simSkus = INIT_MOCK_SKUS.map((x) => Object.assign({}, x));
+    cartLogs = ['[Sẵn sàng] Kho giả lập khởi tạo (tiền VND số nguyên, không thanh toán thật).'];
+  }
+
+  function renderW09CartTable() {
+    const tbody = document.getElementById('w09SimSkuBody');
+    const logBox = document.getElementById('w09CartLogBox');
+    if (tbody) {
+      tbody.innerHTML = simSkus.map((item) => (
+        '<tr><td><code>' + esc(item.sku) + '</code></td><td>' + esc(item.name) + '</td><td>' + esc(fmtVnd(item.price)) + '</td><td><strong>' + item.stock + '</strong></td></tr>'
+      )).join('');
+    }
+    if (logBox) {
+      logBox.innerHTML = cartLogs.slice(-8).reverse().map((line) => {
+        const cls = line.indexOf('[TỪ CHỐI]') === 0 ? 'w09-log-err' : (line.indexOf('[PASS]') === 0 ? 'w09-log-ok' : '');
+        return '<div class="' + cls + '">' + esc(line) + '</div>';
+      }).join('');
+    }
+  }
+
+  window.runW09CartSim = function () {
+    const skuVal = (document.getElementById('w09CartSkuSel') ? document.getElementById('w09CartSkuSel').value : '').trim();
+    const qtyRaw = readIntField('w09CartQtyInp');
+    const promoCode = (document.getElementById('w09CartPromoSel') ? document.getElementById('w09CartPromoSel').value : '').trim();
+
+    const item = simSkus.find((x) => x.sku === skuVal);
+    if (!item) {
+      cartLogs.push('[TỪ CHỐI] SKU lạ "' + skuVal + '" không tồn tại → Giữ nguyên toàn bộ tồn kho.');
+      renderW09CartTable();
+      return;
+    }
+    if (!Number.isFinite(qtyRaw) || qtyRaw <= 0) {
+      cartLogs.push('[TỪ CHỐI] Số lượng (' + qtyRaw + ') <= 0 cho ' + item.sku + ' → Giữ nguyên tồn (' + item.stock + ').');
+      renderW09CartTable();
+      return;
+    }
+    if (qtyRaw > item.stock) {
+      cartLogs.push('[TỪ CHỐI] Mua vượt tồn ' + item.sku + ' (đặt ' + qtyRaw + ' > còn ' + item.stock + ') → Không trừ kho.');
+      renderW09CartTable();
+      return;
+    }
+
+    const subtotal = item.price * qtyRaw;
+    if (!(promoCode in MOCK_PROMO_RULES) || MOCK_PROMO_RULES[promoCode] === null) {
+      cartLogs.push('[TỪ CHỐI] Mã khuyến mãi "' + promoCode + '" không tồn tại → Hủy đơn & giữ nguyên tồn (' + item.stock + ').');
+      renderW09CartTable();
+      return;
+    }
+    const promo = MOCK_PROMO_RULES[promoCode];
+    if (!promo.active) {
+      cartLogs.push('[TỪ CHỐI] Mã "' + promoCode + '" đã hết hạn → Hủy đơn & giữ nguyên tồn (' + item.stock + ').');
+      renderW09CartTable();
+      return;
+    }
+    if (subtotal < promo.min) {
+      cartLogs.push('[TỪ CHỐI] Đơn ' + fmtVnd(subtotal) + ' chưa đạt ngưỡng tối thiểu ' + fmtVnd(promo.min) + ' của ' + promoCode + ' → Giữ nguyên tồn (' + item.stock + ').');
+      renderW09CartTable();
+      return;
+    }
+    if (promo.disc > subtotal) {
+      cartLogs.push('[TỪ CHỐI] Mức giảm ' + fmtVnd(promo.disc) + ' (' + promoCode + ') vượt tổng tiền hàng ' + fmtVnd(subtotal) + ' → Chặn âm tiền & giữ nguyên tồn (' + item.stock + ').');
+      renderW09CartTable();
+      return;
+    }
+
+    const payable = subtotal - promo.disc;
+    item.stock -= qtyRaw;
+    cartLogs.push('[PASS] Mua ' + qtyRaw + '× ' + item.sku + ' = ' + fmtVnd(subtotal) + (promo.disc ? (' − ' + fmtVnd(promo.disc) + ' (' + promoCode + ')') : '') + ' → Trả ' + fmtVnd(payable) + ' · Tồn còn: ' + item.stock);
+    renderW09CartTable();
+  };
+
+  window.resetW09CartSim = function () {
+    initCartSimState();
+    renderW09CartTable();
+    showToast('Đã đặt lại kho giả lập về trạng thái ban đầu');
+  };
+
+  // --- Order State Machine Simulator (C06 Medusa) ---
+  function initOrderFsmState() {
+    orderState = 'new';
+    fsmLogs = ['[Khởi tạo] Đơn hàng mẫu #ORD-MOCK-01 bắt đầu tại trạng thái "new".'];
+  }
+
+  function renderW09OrderFsm() {
+    const chain = document.getElementById('w09OrderStateChain');
+    const logBox = document.getElementById('w09FsmLogBox');
+    if (chain) {
+      const states = ['new', 'paid', 'packed', 'shipped', 'cancelled'];
+      chain.innerHTML = states.map((st) => {
+        const cls = 'w09-st-node' + (st === 'cancelled' ? ' is-cancel' : '') + (orderState === st ? ' active' : '');
+        return '<span class="' + cls + '">' + esc(st) + '</span>';
+      }).join('');
+    }
+    if (logBox) {
+      logBox.innerHTML = fsmLogs.slice(-8).reverse().map((line) => {
+        const cls = line.indexOf('[TỪ CHỐI]') === 0 ? 'w09-log-err' : (line.indexOf('[PASS]') === 0 ? 'w09-log-ok' : '');
+        return '<div class="' + cls + '">' + esc(line) + '</div>';
+      }).join('');
+    }
+  }
+
+  window.tryW09OrderTransition = function (nextState) {
+    const allowed = ORDER_FSM[orderState] || [];
+    if (allowed.indexOf(nextState) !== -1) {
+      const prev = orderState;
+      orderState = nextState;
+      fsmLogs.push('[PASS] Chuyển hợp lệ: ' + prev + ' → ' + nextState);
+    } else {
+      let reason = 'Luồng chuyển không được phép';
+      if (orderState === 'shipped' && nextState === 'new') reason = 'Không được quay ngược đơn đã giao (shipped → new)';
+      else if (orderState === 'new' && (nextState === 'shipped' || nextState === 'packed')) reason = 'Chưa thanh toán (paid) nên không thể đóng gói/giao hàng';
+      else if (orderState === 'cancelled' && nextState === 'cancelled') reason = 'Đơn đã hủy trước đó — chặn hủy trùng 2 lần';
+      else if (orderState === 'shipped' && nextState === 'cancelled') reason = 'Đơn đã giao (shipped) không thể hủy';
+      else if (orderState === 'cancelled') reason = 'Đơn ở trạng thái cuối cancelled không thể chuyển tiếp';
+      fsmLogs.push('[TỪ CHỐI] ' + orderState + ' → ' + nextState + ' · ' + reason);
+    }
+    renderW09OrderFsm();
+  };
+
+  window.resetW09OrderFsm = function () {
+    initOrderFsmState();
+    renderW09OrderFsm();
+    showToast('Đã đặt lại đơn hàng mẫu về trạng thái "new"');
+  };
+
+  // ===========================================================================
+  // TAB 3: LỘ TRÌNH NÂNG CẤP W09 -> W15 & CHECKLIST 5 QUY TẮC ĐẠO ĐỨC
+  // ===========================================================================
+  window.onW09RoadTopicChange = function (topicId) {
+    labState.selectedId = topicId || '';
+    saveLabState();
+    updateSelectedPill();
+    renderW09TopicGrid();
+    renderW09RoadmapTab();
+  };
+
+  window.toggleW09RoadStage = function (stageKey, checked) {
+    const tid = labState.selectedId || 'DEFAULT';
+    if (!labState.roadmap[tid]) labState.roadmap[tid] = {};
+    labState.roadmap[tid][stageKey] = Boolean(checked);
+    saveLabState();
+    renderW09RoadmapTab();
+  };
+
+  window.toggleW09EthicRule = function (ruleKey, checked) {
+    labState.ethics[ruleKey] = Boolean(checked);
+    saveLabState();
+    renderW09RoadmapTab();
+  };
+
+  function renderW09RoadmapTab() {
+    const data = getData();
+    const sel = document.getElementById('w09RoadTopicSel');
+    const progFill = document.getElementById('w09RoadProgFill');
+    const progTxt = document.getElementById('w09RoadProgText');
+    const stageHost = document.getElementById('w09RoadStageList');
+    const ethicHost = document.getElementById('w09EthicsList');
+    const ethicCount = document.getElementById('w09EthicsCount');
+
+    if (sel) {
+      sel.innerHTML = '<option value="">-- Chọn 1 đề tài trong 13 đề tài để theo dõi --</option>' +
+        data.topics.map((t) => '<option value="' + esc(t.id) + '">' + esc(t.id + ' · ' + t.name + ' — ' + t.mvp) + '</option>').join('');
+      sel.value = labState.selectedId || '';
+    }
+
+    const tid = labState.selectedId || 'DEFAULT';
+    const progressMap = labState.roadmap[tid] || {};
+    const doneStages = data.roadmap.filter((s) => Boolean(progressMap[s.key])).length;
+    const pct = data.roadmap.length ? Math.round((doneStages / data.roadmap.length) * 100) : 0;
+
+    if (progFill) progFill.style.width = pct + '%';
+    if (progTxt) progTxt.textContent = doneStages + ' / ' + data.roadmap.length + ' mốc (' + pct + '%)';
+
+    if (stageHost) {
+      stageHost.innerHTML = data.roadmap.map((s) => {
+        const isDone = Boolean(progressMap[s.key]);
+        return (
+          '<label class="w09-stage-item' + (isDone ? ' done' : '') + '">' +
+            '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleW09RoadStage(\'' + esc(s.key) + '\', this.checked)">' +
+            '<div class="w09-stage-meta">' +
+              '<strong>' + esc(s.stage) + '</strong>' +
+              '<span>' + esc(s.desc) + '</span>' +
+              '<span class="w09-stage-ev">Minh chứng: ' + esc(s.evidence) + '</span>' +
+            '</div>' +
+          '</label>'
+        );
+      }).join('');
+    }
+
+    const doneEthics = data.ethics.filter((e) => Boolean(labState.ethics[e.key])).length;
+    if (ethicCount) ethicCount.textContent = doneEthics + ' / ' + data.ethics.length + ' quy tắc đã rà soát';
+    if (ethicHost) {
+      ethicHost.innerHTML = data.ethics.map((r) => {
+        const isDone = Boolean(labState.ethics[r.key]);
+        return (
+          '<label class="w09-ethic-card' + (isDone ? ' done' : '') + '">' +
+            '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleW09EthicRule(\'' + esc(r.key) + '\', this.checked)">' +
+            '<div><strong>' + esc(r.title) + '</strong><p>' + esc(r.desc) + '</p></div>' +
+          '</label>'
+        );
+      }).join('');
+    }
+  }
+
+  // ===========================================================================
+  // MOUNT DOM (#viewW09Lab + Detail Modal)
+  // ===========================================================================
+  function mountW09CommerceLab() {
+    loadLabState();
+    initCartSimState();
+    initOrderFsmState();
+
+    const main = document.getElementById('mainWorkspace');
+    if (main && !document.getElementById('viewW09Lab')) {
+      const sec = document.createElement('section');
+      sec.id = 'viewW09Lab';
+      sec.className = 'view';
+      sec.innerHTML =
+        '<div class="w09-head-bar">' +
+          '<div class="w09-head-title">' +
+            '<h2>Phòng Lab Dự án W09–W15 · Thương mại &amp; Marketing (13 đề tài)</h2>' +
+            '<p>Phụ lục 13 nguồn mở (<code>C01–C06</code> &amp; <code>M01–M07</code>) bổ sung cho danh mục 20 dự án cốt lõi Week 09. Mọi bài làm dùng Python 3.12+ offline, dữ liệu giả lập và chấm chung Rubric 10 điểm.</p>' +
+          '</div>' +
+          '<button type="button" class="pill-btn" onclick="switchView(\'catalog\')">← Trang chủ &amp; Bài học</button>' +
+        '</div>' +
+
+        '<div class="w09-tabs-row">' +
+          '<div class="w09-seg-tabs" id="w09LabTabs" role="tablist" aria-label="3 tab Phòng Lab W09-W15">' +
+            '<button type="button" class="w09-tab-btn active" data-w09tab="catalog" onclick="switchW09LabTab(\'catalog\')" role="tab">📦 Danh mục 13 đề tài</button>' +
+            '<button type="button" class="w09-tab-btn" data-w09tab="sandbox" onclick="switchW09LabTab(\'sandbox\')" role="tab">🧪 Sandbox công thức &amp; Ca biên</button>' +
+            '<button type="button" class="w09-tab-btn" data-w09tab="roadmap" onclick="switchW09LabTab(\'roadmap\')" role="tab">🗺 Lộ trình W09→W15 &amp; Đạo đức</button>' +
+          '</div>' +
+          '<div class="w09-selected-pill" id="w09SelectedPill">Chưa chọn đề tài theo dõi</div>' +
+        '</div>' +
+
+        // TAB 1: DANH MỤC 13 ĐỀ TÀI
+        '<div id="w09Pane_catalog" class="w09-pane active">' +
+          '<div class="w09-notice-strip">' +
+            '<span><strong>Nguyên tắc nguồn mở &amp; dữ liệu:</strong> Tiền VND dùng <code>int</code> · Chỉ dùng dữ liệu giả lập (không IP/cookie, không gửi mail hay thanh toán thật) · Luôn đọc kỹ <code>LICENSE</code> (<code>NOASSERTION</code> ≠ miễn giấy phép).</span>' +
+          '</div>' +
+          '<div class="w09-filter-row">' +
+            '<div class="w09-chip-strip" id="w09ChipStrip" role="tablist" aria-label="Lọc nhanh 13 đề tài">' +
+              '<button type="button" class="yt-chip active" data-w09chip="all" onclick="setW09Filter(\'all\')">Tất cả (13)</button>' +
+              '<button type="button" class="yt-chip" data-w09chip="commerce" onclick="setW09Filter(\'commerce\')">Thương mại (C01–C06)</button>' +
+              '<button type="button" class="yt-chip" data-w09chip="marketing" onclick="setW09Filter(\'marketing\')">Marketing (M01–M07)</button>' +
+              '<button type="button" class="yt-chip" data-w09chip="trackB" onclick="setW09Filter(\'trackB\')">Hướng B (Dễ nối công nghệ gốc)</button>' +
+              '<button type="button" class="yt-chip" data-w09chip="trackC" onclick="setW09Filter(\'trackC\')">Hướng C (Nghiên cứu kiến trúc)</button>' +
+            '</div>' +
+            '<input type="search" id="w09SearchInp" class="w09-search-inp" placeholder="Lọc theo mã, tên, chủ đề..." oninput="renderW09TopicGrid()" autocomplete="off" aria-label="Lọc đề tài">' +
+          '</div>' +
+          '<div class="w09-topic-grid" id="w09TopicGrid"></div>' +
+        '</div>' +
+
+        // TAB 2: SANDBOX CÔNG THỨC & CA BIÊN (OFFLINE 100%)
+        '<div id="w09Pane_sandbox" class="w09-pane">' +
+          '<div class="w09-notice-strip">' +
+            '<span><strong>Chế độ mô phỏng Offline 100% (Synthetic / Mock Data):</strong> Dùng để đối chiếu nhanh kết quả bài làm Python — không lưu cookie, không gửi thư marketing và không gọi cổng thanh toán thật.</span>' +
+          '</div>' +
+          '<div class="w09-sandbox-stack">' +
+            // Simulator 1: Marketing Metrics Calculator
+            '<div class="card-panel">' +
+              '<h3><span>1. Máy tính chỉ số Marketing minh bạch (M02 · M03 · M07)</span>' +
+                '<div class="btn-bar">' +
+                  '<button type="button" class="btn" onclick="loadW09MktPreset(\'normal\')">Nạp mẫu bình thường</button>' +
+                  '<button type="button" class="btn" onclick="loadW09MktPreset(\'edge\')">Nạp mẫu biên / lỗi</button>' +
+                '</div>' +
+              '</h3>' +
+              '<div class="w09-sim-grid">' +
+                '<div style="display:flex;flex-direction:column;gap:10px">' +
+                  '<div class="w09-num-grid">' +
+                    '<div class="form-field"><label for="w09MktImp">Impressions</label><input id="w09MktImp" type="number" value="10000" oninput="recalcW09Marketing()"></div>' +
+                    '<div class="form-field"><label for="w09MktClk">Clicks</label><input id="w09MktClk" type="number" value="420" oninput="recalcW09Marketing()"></div>' +
+                    '<div class="form-field"><label for="w09MktVis">Visits</label><input id="w09MktVis" type="number" value="400" oninput="recalcW09Marketing()"></div>' +
+                    '<div class="form-field"><label for="w09MktConv">Conversions</label><input id="w09MktConv" type="number" value="32" oninput="recalcW09Marketing()"></div>' +
+                    '<div class="form-field" style="grid-column:span 2"><label for="w09MktCost">Campaign Cost (VND nguyên)</label><input id="w09MktCost" type="number" step="1000" value="1600000" oninput="recalcW09Marketing()"></div>' +
+                  '</div>' +
+                  '<div class="w09-ab-grid">' +
+                    '<div class="w09-ab-box"><strong>Biến thể A (Giả lập)</strong>' +
+                      '<div class="form-field"><label for="w09AbAN">Sample size A</label><input id="w09AbAN" type="number" value="500" oninput="recalcW09Marketing()"></div>' +
+                      '<div class="form-field"><label for="w09AbAC">Conversions A</label><input id="w09AbAC" type="number" value="40" oninput="recalcW09Marketing()"></div>' +
+                    '</div>' +
+                    '<div class="w09-ab-box"><strong>Biến thể B (Giả lập)</strong>' +
+                      '<div class="form-field"><label for="w09AbBN">Sample size B</label><input id="w09AbBN" type="number" value="500" oninput="recalcW09Marketing()"></div>' +
+                      '<div class="form-field"><label for="w09AbBC">Conversions B</label><input id="w09AbBC" type="number" value="48" oninput="recalcW09Marketing()"></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="w09-metric-list" id="w09MktOutput"></div>' +
+              '</div>' +
+            '</div>' +
+
+            // Simulator 2: Commerce Cart/Coupon & Order State Machine
+            '<div class="w09-sim-grid">' +
+              '<div class="card-panel">' +
+                '<h3><span>2A. Giỏ hàng, Tồn kho &amp; Mã giảm giá (C01 · C02 · VND int)</span><button type="button" class="btn" onclick="resetW09CartSim()">↺ Đặt lại kho</button></h3>' +
+                '<table class="w09-sku-table"><thead><tr><th>SKU</th><th>Sản phẩm giả lập</th><th>Đơn giá</th><th>Tồn</th></tr></thead><tbody id="w09SimSkuBody"></tbody></table>' +
+                '<div class="form-grid">' +
+                  '<div class="form-field"><label for="w09CartSkuSel">Chọn SKU (có thể thử SKU lạ)</label>' +
+                    '<select id="w09CartSkuSel"><option value="BOOK-PY">BOOK-PY (120.000 VND)</option><option value="MUG-DEV">MUG-DEV (85.000 VND)</option><option value="BAG-TECH">BAG-TECH (240.000 VND)</option><option value="SKU-LA-999">SKU-LA-999 (Thử SKU không tồn tại)</option></select>' +
+                  '</div>' +
+                  '<div class="form-field"><label for="w09CartQtyInp">Số lượng (thử âm / vượt tồn)</label><input id="w09CartQtyInp" type="number" value="1"></div>' +
+                '</div>' +
+                '<div class="form-field"><label for="w09CartPromoSel">Mã khuyến mãi giả lập</label>' +
+                  '<select id="w09CartPromoSel">' +
+                    '<option value="">(Không dùng mã)</option>' +
+                    '<option value="GIAM20K">GIAM20K — Giảm 20.000đ (đơn &gt;= 100.000đ)</option>' +
+                    '<option value="GIAM500K">GIAM500K — Giảm 500.000đ (thử giảm vượt tiền hàng)</option>' +
+                    '<option value="HETHAN">HETHAN — Mã hết hạn (thử ca lỗi)</option>' +
+                    '<option value="KHONGTONTAI">KHONGTONTAI — Mã sai (thử ca lỗi)</option>' +
+                  '</select>' +
+                '</div>' +
+                '<div class="btn-bar"><button type="button" class="btn btn-primary" onclick="runW09CartSim()">▶ Kiểm tra &amp; Tạo đơn giả lập</button></div>' +
+                '<div class="w09-log-box" id="w09CartLogBox"></div>' +
+              '</div>' +
+
+              '<div class="card-panel">' +
+                '<h3><span>2B. Bộ máy trạng thái đơn hàng (C06 · Medusa FSM)</span><button type="button" class="btn" onclick="resetW09OrderFsm()">↺ Về new</button></h3>' +
+                '<div class="w09-state-chain" id="w09OrderStateChain"></div>' +
+                '<div style="font-size:0.78rem;color:var(--muted)">Chuyển hợp lệ theo luồng chuẩn: <code>new → paid → packed → shipped</code> (hoặc <code>cancelled</code> trước khi giao).</div>' +
+                '<div class="btn-bar">' +
+                  '<button type="button" class="btn btn-primary" onclick="tryW09OrderTransition(\'paid\')">→ paid</button>' +
+                  '<button type="button" class="btn btn-primary" onclick="tryW09OrderTransition(\'packed\')">→ packed</button>' +
+                  '<button type="button" class="btn btn-primary" onclick="tryW09OrderTransition(\'shipped\')">→ shipped</button>' +
+                  '<button type="button" class="btn" onclick="tryW09OrderTransition(\'cancelled\')">✕ cancelled</button>' +
+                '</div>' +
+                '<div style="font-size:0.75rem;font-weight:700;color:var(--muted);margin-top:2px">Thử nhanh các ca biên / chuyển sai bắt buộc bị chặn:</div>' +
+                '<div class="btn-bar">' +
+                  '<button type="button" class="btn" onclick="tryW09OrderTransition(\'new\')">Thử quay về new</button>' +
+                  '<button type="button" class="btn" onclick="tryW09OrderTransition(\'shipped\')">Thử giao ngay (shipped)</button>' +
+                  '<button type="button" class="btn" onclick="tryW09OrderTransition(\'cancelled\')">Thử hủy trùng</button>' +
+                '</div>' +
+                '<div class="w09-log-box" id="w09FsmLogBox"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        // TAB 3: LỘ TRÌNH NÂNG CẤP W09 -> W15 & CHECKLIST ĐẠO ĐỨC
+        '<div id="w09Pane_roadmap" class="w09-pane">' +
+          '<div class="w09-road-layout">' +
+            '<div class="card-panel">' +
+              '<h3><span>Lộ trình nâng cấp xuyên khóa W09 → W15</span><strong id="w09RoadProgText" style="font-size:0.8rem;color:var(--primary)">0 / 6 mốc (0%)</strong></h3>' +
+              '<div class="form-field"><label for="w09RoadTopicSel">Đề tài bạn đang theo dõi (lưu tự động trên trình duyệt)</label><select id="w09RoadTopicSel" onchange="onW09RoadTopicChange(this.value)"></select></div>' +
+              '<div class="fc-prog-track"><div class="fc-prog-fill" id="w09RoadProgFill" style="width:0%"></div></div>' +
+              '<div class="w09-stage-list" id="w09RoadStageList"></div>' +
+            '</div>' +
+
+            '<div class="card-panel">' +
+              '<h3><span>Checklist 5 Quy tắc Nguồn mở, Đạo đức &amp; Bảo mật</span><span class="badge-chip" id="w09EthicsCount">0 / 5</span></h3>' +
+              '<p style="margin:0;font-size:0.8rem;color:var(--muted)">Rà soát đủ 5 quy tắc trước khi nộp bài giữa kỳ W09 hoặc bảo vệ Capstone W15 theo <code>FINAL_PROJECT.md</code>.</p>' +
+              '<div class="w09-ethics-list" id="w09EthicsList"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Insert right before #authorCreditSection so Footer Credit always stays cleanly at the bottom
+      const creditFoot = document.getElementById('authorCreditSection');
+      if (creditFoot && creditFoot.parentNode === main) {
+        main.insertBefore(sec, creditFoot);
+      } else {
+        main.appendChild(sec);
+      }
+    }
+
+    // Topic Detail Modal
+    if (!document.getElementById('w09DetailBackdrop')) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML =
+        '<div class="modal-backdrop" id="w09DetailBackdrop" onclick="if(event.target===this) closeW09TopicDetail()">' +
+          '<div class="modal-box w09-detail-box" role="dialog" aria-label="Chi tiết đề tài Commerce & Marketing">' +
+            '<div class="modal-head">' +
+              '<div style="min-width:0"><h3 id="w09DetailTitle">Chi tiết đề tài</h3><small id="w09DetailSub">Phụ lục Week 09 · Thương mại &amp; Marketing</small></div>' +
+              '<button type="button" class="chat-icon-btn" onclick="closeW09TopicDetail()" title="Đóng">✕</button>' +
+            '</div>' +
+            '<div class="modal-body" id="w09DetailBody"></div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(wrap);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeW09TopicDetail();
+    });
+
+    updateSelectedPill();
+    renderW09TopicGrid();
+    recalcW09Marketing();
+    renderW09CartTable();
+    renderW09OrderFsm();
+    renderW09RoadmapTab();
+  }
+
+  PYJ.registerView('w09lab', 'viewW09Lab', 'navW09Lab');
+  PYJ.on('afterBoot', mountW09CommerceLab);
+
+  PYJ.cmdProviders.push(function () {
+    return [
+      { title: 'Mở Phòng Lab 13 đề tài Commerce & Marketing (W09–W15)', tag: 'W09', run: () => openW09CommerceLab('catalog') },
+      { title: 'Mở Sandbox công thức Marketing & Giỏ hàng VND / State Machine', tag: 'LAB', run: () => openW09CommerceLab('sandbox') },
+      { title: 'Mở Lộ trình nâng cấp W09 → W15 & Checklist Đạo đức', tag: 'ROAD', run: () => openW09CommerceLab('roadmap') }
+    ];
+  });
+})();
+  </script>
   <script id="pyj-mod-z1_learning_shell">
 // =============================================================================
 // FRIENDLY LEARNING HUB CONTROLLER — CANVA + STUDY4 + PARROTO + YOUTUBE + PINTEREST
@@ -15662,7 +17815,11 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     const folderUrl = links.folder || 'https://github.com/BariOxit1999/du-an-python-2026';
 
     if (activeDetailTab === 'overview') {
+      const w09LabTile = (w.num === '09' || w.num === '15')
+        ? '<button type="button" class="ld-tile ld-tile-lab" onclick="openW09CommerceLab(\'catalog\')"><strong>🧪 Phòng Lab 13 đề tài Commerce &amp; Marketing</strong><small>Phụ lục C01–C06 &amp; M01–M07 · Code mẫu Python Pyodide · Sandbox công thức &amp; Lộ trình W09→W15</small></button>'
+        : '';
       const linkCards = [
+        w09LabTile,
         '<a class="ld-tile" href="' + esc(folderUrl) + '" target="_blank" rel="noopener"><strong>📂 Mở thư mục Google Drive ↗</strong><small>Xem toàn bộ tệp gốc của Tuần ' + esc(w.num) + '</small></a>',
         '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openDocReaderModal(\'' + esc(w.num) + '\')"><strong>📖 Đọc nhanh README / Tài liệu</strong><small>Xem trực tiếp Markdown &amp; PDF ngay trong trang</small></button>',
         links.exercises ? '<a class="ld-tile" href="' + esc(links.exercises) + '" target="_blank" rel="noopener"><strong>✏ Thư mục Bài tập (Exercises) ↗</strong><small>Mở danh sách bài tập thực hành</small></a>' : '',
@@ -15694,8 +17851,12 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     }
 
     if (activeDetailTab === 'practice') {
+      const w09LabPracticeTile = (w.num === '09' || w.num === '15')
+        ? '<button type="button" class="ld-tile ld-tile-lab" onclick="openW09CommerceLab(\'catalog\')"><strong>🧪 Phòng Lab 13 đề tài Commerce &amp; Marketing</strong><small>Chọn đề tài C01–C06 / M01–M07, nạp code mẫu Python &amp; thử Sandbox công thức offline</small></button>'
+        : '';
       body.innerHTML =
         '<div class="ld-action-grid">' +
+          w09LabPracticeTile +
           '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openCodeForWeek(\'' + esc(w.num) + '\')"><strong>▶ Mở trong Thực hành Code</strong><small>Chạy Python 3 ngay trên trình duyệt &amp; đọc/lưu file Tuần ' + esc(w.num) + '</small></button>' +
           '<button type="button" class="ld-tile" onclick="closeWeekDetailDrawer(); openQuizModal(\'' + esc(w.num) + '\')"><strong>✓ Làm Trắc nghiệm Tuần ' + esc(w.num) + '</strong><small>Chọn 3–10 câu hỏi (AI Gemini hoặc Offline), chấm điểm thang 10</small></button>' +
           '<button type="button" class="ld-tile" onclick="askAiAboutDetailWeek()"><strong>✦ Hỏi Gia sư AI về tuần này</strong><small>Mở ngay AI Copilot với ngữ cảnh Tuần ' + esc(w.num) + '</small></button>' +
@@ -15935,7 +18096,8 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     focus: false,
     devTools: false,
     community: false,
-    adminTools: false
+    adminTools: false,
+    w09Lab: false
   };
 
   const PRO_PRESET = {
@@ -15944,7 +18106,8 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     focus: true,
     devTools: true,
     community: true,
-    adminTools: true
+    adminTools: true,
+    w09Lab: true
   };
 
   const FEATURE_GROUPS = [
@@ -16011,6 +18174,16 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         { label: 'Kanban · Calendar · Docs', icon: '🗂', run: () => switchView('workspace') },
         { label: 'AI Studio nâng cao', icon: '✦', run: () => switchView('ailab') },
         { label: 'Sức khỏe & Nhật ký Admin', icon: '🛡', run: () => { switchView('devops'); if (typeof switchDevOpsSubtab === 'function') switchDevOpsSubtab('health'); } }
+      ]
+    },
+    {
+      key: 'w09Lab',
+      title: 'Lab Dự án W09-W15 (Commerce & Marketing)',
+      desc: 'Phụ lục 13 đề tài nguồn mở C01–C06 & M01–M07, code mẫu Python Pyodide, Sandbox công thức Marketing/Đơn hàng và lộ trình W09→W15.',
+      items: [
+        { label: 'Lab 13 đề tài W09–W15', icon: '🧪', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('catalog'); else switchView('w09lab'); } },
+        { label: 'Sandbox Marketing & Đơn hàng', icon: '⚖', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('sandbox'); } },
+        { label: 'Lộ trình W09→W15 & Đạo đức', icon: '🗺', run: () => { if (typeof openW09CommerceLab === 'function') openW09CommerceLab('roadmap'); } }
       ]
     }
   ];
@@ -16087,7 +18260,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     const topBtn = document.getElementById('btnOpenCustomizer');
     if (topBtn) {
       topBtn.title = enabledCount > 0
-        ? ('Tùy chỉnh tiện ích (đang bật ' + enabledCount + '/6 nhóm mở rộng)')
+        ? ('Tùy chỉnh tiện ích (đang bật ' + enabledCount + '/' + FEATURE_GROUPS.length + ' nhóm mở rộng)')
         : 'Tùy chỉnh tiện ích (Chế độ Học tập Gọn nhẹ)';
     }
 
@@ -16134,7 +18307,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
         '</button>' +
         '<button type="button" class="preset-card ' + (proActive ? 'active' : '') + '" onclick="applyFeaturePreset(\'pro\')">' +
           '<strong>🚀 Đầy đủ (Pro / Tất cả 80+ tính năng)</strong>' +
-          '<small>Bật ngay toàn bộ 6 nhóm mở rộng: Báo cáo, Biểu đồ, Tập trung, DevTools, Cộng đồng &amp; Quản trị.</small>' +
+          '<small>Bật ngay toàn bộ ' + FEATURE_GROUPS.length + ' nhóm mở rộng: Báo cáo, Biểu đồ, Tập trung, DevTools, Cộng đồng, Quản trị &amp; Lab W09–W15.</small>' +
         '</button>' +
       '</div>' +
       '<div class="feat-toggle-list">' + togglesHtml + '</div>' +
@@ -16161,7 +18334,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
     saveVisibility();
     applyVisibilityToUI();
     renderCustomizerModal();
-    showToast(preset === 'pro' ? 'Đã bật Chế độ Đầy đủ (Pro — toàn bộ 6 nhóm tiện ích)!' : 'Đã chuyển về Chế độ Học tập Gọn nhẹ!');
+    showToast(preset === 'pro' ? ('Đã bật Chế độ Đầy đủ (Pro — toàn bộ ' + FEATURE_GROUPS.length + ' nhóm tiện ích)!') : 'Đã chuyển về Chế độ Học tập Gọn nhẹ!');
   };
 
   window.toggleFeatureGroup = function (key, checked) {
@@ -16184,7 +18357,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
 
   PYJ.cmdProviders.push(function () {
     return [
-      { title: 'Mở Tùy chỉnh tiện ích (Ẩn / Hiện 6 nhóm tính năng)', tag: 'UI', run: () => openFeatureCustomizer() },
+      { title: 'Mở Tùy chỉnh tiện ích (Ẩn / Hiện ' + FEATURE_GROUPS.length + ' nhóm tính năng)', tag: 'UI', run: () => openFeatureCustomizer() },
       { title: 'Chuyển nhanh sang Chế độ Học tập Gọn nhẹ (Mặc định)', tag: 'LITE', run: () => applyFeaturePreset('lite') },
       { title: 'Chuyển nhanh sang Chế độ Đầy đủ Pro (Bật tất cả 80+ tính năng)', tag: 'PRO', run: () => applyFeaturePreset('pro') }
     ];
@@ -16399,7 +18572,7 @@ print("Kết quả thống kê:", thong_ke_diem(diem))
             '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleMiniAutoGrade();"><span>🧪 Mini AutoGrade</span></button>' +
             '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); toggleCodeMirrorEditor();"><span>✨ Bật / Tắt CodeMirror 5</span></button>' +
             '<button type="button" class="studio-dd-item" onclick="openRegexFromStudio();"><span>🔎 Phòng test Regex</span></button>' +
-            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); autoIndentCodeEditor();"><span>📐 Căn lề chuẩn 4 spaces</span></button>' +
+            '<button type="button" class="studio-dd-item" onclick="closeStudioDropdowns(); formatCodeStudioIndent();"><span>📐 Căn lề chuẩn 4 spaces</span></button>' +
             '<div class="studio-dd-sep"></div>' +
             '<div class="studio-dd-snip-row" id="studioToolsSnipSlot"></div>' +
             '<div class="studio-dd-sep"></div>' +

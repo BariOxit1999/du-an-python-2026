@@ -1,0 +1,538 @@
+/* =============================================================================
+   WEEK 09-15 LAB: MA NGUON MO THUONG MAI & MARKETING (13 DE TAI C01-C06 & M01-M07)
+   100% Theme-Adaptive CSS Variables (26+ Themes + B-Tech Hub Minimalist System)
+   ============================================================================= */
+
+#viewW09Lab {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.w09-head-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.w09-head-title h2 {
+  margin: 0 0 4px;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.w09-head-title p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  max-width: 72ch;
+  line-height: 1.5;
+}
+
+.w09-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.w09-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.w09-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.w09-tab-btn:hover { color: var(--ink); }
+.w09-tab-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.w09-selected-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.w09-selected-pill strong { color: var(--primary); }
+
+.w09-pane { display: none; }
+.w09-pane.active { display: block; }
+
+/* Ethics & Synthetic Data Notice Strip */
+.w09-notice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.w09-notice-strip strong { color: var(--ink); }
+
+/* Tab 1: Single Horizontal Filter Bar + Search + Clean 2-Action Cards */
+.w09-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.w09-chip-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  flex: 1 1 auto;
+}
+.w09-chip-strip::-webkit-scrollbar { display: none; }
+.w09-search-inp {
+  width: 240px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  outline: none;
+}
+.w09-search-inp:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.w09-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.w09-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-smooth), border-color 0.18s, box-shadow 0.18s;
+}
+.w09-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.w09-card.is-picked {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 44%);
+}
+.w09-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.w09-code-pill {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.w09-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.w09-badge {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.w09-badge.track-b {
+  background: var(--ok-bg);
+  border-color: transparent;
+  color: var(--ok);
+}
+.w09-badge.track-c {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+}
+.w09-card-repo {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.w09-card-mvp {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+.w09-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.w09-card-foot .btn-primary { flex: 1; justify-content: center; }
+
+/* Topic Detail Modal */
+.modal-box.w09-detail-box { max-width: 720px; }
+.w09-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.w09-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.w09-edge-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.w09-license-warn {
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 0.79rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.w09-license-warn a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.w09-license-warn a:hover { text-decoration: underline; }
+.w09-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* Tab 2: Interactive Offline Sandbox (Marketing Metrics + Commerce Simulators) */
+.w09-sandbox-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.w09-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.w09-num-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.w09-ab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.w09-ab-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w09-ab-box > strong { font-size: 0.82rem; color: var(--ink); }
+.w09-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-metric-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.w09-metric-card.is-err {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.09);
+}
+.w09-metric-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.w09-metric-val {
+  font-family: var(--mono);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.w09-metric-card.is-err .w09-metric-val { color: #dc2626; }
+.w09-metric-formula {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.w09-metric-alert {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dc2626;
+  margin-top: 2px;
+}
+.w09-academic-note {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--ink);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+/* Commerce Cart & Order State Machine Simulator */
+.w09-sku-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.w09-sku-table th,
+.w09-sku-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.w09-sku-table th {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.w09-state-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.w09-st-node {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+.w09-st-node.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+.w09-st-node.is-cancel.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+.w09-log-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.w09-log-ok { color: var(--ok); }
+.w09-log-err { color: #dc2626; font-weight: 700; }
+
+/* Tab 3: W09 -> W15 Roadmap & 5 Ethics Checklist */
+.w09-road-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 18px;
+}
+.w09-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-stage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.w09-stage-item.done {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.w09-stage-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.w09-stage-meta strong {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.w09-stage-meta span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.w09-stage-ev {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.w09-ethics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.w09-ethic-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.w09-ethic-card.done {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.w09-ethic-card input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+.w09-ethic-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.w09-ethic-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Week 09/15 Detail Drawer Entry Tile Highlight */
+.ld-tile.ld-tile-lab {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.ld-tile.ld-tile-lab strong { color: var(--primary); }
+
+@media (max-width: 1200px) {
+  .w09-topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w09-sim-grid,
+  .w09-road-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 780px) {
+  .w09-topic-grid,
+  .w09-detail-grid,
+  .w09-num-grid,
+  .w09-ab-grid { grid-template-columns: 1fr; }
+  .w09-seg-tabs { width: 100%; overflow-x: auto; }
+  .w09-tab-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.78rem; }
+  .w09-search-inp { width: 100%; }
+}
